@@ -1,0 +1,830 @@
+openapi: 3.0.3
+info:
+  title: Moduo catalog API
+  version: '1'
+  description: |
+    摩多服务的番剧资料接口（第一步，不需要账号）。条目、章节、人物和角色来自 Bangumi 番组计划每周的数据导出
+    （CC BY-SA 3.0，经过筛选、格式转换和归一化）；站点 id 对照来自 bangumi-data（CC BY 4.0）；署名全文见 `/v1/meta`。
+    只服务摩多客户端。
+
+    约定：
+    - 返回 JSON，字段沿用 Bangumi 的 snake_case；
+    - 错误统一为 `{"error":{"code","message"}}`：400 输入不对，404 没收录，413 请求体太大，
+      429 请求过于频繁（带 `Retry-After`，单位秒），503 维护中或太忙（带 `Retry-After`）；
+    - 搜索用 POST，搜索词只在请求体里；服务端不记搜索词、IP 和具体条目 id；
+    - 缓存：条目和章节 1 天（在播的 1 小时），角色、人物 1 天，每日放送、季度、元信息 1 小时，站点对照 1 天，搜索不缓存；
+    - `poster` 是海报的相对地址前缀（如 `p/400602/3f9a1c2b7d10`），拼上 `/s.jpg`、`/m.jpg`、`/l.jpg` 得到宽 200 / 400 / 800 的
+      JPEG，前面加图片服务的地址（`/v1/meta` 的签名地址表里给）。地址带哈希、内容不变，缓存一年；封面换了地址就换。没有封面时是
+      null，客户端可以用 `/v1/meta` 里的占位图；
+    - NSFW（成人向）条目库里照收，每个条目带 `nsfw` 字段，客户端据此决定怎么显示。列表接口（搜索、批量、
+      每日放送、季度）由请求的 `nsfw` 参数决定：0（默认）不含，1 含；按 id 取单个条目和章节、站点反查直接返回。
+      带不带 `nsfw`，搜索里其余条目的先后不变。部署时可以用服务端配置整体关掉，关掉后哪里都不返回、`nsfw=1` 不起作用；
+    - 限流（初值）：按 IP，搜索每分钟 60 次，认番每分钟 600 组（批量的一组算一次），其他每分钟 300 次；User-Agent 不是 `Moduo/版本` 的再除以 4。
+servers:
+  - url: https://api.example.com
+paths:
+  /v1/search:
+    post:
+      summary: 按名字搜番剧
+      description: |
+        先归一化（全半角、大小写、繁简、片假名、空格标点、罗马数字、季数写法），再按完全相同、前缀、包含、
+        三元组相似四层召回，按层级、相似度、季数一致、收藏人数、日期排序。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [q]
+              properties:
+                q: {type: string, maxLength: 100, description: 作品名（不超过 100 字）}
+                limit: {type: integer, minimum: 1, maximum: 20, default: 20}
+                offset: {type: integer, minimum: 0, maximum: 1000, default: 0}
+                platform: {type: string, description: 'TV / OVA / 剧场版 / WEB / 其他'}
+                nsfw: {$ref: '#/components/schemas/NsfwFlag'}
+                year_from: {type: integer, minimum: 1900, maximum: 2100, description: 只要这一年及以后首播的（没有日期的留着），排好后再筛}
+                year_to: {type: integer, minimum: 1900, maximum: 2100, description: 只要这一年及以前首播的}
+      responses:
+        '200':
+          description: 结果
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, total]
+                properties:
+                  items:
+                    type: array
+                    items: {$ref: '#/components/schemas/SearchItem'}
+                  total: {type: integer}
+        '400': {$ref: '#/components/responses/Error'}
+        '413': {$ref: '#/components/responses/Error'}
+        '429': {$ref: '#/components/responses/Error'}
+  /v1/subjects/{id}:
+    get:
+      summary: 条目
+      description: 'NSFW 条目也直接返回（nsfw 为 true），除非服务端整体关掉。'
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: integer, minimum: 1}}
+      responses:
+        '200':
+          description: 条目
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Subject'}
+        '400': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+  /v1/subjects/batch:
+    post:
+      summary: 批量取精简条目（媒体库刷新用），按请求的顺序，没收录的不出现
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [ids]
+              properties:
+                ids:
+                  type: array
+                  minItems: 1
+                  maxItems: 50
+                  items: {type: integer, minimum: 1}
+                nsfw: {$ref: '#/components/schemas/NsfwFlag'}
+      responses:
+        '200':
+          description: 结果
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: {$ref: '#/components/schemas/Brief'}
+        '400': {$ref: '#/components/responses/Error'}
+  /v1/subjects/{id}/episodes:
+    get:
+      summary: 章节
+      description: |
+        `ep` 是本篇（type 0）在这个条目里的序号，从 1 起：数据导出里没有 ep，只有 sort（跨季连续编号），
+        服务端按 sort 排出（和 Bangumi 官方接口的 ep 是同一个意思）。别的类型的 ep 为 null。
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: integer, minimum: 1}}
+        - {name: type, in: query, required: false, schema: {type: string, pattern: '^([0-6]|all)$', default: '0'}, description: '0 本篇，1 SP，2 OP，3 ED，4 预告和宣传，5 MAD，6 其他；all 全部（按类型、sort 排）'}
+      responses:
+        '200':
+          description: 章节，按 sort 排
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: {$ref: '#/components/schemas/Episode'}
+        '400': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+  /v1/subjects/{id}/characters:
+    get:
+      summary: 角色和声优
+      description: >-
+        这部番的角色，主角在前，再按 Bangumi 上的先后；每个角色带在这部番里给它配音的人（actors）。
+        actors 里 type 为 0 的是原版配音，排在前面；别的值是其他配音版本（导出里的原值）。条目没收录 404。
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: integer, minimum: 1}}
+      responses:
+        '200':
+          description: 角色
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: {$ref: '#/components/schemas/SubjectCharacter'}
+        '400': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+  /v1/persons/{id}:
+    get:
+      summary: 人物（个人、公司、组合）
+      description: >-
+        只收和动画条目有关联的人物（参与制作，或给动画里的角色配音）。带参与的动画（works，每部带职位，收藏多的在前）和
+        配音的角色（roles），各最多 50 条，总数在 works_total、roles_total；这两个列表按列表的规矩处理 NSFW 条目（nsfw 参数）。
+        服务端整体关掉 NSFW 时，只参与过 NSFW 条目的人物回 404。人物的图片暂不提供。
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: integer, minimum: 1}}
+        - $ref: '#/components/parameters/Nsfw'
+      responses:
+        '200':
+          description: 人物
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Person'}
+        '400': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+  /v1/characters/{id}:
+    get:
+      summary: 角色
+      description: >-
+        只收出现在动画条目里的角色。带出场的动画（subjects，每部带它在里面的身份和声优，收藏多的在前，最多 50 条，总数在
+        subjects_total）；按列表的规矩处理 NSFW 条目（nsfw 参数）。服务端整体关掉 NSFW 时，只出现在 NSFW 条目里的角色回 404。
+        角色的图片暂不提供。
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: integer, minimum: 1}}
+        - $ref: '#/components/parameters/Nsfw'
+      responses:
+        '200':
+          description: 角色
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Character'}
+        '400': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+  /v1/studios:
+    get:
+      summary: 常见制作公司
+      description: >-
+        分类浏览「制作公司」那一组用的名单：导出前五年里（since 到 until，按首播日期，都含）当动画制作（Subject.studios 里有人物 id
+        的）的作品最多的十家公司，作品多的在前，一样多时 id 小的在前；成人向条目不算。每次导入时算好存进库里，换了新一期导出才变。
+        id 可以直接给 /v1/browse 的 studio。
+      responses:
+        '200':
+          description: 名单
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    maxItems: 10
+                    items:
+                      type: object
+                      additionalProperties: false
+                      required: [id, name, name_cn, works]
+                      properties:
+                        id: {type: integer, description: 人物 id（公司）}
+                        name: {type: string}
+                        name_cn: {type: string, description: 没有时是空串}
+                        works: {type: integer, minimum: 1, description: 这段时间里当动画制作的条目数}
+                  since: {type: string, format: date, description: 从哪天起算（导出日期往前五年）}
+                  until: {type: string, format: date, description: 算到哪天（导出日期）}
+  /v1/calendar:
+    get:
+      summary: 每日放送
+      description: |
+        7 天，weekday 1（周一）到 7（周日），日本时间，照日本电视表和 Bangumi 的习惯 5 点前播出的算前一天。没有 Bangumi 自己的每日放送数据，「在播」按：bangumi-data 的
+        放送区间包含今天，或者有本篇在今天前后 10 天内播出。星期依次取 bangumi-data、infobox、最近一集的播出日期。
+        每天按收藏人数排。
+      parameters:
+        - $ref: '#/components/parameters/Nsfw'
+      responses:
+        '200':
+          description: 结果
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      required: [weekday, items]
+                      properties:
+                        weekday: {type: integer, minimum: 1, maximum: 7}
+                        items:
+                          type: array
+                          items: {$ref: '#/components/schemas/CalendarItem'}
+  /v1/seasons/{season}:
+    get:
+      summary: 季度新番（季度同 Subject.season：首播日期在这一季，季度最后一个月 15 号以后开播的算下一季）
+      parameters:
+        - {name: season, in: path, required: true, schema: {type: string, pattern: '^\d{4}-(01|04|07|10)$'}, example: 2026-10}
+        - {name: platform, in: query, required: false, schema: {type: string}}
+        - {name: sort, in: query, required: false, schema: {type: string, enum: [popular, date], default: popular}}
+        - {name: limit, in: query, required: false, schema: {type: integer, minimum: 1, maximum: 200, default: 100}}
+        - {name: offset, in: query, required: false, schema: {type: integer, minimum: 0, default: 0}}
+        - $ref: '#/components/parameters/Nsfw'
+      responses:
+        '200':
+          description: 结果
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: {$ref: '#/components/schemas/Brief'}
+        '400': {$ref: '#/components/responses/Error'}
+  /v1/browse:
+    get:
+      summary: 分类浏览（首播日期范围、类型、标签、制作公司、原作类型、季度）
+      parameters:
+        - {name: from, in: query, required: false, schema: {type: string, pattern: '^\d{4}-\d{2}-\d{2}$'}, description: 首播日期不早于}
+        - {name: before, in: query, required: false, schema: {type: string, pattern: '^\d{4}-\d{2}-\d{2}$'}, description: 首播日期早于}
+        - {name: platform, in: query, required: false, schema: {type: string}}
+        - {name: tag, in: query, required: false, schema: {type: array, maxItems: 3, items: {type: string, maxLength: 30}}, style: form, explode: true, description: 标签，可以重复，都要有}
+        - {name: studio, in: query, required: false, schema: {type: string, maxLength: 64}, description: '制作公司：人物 id（Subject.studios 里的 id），或名字（原名不分大小写，或中文名，要整个对上）'}
+        - {name: source_type, in: query, required: false, schema: {type: string, enum: [original, manga, novel, light_novel, game, other]}, description: '原作类型，同 Subject.source_type；novel 含轻小说改，light_novel 只要轻小说改'}
+        - {name: season, in: query, required: false, schema: {type: string, pattern: '^\d{4}-(01|04|07|10)$'}, description: '季度，同 Subject.season'}
+        - {name: sort, in: query, required: false, schema: {type: string, enum: [rank, date, popular], default: rank}, description: 'rank：有排名的按排名在前，其余按收藏；date：首播日期；popular：收藏人数'}
+        - {name: limit, in: query, required: false, schema: {type: integer, minimum: 1, maximum: 50, default: 50}}
+        - {name: offset, in: query, required: false, schema: {type: integer, minimum: 0, maximum: 10000, default: 0}}
+        - $ref: '#/components/parameters/Nsfw'
+      responses:
+        '200':
+          description: 结果
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, total]
+                properties:
+                  items:
+                    type: array
+                    items: {$ref: '#/components/schemas/Brief'}
+                  total: {type: integer}
+        '400': {$ref: '#/components/responses/Error'}
+  /v1/sites/{site}/{site_id}:
+    get:
+      summary: 站点 id 反查 Bangumi 条目（来自 bangumi-data，如 mikan）
+      parameters:
+        - {name: site, in: path, required: true, schema: {type: string, maxLength: 32}}
+        - {name: site_id, in: path, required: true, schema: {type: string, maxLength: 64}}
+      responses:
+        '200':
+          description: 对上了
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [bgm_id]
+                properties:
+                  bgm_id: {type: integer}
+        '404': {$ref: '#/components/responses/Error'}
+  /v1/meta:
+    get:
+      summary: 元信息
+      responses:
+        '200':
+          description: 数据版本和署名
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data_version, change_version, matcher_version, updated_at, attribution, endpoints, min_client, images]
+                properties:
+                  data_version: {type: string, description: 数据导出的日期}
+                  change_version: {type: integer, nullable: true, description: '「哪些条目变了」的版本号，只增不减；这个服务不记变更时是 null（见 /v1/changes）'}
+                  matcher_version: {type: string, nullable: true, description: 认番规则加改正表的版本（同 /v1/match）；不提供认番时是 null}
+                  updated_at: {type: string, description: 导入时间（UTC）}
+                  attribution: {type: string}
+                  endpoints:
+                    type: object
+                    nullable: true
+                    required: [key_id, payload, signature]
+                    description: |
+                      带 Ed25519 签名的地址表（还没有时是 null）。payload 是 UTF-8 JSON 的 base64：
+                      `{"version", "issued_at", "expires_at", "api": [https 地址], "images": [https 地址]}`；
+                      signature 是对 payload 原始字节的签名。客户端用内置公钥验签、版本只升不降、过期不用。
+                    properties:
+                      key_id: {type: string}
+                      payload: {type: string}
+                      signature: {type: string}
+                  min_client: {type: string, nullable: true}
+                  images:
+                    type: object
+                    required: [path, sizes, placeholder]
+                    properties:
+                      path: {type: string, example: 'p/{id}/{hash}/{size}.jpg', description: '海报文件的地址模板'}
+                      sizes: {type: object, additionalProperties: {type: integer}, description: '尺寸字母 → 宽（像素）：s 200、m 400、l 800'}
+                      placeholder: {type: string, example: 'p/placeholder/{size}.jpg', description: '没有封面时的占位图'}
+  /v1/changes:
+    post:
+      summary: 这批条目里，从某个版本之后哪些变了
+      description: |
+        客户端把取到的条目存在本机，按这个接口只重取变了的。每次任务（每周重建、每日增量、补封面）结束后，
+        服务端把每个条目的 `/v1/subjects/{id}` 和全部章节算一次指纹，变了的（含新加的、下架的）记成下一个版本。
+        `since` 小于这个服务开始记录时的版本、或者大于现在的版本时，`changed` 是 `"all"`：全部按变了处理。
+        没收录过的 id 算变了（客户端去取，会拿到 404）。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [since, subjects]
+              properties:
+                since: {type: integer, minimum: 0, description: 客户端上次拿到的版本号；从没拿到过时写 0}
+                subjects: {type: array, maxItems: 500, items: {type: integer, minimum: 1}}
+      responses:
+        '200':
+          description: 现在的版本号和变了的条目
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [version, changed]
+                properties:
+                  version: {type: integer}
+                  changed:
+                    oneOf:
+                      - {type: array, items: {type: integer}}
+                      - {type: string, enum: [all]}
+        '400': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '413': {$ref: '#/components/responses/Error'}
+  /v1/match:
+    post:
+      summary: 认是哪部番（一组）
+      description: |
+        客户端只发一个作品组解析出来的作品名、季、年份、类型、正片集号，不发文件名、路径、字幕组。服务端先查认番改正表，
+        再按和客户端同一份规则（共用包 moduo_match）搜索、打分、判定。自动认出时带 `chain`：认出的那部和对集要用的续集，
+        客户端拿它在本机把文件对到集。待确认、认不出时带原因和候选，由用户确认。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/MatchQuery'
+                - type: object
+                  properties:
+                    nsfw: {$ref: '#/components/schemas/NsfwFlag'}
+      responses:
+        '200':
+          description: 结论
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - type: object
+                    required: [matcher_version]
+                    properties:
+                      matcher_version: {type: string, description: '认番规则加改正表的版本（如 1.0.0+o.3f9a1c2b）；变了客户端重认待确认和认不出的组'}
+                  - $ref: '#/components/schemas/MatchResult'
+        '400': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '413': {$ref: '#/components/responses/Error'}
+        '429': {$ref: '#/components/responses/Error'}
+  /v1/match/batch:
+    post:
+      summary: 认是哪部番（最多 20 组）
+      description: 同 /v1/match，一次多组，结果顺序和请求一样。按组数扣认番的额度。请求体最多 64 KB。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [groups]
+              properties:
+                groups: {type: array, minItems: 1, maxItems: 20, items: {$ref: '#/components/schemas/MatchQuery'}}
+                nsfw: {$ref: '#/components/schemas/NsfwFlag'}
+      responses:
+        '200':
+          description: 每组的结论
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [matcher_version, results]
+                properties:
+                  matcher_version: {type: string}
+                  results: {type: array, items: {$ref: '#/components/schemas/MatchResult'}}
+        '400': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '413': {$ref: '#/components/responses/Error'}
+        '429': {$ref: '#/components/responses/Error'}
+components:
+  parameters:
+    Nsfw:
+      name: nsfw
+      in: query
+      required: false
+      schema: {$ref: '#/components/schemas/NsfwFlag'}
+  responses:
+    Error:
+      description: 出错
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+  schemas:
+    NsfwFlag:
+      type: integer
+      enum: [0, 1]
+      default: 0
+      description: 列表里含不含 NSFW 条目：0 不含（默认），1 含。别的值回 400。
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+    MatchQuery:
+      type: object
+      required: [titles]
+      description: 一个作品组解析出来的东西（不含文件名和路径）
+      properties:
+        titles: {type: array, minItems: 1, maxItems: 8, items: {type: string, maxLength: 100}, description: 候选作品名，多的在前、含中日文的排前面；搜索只用前 3 个，打分时都比}
+        season: {type: integer, minimum: 1, maximum: 99}
+        year: {type: integer, minimum: 1900, maximum: 2100, description: 分类文件夹给的年份；有时先按这两年搜}
+        kind: {type: string, enum: [tv, movie], description: 'movie：没有正片、只有三个以内的剧场版样文件'}
+        episodes: {type: array, maxItems: 500, items: {type: number, minimum: 0}, description: 正片集号，排好，不去重（同一集几个版本照算）}
+    MatchCandidate:
+      type: object
+      required: [subject, score, name_score, year_conflict]
+      properties:
+        subject: {type: object, description: '条目（Bangumi /v0 的样子：id、name、name_cn、date、platform、eps、infobox 里的别名、nsfw）'}
+        score: {type: number}
+        name_score: {type: number}
+        year_conflict: {type: boolean, description: 年份差两年以上或者类型对不上}
+        parts:
+          type: object
+          properties:
+            name: {type: number}
+            season: {type: number}
+            year: {type: number}
+            kind: {type: number}
+            episodes: {type: number}
+    MatchResult:
+      type: object
+      required: [state, subject_id, score, reason, candidates, chain]
+      properties:
+        state: {type: string, enum: [auto, pending, unmatched]}
+        subject_id: {type: integer, nullable: true}
+        score: {type: number}
+        reason:
+          type: string
+          nullable: true
+          enum: [no_candidate, low_score, year_conflict, kind_conflict, low_name, close, not_anime, override_pending, null]
+        candidates: {type: array, maxItems: 5, items: {$ref: '#/components/schemas/MatchCandidate'}}
+        chain:
+          type: object
+          nullable: true
+          description: 只在 auto 时有：对集要用的条目、它们的全部章节（Bangumi /v0 的样子）、走过的关联
+          required: [subjects, episodes, relations]
+          properties:
+            subjects: {type: array, items: {type: object}}
+            episodes: {type: object, additionalProperties: {type: array, items: {type: object}}}
+            relations: {type: object, additionalProperties: {type: array, items: {type: object}}}
+    Brief:
+      type: object
+      required: [id, name, name_cn, date, platform, eps, score, rank, rating_total, poster, nsfw]
+      properties:
+        id: {type: integer}
+        name: {type: string}
+        name_cn: {type: string}
+        date: {type: string, nullable: true}
+        platform: {type: string, nullable: true}
+        eps: {type: integer, nullable: true}
+        score: {type: number, nullable: true}
+        rank: {type: integer, nullable: true}
+        rating_total: {type: integer, description: 评分人数}
+        poster: {type: string, nullable: true, pattern: '^p/\d+/[0-9a-f]{12}$', description: '海报相对地址前缀，见 /v1/meta 的 images'}
+        nsfw: {type: boolean, description: 成人向条目}
+    SearchItem:
+      allOf:
+        - $ref: '#/components/schemas/Brief'
+        - type: object
+          required: [aliases, match]
+          properties:
+            aliases: {type: array, items: {type: string}}
+            match:
+              type: object
+              required: [name, tier, score, season_match]
+              properties:
+                name: {type: string, description: 命中的名字（原样）}
+                tier: {type: string, enum: [exact, prefix, contains, similar]}
+                score: {type: number}
+                season_match: {type: boolean}
+    CalendarItem:
+      allOf:
+        - $ref: '#/components/schemas/Brief'
+        - type: object
+          required: [air_time, collects]
+          properties:
+            air_time: {type: string, nullable: true, description: '日本时间 HH:MM，深夜档按电视表写过 24 点（如 25:30，算前一天）；来自 bangumi-data 的放送时间（没有时用它的开播时间），只有日期或 bangumi-data 没收录时是 null'}
+            collects: {type: integer, description: '收藏人数：Bangumi 上想看、看过、在看、搁置、抛弃五种状态的人数之和（同 Subject.collects），随数据导出每周更新；每日放送按它从多到少排'}
+    Subject:
+      allOf:
+        - $ref: '#/components/schemas/Brief'
+        - type: object
+          required: [aliases, summary, air_weekday, air_time, tags, rank, collects, rating_count, collection, season, source_type, source_type_name, directors, studios, relations, main_story, series, related, sites, source_url]
+          properties:
+            aliases: {type: array, items: {type: string}}
+            summary: {type: string}
+            air_weekday: {type: integer, nullable: true, minimum: 1, maximum: 7, description: '日本时间，5 点前播出的算前一天'}
+            air_time: {type: string, nullable: true, description: '同 CalendarItem.air_time'}
+            tags:
+              type: array
+              items:
+                type: object
+                required: [name]
+                properties:
+                  name: {type: string}
+                  count: {type: integer, nullable: true}
+            rank: {type: integer, nullable: true}
+            collects: {type: integer}
+            rating_count:
+              type: object
+              description: 评分分布：1–10 分各多少人（和 Bangumi 官方接口 rating.count 一样），加起来是 rating_total
+              required: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']
+              additionalProperties: {type: integer}
+            collection:
+              type: object
+              description: 各状态的收藏人数（和 Bangumi 官方接口一样）：想看、看过、在看、搁置、抛弃；加起来是 collects
+              required: [wish, collect, doing, on_hold, dropped]
+              properties:
+                wish: {type: integer}
+                collect: {type: integer}
+                doing: {type: integer}
+                on_hold: {type: integer}
+                dropped: {type: integer}
+            season: {type: string, nullable: true, pattern: '^\d{4}-(01|04|07|10)$', description: '季度：年-01/04/07/10。首播日期（date）所在的季，季度最后一个月 15 号以后开播的算下一季（9 月 29 日开播的算 10 月）；/v1/seasons 也按它分；只知道年份的是 null'}
+            source_type:
+              type: string
+              nullable: true
+              enum: [original, manga, novel, light_novel, game, other]
+              description: >-
+                原作类型：原创、漫画改、小说改、轻小说改、游戏改、其他（动画改、影视改）。依次看 Bangumi 的官方标签（meta_tags）、
+                至少 3 人用过的用户标签、资料表「原作」一栏的写法、列为「原作」的人物的职业（都是漫画家算漫画改、都是作家算小说改）；
+                小说改的再看用户标签和它改编自的小说有没有标成轻小说。都推不出时是 null。
+            source_type_name: {type: string, nullable: true, description: 原作类型的中文名}
+            directors:
+              type: array
+              description: 导演（没有导演时是总导演）；有人物条目的带 id，只在资料表里写了名字的 id 为 null
+              items: {$ref: '#/components/schemas/Credit'}
+            studios:
+              type: array
+              description: 制作公司（动画制作）；没有时用资料表里「动画制作」的写法，再没有时用列为「制作」的公司
+              items: {$ref: '#/components/schemas/Credit'}
+            relations:
+              type: array
+              items:
+                type: object
+                required: [id, relation_type, relation, name, name_cn, nsfw, platform, date, eps, poster]
+                properties:
+                  id: {type: integer}
+                  relation_type: {type: integer}
+                  relation: {type: string, description: '前传、续集、番外篇… 和 Bangumi 官方接口的写法一样'}
+                  name: {type: string}
+                  name_cn: {type: string}
+                  nsfw: {type: boolean}
+                  platform: {type: string, nullable: true, description: '对方的作品类型（TV、剧场版、OVA、WEB…），番剧页判断剧场版用。2026-11 新加，旧客户端不看'}
+                  date: {type: string, nullable: true, description: 对方的开播日期}
+                  eps: {type: integer, nullable: true, description: 对方的集数}
+                  poster: {type: string, nullable: true, pattern: '^p/\d+/[0-9a-f]{12}$', description: 对方的海报，同 Brief.poster}
+            series:
+              type: array
+              maxItems: 30
+              description: >-
+                沿 Bangumi 记的前传、续集走到头的整条线（含这部本身），按开播日期排（没有日期的最后，同一天按编号）；广度优先，
+                最多 30 部，走过的不再走。认番不看它。2026-11 新加：没有这个字段的是旧版服务端。新客户端排番剧页用 related。
+              items:
+                type: object
+                required: [id, name, name_cn, platform, date, eps, poster, nsfw]
+                properties:
+                  id: {type: integer}
+                  name: {type: string}
+                  name_cn: {type: string}
+                  platform: {type: string, nullable: true}
+                  date: {type: string, nullable: true}
+                  eps: {type: integer, nullable: true}
+                  poster: {type: string, nullable: true, pattern: '^p/\d+/[0-9a-f]{12}$'}
+                  nsfw: {type: boolean}
+            main_story:
+              type: boolean
+              description: >-
+                摩多加的显示用判断，不是 Bangumi 的数据：这部算不算正篇，决定番剧页「关联」怎么分组（规则在共用包 moduo_match 的
+                moNotMainStory）。电视动画、网络动画的各季算；OVA、剧场版不算；总集篇（名字带总集篇、编集版，或者自己在 Bangumi
+                上记了「全集」）、名字带特别篇、番外、OVA、SP 的不算；自己记了「主线故事」的，集数少于 6、或者单集短于 15 分钟的不算，
+                集数和时长都够的是外传系列，算它自己那条线的正篇；网络动画一集时长都没写、前作也没有写了时长的不算。2026-11-20 新加。
+            related:
+              type: array
+              description: >-
+                番剧页「关联」排好的一串。条目和关系照 Bangumi：直接关联的 relation 是 Bangumi 记的关系名，原样不改；
+                沿 Bangumi 的前传续集线走到、但不是直接关联的，relation 是 null。摩多只加 group（显示用的分组）和先后，
+                不改写、不补出关系；relations 字段照旧是 Bangumi 的原样。顺序：main（正篇）→ prequel（前传）→ sequel（后续）
+                → movie（剧场版）→ extra（番外：OVA、OAD、SP、番外篇、网络短篇这一类）→ other（其他：总集篇、衍生、相同世界观，
+                界面默认收起）。组内按开播日期排，空组不出现。main 只在这部不是正篇时有，列它所属系列的正篇（几季都列，不再分前传后续），
+                所属系列只靠 Bangumi 上这一部自己记的关系找：先看它记的主线故事、全集里第一部正篇，没有时沿它记的前传续集找最近的正篇；
+                不看名字、年份，找不到就没有这一组。prequel、sequel 只在这部是正篇时有。线上不是正篇的（剧场版、OVA、总集篇…）
+                排进 movie、extra、other。同一部只出现一次，这部本身不出现；角色出演、不同世界观、联动、改编、其他这几种关系不出现。
+                成人向的照单个取条目的规矩回（带 nsfw），客户端按设置滤。2026-11-20 新加。
+              items:
+                type: object
+                required: [id, name, name_cn, platform, date, eps, poster, nsfw, relation, group]
+                properties:
+                  id: {type: integer}
+                  name: {type: string}
+                  name_cn: {type: string}
+                  platform: {type: string, nullable: true}
+                  date: {type: string, nullable: true}
+                  eps: {type: integer, nullable: true}
+                  poster: {type: string, nullable: true, pattern: '^p/\d+/[0-9a-f]{12}$'}
+                  nsfw: {type: boolean}
+                  relation: {type: string, nullable: true, description: 'Bangumi 上这一部记它的关系名（前传、续集、番外篇、衍生…），原样；不是直接关联的为 null'}
+                  group: {type: string, enum: [main, prequel, sequel, movie, extra, other], description: 摩多加的显示分组，不是关系}
+            sites: {type: object, additionalProperties: {type: string}}
+            source_url: {type: string}
+    Credit:
+      type: object
+      required: [id, name, name_cn]
+      properties:
+        id: {type: integer, nullable: true, description: '人物 id（/v1/persons/{id}）；只有名字时为 null'}
+        name: {type: string}
+        name_cn: {type: string}
+    PersonRef:
+      type: object
+      required: [id, name, name_cn]
+      properties:
+        id: {type: integer}
+        name: {type: string}
+        name_cn: {type: string}
+    Actor:
+      allOf:
+        - $ref: '#/components/schemas/PersonRef'
+        - type: object
+          required: [type]
+          properties:
+            type: {type: integer, description: '配音的版本：0 原版（CV），1 配音，2 演员，3 中配，4 日配，5 英配，6 韩配'}
+    SubjectCharacter:
+      type: object
+      required: [id, name, name_cn, role, role_name, relation_type, relation, actors]
+      properties:
+        id: {type: integer}
+        name: {type: string}
+        name_cn: {type: string}
+        role: {type: integer, nullable: true, description: '1 角色，2 机体，3 舰船，4 组织机构'}
+        role_name: {type: string, nullable: true}
+        relation_type: {type: integer, description: '在这部番里：1 主角，2 配角，3 客串，4 闲角，5 旁白，6 声库'}
+        relation: {type: string, nullable: true}
+        actors: {type: array, items: {$ref: '#/components/schemas/Actor'}}
+    PeopleFields:
+      type: object
+      required: [id, name, name_cn, aliases, gender, birthday, birth_year, birth_month, birth_day, blood_type, height, summary, collects, source_url]
+      properties:
+        id: {type: integer}
+        name: {type: string, description: 原名}
+        name_cn: {type: string, description: 资料表的简体中文名，没有时为空字符串}
+        aliases: {type: array, items: {type: string}, description: 资料表的别名（第二中文名、英文名、日文名、假名、罗马字、昵称…）}
+        gender: {type: string, nullable: true, description: 资料表的写法（男、女…）}
+        birthday: {type: string, nullable: true, description: 资料表的写法}
+        birth_year: {type: integer, nullable: true}
+        birth_month: {type: integer, nullable: true}
+        birth_day: {type: integer, nullable: true}
+        blood_type: {type: string, nullable: true, enum: [A, B, O, AB]}
+        height: {type: string, nullable: true, description: 资料表的写法（如 153cm）}
+        summary: {type: string}
+        collects: {type: integer, description: Bangumi 上收藏这个人物或角色的人数}
+        source_url: {type: string}
+    Person:
+      allOf:
+        - $ref: '#/components/schemas/PeopleFields'
+        - type: object
+          required: [type, type_name, career, career_names, works_total, works, roles_total, roles]
+          properties:
+            type: {type: integer, nullable: true, description: '1 个人，2 公司，3 组合'}
+            type_name: {type: string, nullable: true}
+            career: {type: array, items: {type: string, enum: [producer, mangaka, artist, seiyu, writer, illustrator, actor]}}
+            career_names: {type: array, items: {type: string}, description: 制作人员、漫画家、音乐人、声优、作家、绘师、演员}
+            works_total: {type: integer}
+            works:
+              type: array
+              maxItems: 50
+              items:
+                type: object
+                required: [id, name, name_cn, platform, date, eps, poster, nsfw, positions]
+                properties:
+                  id: {type: integer}
+                  name: {type: string}
+                  name_cn: {type: string}
+                  platform: {type: string, nullable: true}
+                  date: {type: string, nullable: true}
+                  eps: {type: integer, nullable: true, description: 话数}
+                  poster: {type: string, nullable: true, pattern: '^p/\d+/[0-9a-f]{12}$'}
+                  nsfw: {type: boolean}
+                  positions:
+                    type: array
+                    items:
+                      type: object
+                      required: [position, name]
+                      properties:
+                        position: {type: integer, description: Bangumi 的职位编号}
+                        name: {type: string, description: '职位名（导演、脚本、动画制作…，和 Bangumi 资料表的写法一样）'}
+            roles_total: {type: integer}
+            roles:
+              type: array
+              maxItems: 50
+              items:
+                type: object
+                required: [character, subject, relation_type, relation]
+                properties:
+                  character: {$ref: '#/components/schemas/PersonRef'}
+                  subject:
+                    type: object
+                    required: [id, name, name_cn, nsfw]
+                    properties:
+                      id: {type: integer}
+                      name: {type: string}
+                      name_cn: {type: string}
+                      nsfw: {type: boolean}
+                  relation_type: {type: integer, nullable: true}
+                  relation: {type: string, nullable: true}
+    Character:
+      allOf:
+        - $ref: '#/components/schemas/PeopleFields'
+        - type: object
+          required: [role, role_name, weight, bwh, subjects_total, subjects]
+          properties:
+            role: {type: integer, nullable: true, description: '1 角色，2 机体，3 舰船，4 组织机构'}
+            role_name: {type: string, nullable: true}
+            weight: {type: string, nullable: true}
+            bwh: {type: string, nullable: true}
+            subjects_total: {type: integer}
+            subjects:
+              type: array
+              maxItems: 50
+              items:
+                type: object
+                required: [id, name, name_cn, platform, date, eps, poster, nsfw, relation_type, relation, actors]
+                properties:
+                  id: {type: integer}
+                  name: {type: string}
+                  name_cn: {type: string}
+                  platform: {type: string, nullable: true}
+                  date: {type: string, nullable: true}
+                  eps: {type: integer, nullable: true, description: 话数}
+                  poster: {type: string, nullable: true, pattern: '^p/\d+/[0-9a-f]{12}$'}
+                  nsfw: {type: boolean}
+                  relation_type: {type: integer}
+                  relation: {type: string, nullable: true}
+                  actors: {type: array, items: {$ref: '#/components/schemas/Actor'}}
+    Episode:
+      type: object
+      required: [id, type, sort, ep, name, name_cn, airdate, duration]
+      properties:
+        id: {type: integer}
+        type: {type: integer}
+        sort: {type: number}
+        ep: {type: number, nullable: true}
+        name: {type: string}
+        name_cn: {type: string}
+        airdate: {type: string, nullable: true}
+        duration: {type: string, nullable: true}

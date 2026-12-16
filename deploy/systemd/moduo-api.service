@@ -1,0 +1,20 @@
+[Unit]
+Description=Moduo API
+After=network-online.target
+
+[Service]
+User=moduo
+Group=moduo
+WorkingDirectory=/opt/moduo/current
+ExecStart=/opt/moduo/current/moduo-server --home /var/lib/moduo --host 127.0.0.1 --port 8080 --trust-proxy --serve-posters --t2s data/TSCharacters.txt --match-overrides data/match-overrides.tsv --endpoints /etc/moduo/endpoints.json
+Restart=always
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/moduo
+MemoryMax=900M
+
+[Install]
+WantedBy=multi-user.target

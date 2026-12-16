@@ -1,0 +1,1 @@
+{"version": 1, "issued_at": "2026-11-15T00:00:00Z", "expires_at": "2027-05-15T00:00:00Z", "api": ["https://api.example.com", "https://api2.example.net"], "images": ["https://img.example.com"]}

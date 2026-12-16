@@ -1,0 +1,26 @@
+name: moduo_server
+description: Moduo's server. Anime catalog from the Bangumi data export, its /v1 API, posters and updates.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+
+dependencies:
+  args: ^2.7.0
+  crypto: ^3.0.3
+  cryptography: ^2.7.0
+  image: ^4.8.0
+  path: ^1.9.1
+  shelf: ^1.4.2
+  shelf_router: ^1.1.4
+  sqlite3: ^2.9.4
+  moduo_protocol:
+    path: packages/moduo_protocol
+  # 认番的共用包在摩多应用仓库里（客户端和服务端用同一份），两个仓库并排放：<父目录>/moduo/app 和 <父目录>/moduo-server。
+  moduo_match:
+    path: packages/moduo_match
+
+dev_dependencies:
+  test: ^1.29.0
+  yaml: ^3.1.2

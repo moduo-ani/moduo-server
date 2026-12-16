@@ -1,0 +1,3489 @@
+{
+ "items": [
+  {
+   "title": "機動戦士ガンダム",
+   "titleTranslate": {
+    "zh-Hans": [
+     "机动战士高达",
+     "机动战士高达0079"
+    ]
+   },
+   "type": "tv",
+   "lang": "ja",
+   "officialSite": "http://www.gundam.jp/",
+   "begin": "1979-04-07T12:00:00.000Z",
+   "end": "1980-01-26T12:30:00.000Z",
+   "sites": [
+    {
+     "site": "qq",
+     "id": "r/rxg1rnfy9m736q3",
+     "begin": ""
+    },
+    {
+     "site": "bangumi",
+     "id": "50"
+    },
+    {
+     "site": "unext",
+     "id": "SID0012888",
+     "begin": "2010-03-31T15:00:00.000Z",
+     "broadcast": "R/2010-03-31T15:00:00.000Z/P7D"
+    },
+    {
+     "site": "danime",
+     "id": "20230",
+     "begin": "2024-06-30T15:00:00.000Z",
+     "broadcast": "R/2024-06-30T15:00:00.000Z/P7D"
+    },
+    {
+     "site": "prime",
+     "id": "B0DWSMLZ6F",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "tmdb",
+     "id": "tv/21731"
+    },
+    {
+     "site": "mal",
+     "id": "80"
+    },
+    {
+     "site": "anidb",
+     "id": "715"
+    },
+    {
+     "site": "aniList",
+     "id": "80"
+    }
+   ]
+  },
+  {
+   "title": "攻殻機動隊",
+   "titleTranslate": {
+    "zh-Hans": [
+     "攻壳机动队"
+    ],
+    "zh-Hant": [
+     "攻殼機動隊 1995",
+     "攻殼機動隊"
+    ],
+    "en": [
+     "Ghost in the Shell"
+    ]
+   },
+   "type": "movie",
+   "lang": "ja",
+   "officialSite": "",
+   "begin": "1995-11-18T16:00:00.000Z",
+   "end": "1995-11-18T17:30:00.000Z",
+   "sites": [
+    {
+     "site": "qq",
+     "id": "w/wicl987c39zqmkh",
+     "begin": ""
+    },
+    {
+     "site": "bangumi",
+     "id": "237"
+    },
+    {
+     "site": "netflix",
+     "id": "540533",
+     "begin": "2022-05-08T16:00:00.000Z",
+     "broadcast": "R/2022-05-08T16:00:00.000Z/P7D"
+    },
+    {
+     "site": "unext",
+     "id": "SID0012986",
+     "begin": "2020-05-21T03:00:00.000Z",
+     "broadcast": "R/2020-05-21T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "danime",
+     "id": "22232",
+     "begin": "2021-09-16T15:00:00.000Z",
+     "broadcast": "R/2021-09-16T15:00:00.000Z/P7D"
+    },
+    {
+     "site": "tmdb",
+     "id": "movie/9323"
+    },
+    {
+     "site": "mal",
+     "id": "43"
+    },
+    {
+     "site": "anidb",
+     "id": "61"
+    },
+    {
+     "site": "aniList",
+     "id": "43"
+    },
+    {
+     "site": "prime",
+     "id": "B0G2ZPV45N",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "bilibili",
+     "id": "28230053",
+     "begin": "2026-07-10T16:00:01.000Z",
+     "broadcast": "R/2026-07-10T16:00:01.000Z/P7D"
+    },
+    {
+     "site": "gamer",
+     "id": "16812",
+     "begin": "2026-11-05T16:00:00.000Z",
+     "broadcast": "R/2026-11-05T16:00:00.000Z/P7D"
+    }
+   ]
+  },
+  {
+   "title": "COWBOY BEBOP",
+   "titleTranslate": {
+    "zh-Hans": [
+     "星际牛仔",
+     "赏金猎人",
+     "宇宙牛仔"
+    ],
+    "zh-Hant": [
+     "星際牛仔"
+    ]
+   },
+   "type": "tv",
+   "lang": "ja",
+   "officialSite": "http://www.sunrise-anime.jp/sunrise-inc/works/detail.php?cid=41",
+   "begin": "1998-10-23T09:00:00.000Z",
+   "end": "1999-04-23T15:30:00.000Z",
+   "sites": [
+    {
+     "site": "bangumi",
+     "id": "253"
+    },
+    {
+     "site": "netflix",
+     "id": "80001305",
+     "begin": "2021-10-20T00:00:00.000Z",
+     "broadcast": "R/2021-10-20T00:00:00.000Z/P7D"
+    },
+    {
+     "site": "bilibili",
+     "id": "5383",
+     "begin": "2016-07-26T09:52:27.000Z",
+     "broadcast": "R/2016-07-26T09:52:27.000Z/P7D",
+     "comment": "SP"
+    },
+    {
+     "site": "unext",
+     "id": "SID0012856",
+     "begin": "2019-02-28T03:00:00.000Z",
+     "broadcast": "R/2019-02-28T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "nicovideo",
+     "id": "cowboy-bebop",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "danime",
+     "id": "11314",
+     "begin": "2017-02-24T01:00:00.000Z",
+     "broadcast": "R/2017-02-24T01:00:00.000Z/P7D"
+    },
+    {
+     "site": "tmdb",
+     "id": "tv/30991"
+    },
+    {
+     "site": "mal",
+     "id": "1"
+    },
+    {
+     "site": "aniList",
+     "id": "1"
+    },
+    {
+     "site": "anidb",
+     "id": "23"
+    },
+    {
+     "site": "abema",
+     "id": "13-9",
+     "begin": "",
+     "broadcast": ""
+    }
+   ]
+  },
+  {
+   "title": "ちょびっツ",
+   "titleTranslate": {
+    "en": [
+     "Chobits"
+    ],
+    "zh-Hans": [
+     "人形电脑天使心",
+     "人型电脑天使心"
+    ]
+   },
+   "type": "tv",
+   "lang": "ja",
+   "officialSite": "http://www.tbs.co.jp/chobits/",
+   "begin": "2002-04-02T18:00:00.000Z",
+   "end": "2002-09-24T19:00:00.000Z",
+   "sites": [
+    {
+     "site": "qq",
+     "id": "q/q8djn5p1r06jvbn",
+     "begin": ""
+    },
+    {
+     "site": "bangumi",
+     "id": "12"
+    },
+    {
+     "site": "bilibili",
+     "id": "2061",
+     "begin": "2002-04-01T16:00:00.000Z",
+     "broadcast": "R/2011-06-22T20:44:00.000Z/P7D"
+    },
+    {
+     "site": "iqiyi",
+     "id": "a_19rrhuee75",
+     "begin": "2019-01-25T03:14:50.000Z"
+    },
+    {
+     "site": "unext",
+     "id": "SID0004810",
+     "begin": "2022-05-30T03:00:00.000Z",
+     "broadcast": "R/2022-05-30T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "danime",
+     "id": "23639",
+     "begin": "2022-12-16T01:00:00.000Z",
+     "broadcast": "R/2022-12-16T01:00:00.000Z/P7D"
+    },
+    {
+     "site": "tmdb",
+     "id": "tv/37527"
+    },
+    {
+     "site": "mal",
+     "id": "59"
+    },
+    {
+     "site": "anidb",
+     "id": "12"
+    },
+    {
+     "site": "aniList",
+     "id": "59"
+    }
+   ]
+  },
+  {
+   "title": "イノセンス",
+   "titleTranslate": {
+    "zh-Hans": [
+     "攻壳机动队2 无罪"
+    ]
+   },
+   "type": "movie",
+   "lang": "ja",
+   "officialSite": "",
+   "begin": "2004-03-06T16:00:00.000Z",
+   "end": "2004-03-06T16:00:00.000Z",
+   "comment": "",
+   "sites": [
+    {
+     "site": "bangumi",
+     "id": "238"
+    },
+    {
+     "site": "unext",
+     "id": "SID0038964",
+     "begin": "2020-04-26T03:00:00.000Z",
+     "broadcast": "R/2020-04-26T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "danime",
+     "id": "25132",
+     "begin": "2021-11-12T01:00:00.000Z",
+     "broadcast": "R/2021-11-12T01:00:00.000Z/P7D"
+    },
+    {
+     "site": "tmdb",
+     "id": "movie/12140"
+    },
+    {
+     "site": "mal",
+     "id": "468"
+    },
+    {
+     "site": "anidb",
+     "id": "890"
+    },
+    {
+     "site": "aniList",
+     "id": "468"
+    },
+    {
+     "site": "prime",
+     "id": "B0B8RK9MZW",
+     "begin": "",
+     "broadcast": ""
+    }
+   ]
+  },
+  {
+   "title": "AIR",
+   "titleTranslate": {
+    "zh-Hans": [
+     "AIR"
+    ],
+    "en": [
+     "AIR"
+    ]
+   },
+   "type": "tv",
+   "lang": "ja",
+   "officialSite": "http://www.tbs.co.jp/anime/air/",
+   "begin": "2005-01-06T15:30:00.000Z",
+   "end": "2005-03-24T16:00:00.000Z",
+   "sites": [
+    {
+     "site": "qq",
+     "id": "6/6kqmd0vvva39lba",
+     "begin": ""
+    },
+    {
+     "site": "bangumi",
+     "id": "234"
+    },
+    {
+     "site": "bilibili",
+     "id": "1816",
+     "begin": "2005-01-05T16:00:00.000Z",
+     "broadcast": "R/2018-07-21T09:41:00.000Z/P7D"
+    },
+    {
+     "site": "nicovideo",
+     "id": "air_anime",
+     "begin": "2018-12-27T15:00:00.000Z",
+     "broadcast": "R/2018-12-27T15:00:00.000Z/P7D"
+    },
+    {
+     "site": "unext",
+     "id": "SID0002482",
+     "begin": "2019-11-30T03:00:00.000Z",
+     "broadcast": "R/2019-11-30T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "danime",
+     "id": "20331",
+     "begin": "2015-09-18T01:00:00.000Z",
+     "broadcast": "R/2015-09-18T01:00:00.000Z/P7D"
+    },
+    {
+     "site": "tmdb",
+     "id": "tv/26201"
+    },
+    {
+     "site": "mal",
+     "id": "101"
+    },
+    {
+     "site": "anidb",
+     "id": "2002"
+    },
+    {
+     "site": "aniList",
+     "id": "101"
+    }
+   ]
+  },
+  {
+   "title": "時をかける少女",
+   "titleTranslate": {
+    "zh-Hans": [
+     "穿越时空的少女",
+     "跳躍吧！時空少女"
+    ]
+   },
+   "type": "movie",
+   "lang": "ja",
+   "officialSite": "http://www.kadokawa.co.jp/tokikake/",
+   "begin": "2006-07-14T16:00:00.000Z",
+   "end": "2006-07-14T16:00:00.000Z",
+   "sites": [
+    {
+     "site": "bangumi",
+     "id": "242"
+    },
+    {
+     "site": "bilibili",
+     "id": "24078736",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "unext",
+     "id": "SID0034159",
+     "begin": "2025-08-09T15:00:00.000Z",
+     "broadcast": "R/2025-08-09T15:00:00.000Z/P7D"
+    },
+    {
+     "site": "tmdb",
+     "id": "movie/14069"
+    },
+    {
+     "site": "danime",
+     "id": "22233",
+     "begin": "2025-11-28T15:00:00.000Z",
+     "broadcast": "R/2025-11-28T15:00:00.000Z/P7D"
+    },
+    {
+     "site": "prime",
+     "id": "B0FLNP4BPL",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "mal",
+     "id": "2236"
+    },
+    {
+     "site": "anidb",
+     "id": "4151"
+    },
+    {
+     "site": "aniList",
+     "id": "2236"
+    }
+   ]
+  },
+  {
+   "title": "CLANNAD",
+   "titleTranslate": {
+    "zh-Hans": [
+     "CLANNAD",
+     "小镇家族"
+    ],
+    "zh-Hant": [
+     "CLANNAD"
+    ]
+   },
+   "type": "tv",
+   "lang": "ja",
+   "officialSite": "http://www.tbs.co.jp/clannad/clannad1/",
+   "begin": "2007-10-04T17:25:00.000Z",
+   "end": "2008-03-20T17:25:00.000Z",
+   "sites": [
+    {
+     "site": "bilibili",
+     "id": "1177",
+     "begin": "2011-06-11T03:24:00.000Z",
+     "broadcast": "R/2011-06-11T03:24:00.000Z/P7D"
+    },
+    {
+     "site": "qq",
+     "id": "d/dgls5z543q3viyq",
+     "begin": ""
+    },
+    {
+     "site": "bangumi",
+     "id": "51"
+    },
+    {
+     "site": "nicovideo",
+     "id": "clannad",
+     "begin": "2017-12-24T03:00:00.000Z"
+    },
+    {
+     "site": "iqiyi",
+     "id": "a_19rrh7qyzp",
+     "begin": "2018-03-01T03:24:11.000Z"
+    },
+    {
+     "site": "unext",
+     "id": "SID0002554",
+     "begin": "2022-04-01T03:00:00.000Z",
+     "broadcast": "R/2022-04-01T03:00:00.000Z/P7D",
+     "comment": "番外編 「もうひとつの世界 智代編」: SID0003423, 番外編 「夏休みの出来事」: SID0003422"
+    },
+    {
+     "site": "danime",
+     "id": "20340",
+     "begin": "2015-09-18T01:00:00.000Z",
+     "broadcast": "R/2015-09-18T01:00:00.000Z/P7D",
+     "comment": "番外編 「夏休みの出来事」: 23998"
+    },
+    {
+     "site": "tmdb",
+     "id": "tv/24835"
+    },
+    {
+     "site": "mal",
+     "id": "2167"
+    },
+    {
+     "site": "anidb",
+     "id": "5101"
+    },
+    {
+     "site": "aniList",
+     "id": "2167"
+    },
+    {
+     "site": "abema",
+     "id": "19-195",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "gamer",
+     "id": "549",
+     "begin": "2026-10-31T16:00:00.000Z",
+     "broadcast": "R/2026-10-31T16:00:00.000Z/P7D"
+    }
+   ]
+  },
+  {
+   "title": "神霊狩／GHOST HOUND",
+   "titleTranslate": {
+    "zh-Hans": [
+     "神灵狩"
+    ]
+   },
+   "type": "tv",
+   "lang": "ja",
+   "officialSite": "http://anime.goo.ne.jp/special/ghosthound/",
+   "begin": "2007-10-18T14:30:00.000Z",
+   "end": "2008-04-03T15:30:00.000Z",
+   "sites": [
+    {
+     "site": "bangumi",
+     "id": "244"
+    },
+    {
+     "site": "bilibili",
+     "id": "1329",
+     "begin": "2007-10-17T16:00:00.000Z",
+     "broadcast": "R/2018-09-13T01:55:00.000Z/P7D"
+    },
+    {
+     "site": "unext",
+     "id": "SID0026308",
+     "begin": "2019-06-23T03:00:00.000Z",
+     "broadcast": "R/2019-06-23T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "danime",
+     "id": "21016",
+     "begin": "2016-07-22T01:00:00.000Z",
+     "broadcast": "R/2016-07-22T01:00:00.000Z/P7D"
+    },
+    {
+     "site": "tmdb",
+     "id": "tv/36024"
+    },
+    {
+     "site": "mal",
+     "id": "2596"
+    },
+    {
+     "site": "anidb",
+     "id": "5127"
+    },
+    {
+     "site": "aniList",
+     "id": "2596"
+    }
+   ]
+  },
+  {
+   "title": "劇場版 空の境界 第一章 俯瞰風景",
+   "titleTranslate": {
+    "zh-Hans": [
+     "剧场版 空之境界 第一章 俯瞰风景"
+    ]
+   },
+   "type": "movie",
+   "lang": "ja",
+   "officialSite": "http://www.karanokyoukai.com/",
+   "begin": "2007-11-30T16:00:00.000Z",
+   "broadcast": "",
+   "end": "2007-11-30T16:50:00.000Z",
+   "comment": "",
+   "sites": [
+    {
+     "site": "bangumi",
+     "id": "233"
+    },
+    {
+     "site": "unext",
+     "id": "SID0066393",
+     "begin": "2022-02-23T03:00:00.000Z",
+     "broadcast": "R/2022-02-23T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "tmdb",
+     "id": "movie/23150"
+    },
+    {
+     "site": "anidb",
+     "id": "4932"
+    },
+    {
+     "site": "danime",
+     "id": "29372",
+     "begin": "2026-10-29T15:00:00.000Z",
+     "broadcast": "R/2026-10-29T15:00:00.000Z/P7D"
+    }
+   ]
+  },
+  {
+   "title": "コードギアス 反逆のルルーシュR2",
+   "titleTranslate": {
+    "en": [
+     "Code Geass: Lelouch of the Rebellion R2"
+    ],
+    "zh-Hans": [
+     "Code Geass 反叛的鲁路修R2",
+     "CODE GEASS 反叛的鲁路修 第2季",
+     "叛逆的鲁路修R2",
+     "叛逆的勒鲁什R2",
+     "叛逆的鲁鲁修R2",
+     "叛逆的勒路什R2"
+    ],
+    "zh-Hant": [
+     "Code Geass 叛逆的魯魯修 R2",
+     "Code Geass 反叛的魯路修 R2"
+    ]
+   },
+   "type": "tv",
+   "lang": "ja",
+   "officialSite": "http://www.geass.jp/",
+   "begin": "2008-04-06T08:00:00.000Z",
+   "end": "2008-09-28T08:30:00.000Z",
+   "sites": [
+    {
+     "site": "iqiyi",
+     "id": "a_19rrh9mhxp",
+     "begin": "2016-08-31T16:03:06.000Z"
+    },
+    {
+     "site": "bangumi",
+     "id": "8"
+    },
+    {
+     "site": "ani_one_asia",
+     "id": "PLOOHkLtae0zQ",
+     "url": "https://www.youtube.com/show/VLPLOOHkLtae0zQ?season=2&sbp=CgEyGgAqC05aeU8tRkZ3bUhFQAFKDVBTTFZEUUR6c1pOdWc%253D",
+     "begin": "2021-02-15T16:00:00.000Z",
+     "broadcast": "R/2021-02-15T16:00:00.000Z/P7D"
+    },
+    {
+     "site": "ani_one",
+     "id": "PLREbxPw6bhI8",
+     "url": "https://www.youtube.com/show/VLPLREbxPw6bhI8?season=2&sbp=CgEyGgAqC3hjOXZNZkhNUm84QAFKDVBTTHk3c0haRzdualE%253D",
+     "begin": "2022-07-27T16:00:00.000Z",
+     "broadcast": "R/2022-07-27T16:00:00.000Z/P7D"
+    },
+    {
+     "site": "unext",
+     "id": "SID0013601",
+     "begin": "2015-05-01T15:00:00.000Z",
+     "broadcast": "R/2015-05-01T15:00:00.000Z/P7D"
+    },
+    {
+     "site": "gamer_hk",
+     "id": "15993",
+     "begin": "2024-06-03T01:40:00.000Z",
+     "broadcast": "R/2024-06-03T01:40:00.000Z/P7D"
+    },
+    {
+     "site": "nicovideo",
+     "id": "geass-r2-anime",
+     "begin": "2020-03-06T15:00:00.000Z",
+     "broadcast": "R/2020-03-06T15:00:00.000Z/P7D"
+    },
+    {
+     "site": "danime",
+     "id": "20053",
+     "begin": "2016-11-18T01:00:00.000Z",
+     "broadcast": "R/2016-11-18T01:00:00.000Z/P7D"
+    },
+    {
+     "site": "gamer",
+     "id": "15993",
+     "begin": "2024-06-03T01:40:00.000Z",
+     "broadcast": "R/2024-06-03T01:40:00.000Z/P7D"
+    },
+    {
+     "site": "tmdb",
+     "id": "tv/31724/season/2"
+    },
+    {
+     "site": "mal",
+     "id": "2904"
+    },
+    {
+     "site": "anidb",
+     "id": "5373"
+    },
+    {
+     "site": "aniList",
+     "id": "2904"
+    },
+    {
+     "site": "crunchyroll",
+     "id": "GY2P9ED0Y",
+     "begin": "2021-06-23T14:00:00.000Z",
+     "broadcast": "R/2021-06-23T14:00:00.000Z/P7D"
+    }
+   ]
+  },
+  {
+   "title": "マクロスFRONTIER",
+   "titleTranslate": {
+    "en": [
+     "Macross Frontier"
+    ],
+    "zh-Hans": [
+     "超时空要塞Frontier",
+     "超时空要塞F",
+     "超时空要塞 边界",
+     "超时空要塞 开拓者"
+    ],
+    "zh-Hant": [
+     "超時空要塞F"
+    ]
+   },
+   "type": "tv",
+   "lang": "ja",
+   "officialSite": "http://www.macrossf.com/",
+   "begin": "2008-04-03T15:55:00.000Z",
+   "end": "2008-09-25T16:55:00.000Z",
+   "sites": [
+    {
+     "site": "qq",
+     "id": "5/5ao8fwnu2qpl5xf",
+     "begin": ""
+    },
+    {
+     "site": "bangumi",
+     "id": "236"
+    },
+    {
+     "site": "bilibili",
+     "id": "1189",
+     "begin": "2008-04-02T16:00:00.000Z",
+     "broadcast": "R/2010-08-18T17:19:00.000Z/P7D"
+    },
+    {
+     "site": "unext",
+     "id": "SID0016944",
+     "begin": "2022-07-31T15:00:00.000Z",
+     "broadcast": "R/2022-07-31T15:00:00.000Z/P7D"
+    },
+    {
+     "site": "disneyplus",
+     "id": "QaxTFbviL4Ck",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "danime",
+     "id": "20494",
+     "begin": "2015-12-25T01:00:00.000Z",
+     "broadcast": "R/2015-12-25T01:00:00.000Z/P7D"
+    },
+    {
+     "site": "nicovideo",
+     "id": "macross_f",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "tmdb",
+     "id": "tv/5857"
+    },
+    {
+     "site": "mal",
+     "id": "3572"
+    },
+    {
+     "site": "anidb",
+     "id": "5415"
+    },
+    {
+     "site": "aniList",
+     "id": "3572"
+    }
+   ]
+  },
+  {
+   "title": "とある科学の超電磁砲",
+   "titleTranslate": {
+    "zh-Hans": [
+     "科学超电磁炮",
+     "某科学的超电磁炮"
+    ],
+    "zh-Hant": [
+     "科學超電磁砲",
+     "魔法禁書目錄外傳 科學超電磁砲"
+    ]
+   },
+   "type": "tv",
+   "lang": "ja",
+   "officialSite": "http://www.project-railgun.net/1/",
+   "begin": "2009-10-02T17:30:00.000Z",
+   "end": "2010-03-19T17:00:00.000Z",
+   "sites": [
+    {
+     "site": "iqiyi",
+     "id": "a_19rrh9odwl",
+     "begin": "2016-08-16T02:36:05.000Z"
+    },
+    {
+     "site": "bangumi",
+     "id": "2585"
+    },
+    {
+     "site": "nicovideo",
+     "id": "ch642",
+     "begin": "2010-09-17T03:00:01.000Z",
+     "broadcast": "R/2010-09-17T03:00:01.000Z/P7D"
+    },
+    {
+     "site": "bilibili",
+     "id": "425",
+     "begin": "2009-10-01T16:00:00.000Z",
+     "broadcast": "R/2016-02-24T03:35:00.000Z/P7D"
+    },
+    {
+     "site": "muse_hk",
+     "id": "PLuxqoToY7UchoOeTFg7F04N_ohKEskLW6",
+     "begin": "2019-10-04T16:00:00.000Z",
+     "broadcast": "R/2019-10-04T16:00:00.000Z/P7D"
+    },
+    {
+     "site": "unext",
+     "id": "SID0013218",
+     "begin": "2018-05-05T03:00:00.000Z",
+     "broadcast": "R/2018-05-05T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "gamer_hk",
+     "id": "25700",
+     "begin": "2016-01-09T04:28:00.000Z",
+     "broadcast": "R/2016-01-09T04:28:00.000Z/P7D"
+    },
+    {
+     "site": "danime",
+     "id": "10107",
+     "begin": "2012-10-05T01:00:00.000Z",
+     "broadcast": "R/2012-10-05T01:00:00.000Z/P7D"
+    },
+    {
+     "site": "gamer",
+     "id": "25700",
+     "begin": "2016-01-09T04:28:00.000Z",
+     "broadcast": "R/2016-01-09T04:28:00.000Z/P7D"
+    },
+    {
+     "site": "muse_tw",
+     "id": "PLPxqaqPoolfQ",
+     "url": "https://www.youtube.com/show/VLPLPxqaqPoolfQ?sbp=KgtQV19fclRtZ1ZNd0AB",
+     "begin": "2019-09-21T14:30:10.000Z",
+     "broadcast": "R/2019-09-21T14:30:10.000Z/P7D"
+    },
+    {
+     "site": "tmdb",
+     "id": "tv/30977"
+    },
+    {
+     "site": "abema",
+     "id": "25-26d-6nt9ibcd",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "mal",
+     "id": "6213"
+    },
+    {
+     "site": "anidb",
+     "id": "6460"
+    },
+    {
+     "site": "aniList",
+     "id": "6213"
+    }
+   ]
+  },
+  {
+   "title": "OVA とある科学の超電磁砲",
+   "titleTranslate": {
+    "zh-Hans": [
+     "某科学的超电磁炮 OVA",
+     "科学超电磁炮 OVA",
+     "科学的超电磁炮 OVA"
+    ]
+   },
+   "type": "ova",
+   "lang": "ja",
+   "officialSite": "http://www.project-railgun.net/",
+   "begin": "2010-10-28T16:00:00.000Z",
+   "broadcast": "",
+   "end": "2010-10-28T16:00:00.000Z",
+   "comment": "",
+   "sites": [
+    {
+     "site": "bangumi",
+     "id": "98371"
+    },
+    {
+     "site": "unext",
+     "id": "SID0013219",
+     "begin": "2018-05-05T03:00:00.000Z",
+     "broadcast": "R/2018-05-05T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "danime",
+     "id": "10109",
+     "begin": "2013-10-04T01:00:00.000Z",
+     "broadcast": "R/2013-10-04T01:00:00.000Z/P7D"
+    },
+    {
+     "site": "tmdb",
+     "id": "tv/30977/season/0/episode/4"
+    }
+   ]
+  },
+  {
+   "title": "進撃の巨人",
+   "titleTranslate": {
+    "en": [
+     "attack on titan"
+    ],
+    "zh-Hans": [
+     "进击的巨人",
+     "自由之翼",
+     "進擊的巨人"
+    ],
+    "zh-Hant": [
+     "進擊的巨人"
+    ]
+   },
+   "type": "tv",
+   "lang": "ja",
+   "officialSite": "http://shingeki.tv/",
+   "begin": "2013-04-06T16:58:00.000Z",
+   "end": "2013-09-28T17:28:00.000Z",
+   "sites": [
+    {
+     "site": "bangumi",
+     "id": "55770"
+    },
+    {
+     "site": "nicovideo",
+     "id": "shingeki",
+     "begin": "2013-04-10T13:30:00.000Z",
+     "broadcast": "R/2013-04-10T13:30:00.000Z/P7D"
+    },
+    {
+     "site": "netflix",
+     "id": "70299043",
+     "begin": "2017-01-10T08:00:00.000Z",
+     "broadcast": "R/2022-01-09T16:00:00.000Z/P7D"
+    },
+    {
+     "site": "disneyplus",
+     "id": "5D0Qx5ecSvHm",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "gamer",
+     "id": "59221",
+     "begin": "2019-08-20T03:00:00.000Z",
+     "broadcast": "R/2019-08-20T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "muse_hk",
+     "id": "PLuxqoToY7UchkFx6Rl70VbQeT10lIKoL7",
+     "begin": "2023-06-11T13:55:55.059Z",
+     "broadcast": "R/2023-06-11T13:55:55.059Z/P7D"
+    },
+    {
+     "site": "abema",
+     "id": "30-5",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "unext",
+     "id": "SID0002648",
+     "begin": "2016-11-10T03:00:00.000Z",
+     "broadcast": "R/2016-11-10T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "gamer_hk",
+     "id": "59221",
+     "begin": "2019-08-20T03:00:00.000Z",
+     "broadcast": "R/2019-08-20T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "dmhy",
+     "id": "进击"
+    },
+    {
+     "site": "danime",
+     "id": "10811",
+     "begin": "2013-05-01T03:00:00.000Z",
+     "broadcast": "R/2013-05-01T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "muse_tw",
+     "id": "PLFlphUH5ofro",
+     "url": "https://www.youtube.com/show/VLPLFlphUH5ofro?sbp=KgtOUzVwbjZZMkwxc0AB",
+     "begin": "2021-11-29T05:00:08.000Z",
+     "broadcast": "R/2021-11-29T05:00:08.000Z/P7D",
+     "comment": "國語: https://www.youtube.com/show/VLPLEvdKEeruqeA?sbp=KgtQUWlhNTZ1ZUp2a0AB"
+    },
+    {
+     "site": "prime",
+     "id": "B0F7FPVKGR",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "tmdb",
+     "id": "tv/1429"
+    },
+    {
+     "site": "mal",
+     "id": "16498"
+    },
+    {
+     "site": "anidb",
+     "id": "9541"
+    },
+    {
+     "site": "aniList",
+     "id": "16498"
+    },
+    {
+     "site": "crunchyroll",
+     "id": "GR751KNZY",
+     "begin": "2013-04-17T17:32:21.000Z",
+     "broadcast": "R/2013-04-17T17:32:21.000Z/P7D"
+    },
+    {
+     "site": "acgnx",
+     "id": "进击"
+    }
+   ]
+  },
+  {
+   "title": "とある科学の超電磁砲S",
+   "titleTranslate": {
+    "zh-Hans": [
+     "科学超电磁炮S",
+     "某科学的超电磁炮S",
+     "科学的超电磁炮S"
+    ],
+    "zh-Hant": [
+     "科學超電磁砲Ｓ",
+     "科學超電磁砲S2",
+     "魔法禁書目錄外傳 科學超電磁砲 第二季"
+    ]
+   },
+   "type": "tv",
+   "lang": "ja",
+   "officialSite": "http://www.project-railgun.net/index.html",
+   "begin": "2013-04-12T14:30:00.000Z",
+   "end": "2013-09-27T15:00:00.000Z",
+   "sites": [
+    {
+     "site": "iqiyi",
+     "id": "a_19rrjwiwi1",
+     "begin": "2013-04-13T02:08:44.000Z"
+    },
+    {
+     "site": "bangumi",
+     "id": "51928"
+    },
+    {
+     "site": "nicovideo",
+     "id": "railgun-s",
+     "begin": "2013-04-19T14:00:00.000Z",
+     "broadcast": "R/2013-04-19T14:00:00.000Z/P7D"
+    },
+    {
+     "site": "bilibili",
+     "id": "427",
+     "begin": "2013-04-11T16:00:00.000Z",
+     "broadcast": "R/2015-10-01T05:24:00.000Z/P7D"
+    },
+    {
+     "site": "muse_hk",
+     "id": "PLuxqoToY7UchL8hhmBeb-W17GFGnEhbQS",
+     "begin": "2019-07-17T16:00:00.000Z",
+     "broadcast": "R/2019-07-17T16:00:00.000Z/P7D"
+    },
+    {
+     "site": "gamer",
+     "id": "58442",
+     "begin": "2018-06-27T06:30:00.000Z",
+     "broadcast": "R/2018-06-27T06:30:00.000Z/P7D"
+    },
+    {
+     "site": "unext",
+     "id": "SID0015839",
+     "begin": "2018-05-05T03:00:00.000Z",
+     "broadcast": "R/2018-05-05T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "gamer_hk",
+     "id": "58442",
+     "begin": "2018-06-27T06:30:00.000Z",
+     "broadcast": "R/2018-06-27T06:30:00.000Z/P7D"
+    },
+    {
+     "site": "dmhy",
+     "id": "超電磁"
+    },
+    {
+     "site": "danime",
+     "id": "10799",
+     "begin": "2014-10-03T01:00:00.000Z",
+     "broadcast": "R/2014-10-03T01:00:00.000Z/P7D"
+    },
+    {
+     "site": "muse_tw",
+     "id": "PLPxqaqPoolfQ",
+     "url": "https://www.youtube.com/show/VLPLPxqaqPoolfQ?season=2&sbp=CgEyGgAqC1BXX19yVG1nVk13QAFKDVBTUU9yRlRYMlk4Y1k%253D",
+     "begin": "2019-03-06T05:28:27.000Z",
+     "broadcast": "R/2019-03-06T05:28:27.000Z/P7D"
+    },
+    {
+     "site": "tmdb",
+     "id": "tv/30977/season/2"
+    },
+    {
+     "site": "abema",
+     "id": "25-26d-6nt9ibcd",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "mal",
+     "id": "16049"
+    },
+    {
+     "site": "anidb",
+     "id": "9484"
+    },
+    {
+     "site": "aniList",
+     "id": "16049"
+    },
+    {
+     "site": "acgnx",
+     "id": "超電磁"
+    }
+   ]
+  },
+  {
+   "title": "進撃の巨人 OAD",
+   "titleTranslate": {
+    "zh-Hans": [
+     "进击的巨人 OAD"
+    ],
+    "zh-Hant": [
+     "進擊的巨人 OAD"
+    ]
+   },
+   "type": "ova",
+   "lang": "ja",
+   "officialSite": "https://shingeki.tv/",
+   "begin": "2013-12-09T16:00:00.000Z",
+   "end": "2014-08-08T16:30:00.000Z",
+   "sites": [
+    {
+     "site": "bangumi",
+     "id": "80993"
+    },
+    {
+     "site": "muse_hk",
+     "id": "PLuxqoToY7UcisKxV6lK7plJ2rIATfqPOn",
+     "begin": "2022-01-07T16:00:00.000Z",
+     "broadcast": "R/2022-01-07T16:00:00.000Z/P7D"
+    },
+    {
+     "site": "unext",
+     "id": "SID0063895",
+     "begin": "2021-11-29T03:00:00.000Z",
+     "broadcast": "R/2021-11-29T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "gamer_hk",
+     "id": "120947",
+     "begin": "2021-12-19T16:00:00.000Z",
+     "broadcast": "R/2021-12-19T16:00:00.000Z/P7D",
+     "comment": "伊爾澤的筆記, 突然的來訪者: 120948, 困難: 120949"
+    },
+    {
+     "site": "gamer",
+     "id": "120947",
+     "begin": "2021-12-19T16:00:00.000Z",
+     "broadcast": "R/2021-12-19T16:00:00.000Z/P7D",
+     "comment": "伊爾澤的筆記, 突然的來訪者: 120948, 困難: 120949"
+    },
+    {
+     "site": "nicovideo",
+     "id": "shingeki_oad",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "danime",
+     "id": "25143",
+     "begin": "2021-11-29T03:00:00.000Z",
+     "broadcast": "R/2021-11-29T03:00:00.000Z/P7D",
+     "comment": "イルゼの手帳 ―ある調査兵団員の手記―, 突然の来訪者 ―苛まれる青春の呪い―: 25144, 困難: 25145"
+    },
+    {
+     "site": "muse_tw",
+     "id": "PLFlphUH5ofro",
+     "url": "https://www.youtube.com/show/VLPLFlphUH5ofro?sbp=KgtOUzVwbjZZMkwxc0AB",
+     "begin": "2021-11-29T05:00:08.000Z",
+     "broadcast": "R/2021-11-29T05:00:08.000Z/P7D",
+     "comment": "國語: https://www.youtube.com/show/VLPLEvdKEeruqeA?sbp=KgtQUWlhNTZ1ZUp2a0AB"
+    },
+    {
+     "site": "prime",
+     "id": "B0FQKSBZ11",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "tmdb",
+     "id": "tv/1429/season/0/episode/7"
+    },
+    {
+     "site": "mal",
+     "id": "18397"
+    },
+    {
+     "site": "aniList",
+     "id": "18397"
+    },
+    {
+     "site": "anidb",
+     "id": "9826"
+    }
+   ]
+  },
+  {
+   "title": "劇場版 進撃の巨人 前編〜紅蓮の弓矢〜",
+   "titleTranslate": {
+    "zh-Hans": [
+     "剧场版 进击的巨人 前篇～红莲的弓矢～"
+    ],
+    "zh-Hant": [
+     "劇場版 進擊的巨人 前編 紅蓮的弓矢"
+    ]
+   },
+   "type": "movie",
+   "lang": "ja",
+   "officialSite": "",
+   "begin": "2014-11-22T16:00:00.000Z",
+   "end": "2014-11-22T16:00:00.000Z",
+   "sites": [
+    {
+     "site": "bangumi",
+     "id": "101266"
+    },
+    {
+     "site": "nicovideo",
+     "id": "shingeki_movie",
+     "begin": "2018-12-27T03:00:00.000Z",
+     "broadcast": "R/2018-12-27T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "gamer",
+     "id": "68751",
+     "begin": "2022-08-18T09:00:00.000Z",
+     "broadcast": "R/2022-08-18T09:00:00.000Z/P7D"
+    },
+    {
+     "site": "muse_hk",
+     "id": "PLuxqoToY7UchkFx6Rl70VbQeT10lIKoL7",
+     "begin": "2023-06-11T13:55:55.059Z",
+     "broadcast": "R/2023-06-11T13:55:55.059Z/P7D"
+    },
+    {
+     "site": "unext",
+     "id": "SID0018728",
+     "begin": "2018-09-01T03:00:00.000Z",
+     "broadcast": "R/2018-09-01T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "gamer_hk",
+     "id": "68751",
+     "begin": "2022-08-18T09:00:00.000Z",
+     "broadcast": "R/2022-08-18T09:00:00.000Z/P7D"
+    },
+    {
+     "site": "danime",
+     "id": "21865",
+     "begin": "2021-06-09T01:00:00.000Z",
+     "broadcast": "R/2021-06-09T01:00:00.000Z/P7D"
+    },
+    {
+     "site": "muse_tw",
+     "id": "PL12UaAf_xzfrMeRvKrk2OnxkpTArc_4HN",
+     "begin": "2021-11-29T05:00:08.000Z",
+     "broadcast": "R/2021-11-29T05:00:08.000Z/P7D",
+     "comment": "國語: PL12UaAf_xzfqPNx7M21380CnVsYqEyRcO"
+    },
+    {
+     "site": "tmdb",
+     "id": "movie/379088"
+    },
+    {
+     "site": "mal",
+     "id": "23775"
+    },
+    {
+     "site": "aniList",
+     "id": "20691"
+    },
+    {
+     "site": "anidb",
+     "id": "10583"
+    }
+   ]
+  },
+  {
+   "title": "進撃の巨人 悔いなき選択 OAD",
+   "titleTranslate": {
+    "zh-Hans": [
+     "进击的巨人 无悔的选择"
+    ],
+    "zh-Hant": [
+     "進擊的巨人: 無悔的選擇"
+    ]
+   },
+   "type": "ova",
+   "lang": "ja",
+   "officialSite": "https://shingeki.tv/",
+   "begin": "2014-12-09T16:00:00.000Z",
+   "end": "2015-04-09T16:30:00.000Z",
+   "sites": [
+    {
+     "site": "bangumi",
+     "id": "110049"
+    },
+    {
+     "site": "muse_hk",
+     "id": "PLuxqoToY7UcisKxV6lK7plJ2rIATfqPOn",
+     "begin": "2022-01-07T16:00:00.000Z",
+     "broadcast": "R/2022-01-07T16:00:00.000Z/P7D"
+    },
+    {
+     "site": "gamer",
+     "id": "71979",
+     "begin": "2021-11-28T15:05:00.000Z",
+     "broadcast": "R/2021-11-28T15:05:00.000Z/P7D",
+     "comment": "後篇: 120636"
+    },
+    {
+     "site": "gamer_hk",
+     "id": "71979",
+     "begin": "2021-11-28T15:05:00.000Z",
+     "broadcast": "R/2021-11-28T15:05:00.000Z/P7D",
+     "comment": "後篇: 120636"
+    },
+    {
+     "site": "danime",
+     "id": "25146",
+     "begin": "2021-12-20T03:00:00.000Z",
+     "broadcast": "R/2021-12-20T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "muse_tw",
+     "id": "PLFlphUH5ofro",
+     "url": "https://www.youtube.com/show/VLPLFlphUH5ofro?sbp=KgtOUzVwbjZZMkwxc0AB",
+     "begin": "2021-01-19T12:00:09.000Z",
+     "broadcast": "R/2021-01-19T12:00:09.000Z/P7D",
+     "comment": "國語: https://www.youtube.com/show/VLPLEvdKEeruqeA?sbp=KgtQUWlhNTZ1ZUp2a0AB"
+    },
+    {
+     "site": "tmdb",
+     "id": "tv/1429/season/0/episode/15"
+    },
+    {
+     "site": "nicovideo",
+     "id": "shingeki_oad",
+     "begin": "",
+     "broadcast": ""
+    }
+   ]
+  },
+  {
+   "title": "劇場版 進撃の巨人 後編〜自由の翼〜",
+   "titleTranslate": {
+    "zh-Hans": [
+     "剧场版 进击的巨人 后篇～自由之翼～"
+    ],
+    "zh-Hant": [
+     "劇場版 進擊的巨人 後編 自由之翼"
+    ]
+   },
+   "type": "movie",
+   "lang": "ja",
+   "officialSite": "",
+   "begin": "2015-06-27T16:00:00.000Z",
+   "end": "2015-06-27T16:00:00.000Z",
+   "sites": [
+    {
+     "site": "bangumi",
+     "id": "101267"
+    },
+    {
+     "site": "nicovideo",
+     "id": "shingeki_movie",
+     "begin": "2018-12-27T03:00:00.000Z",
+     "broadcast": "R/2018-12-27T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "gamer",
+     "id": "68752",
+     "begin": "2022-08-18T09:00:00.000Z",
+     "broadcast": "R/2022-08-18T09:00:00.000Z/P7D"
+    },
+    {
+     "site": "muse_hk",
+     "id": "PLuxqoToY7UchkFx6Rl70VbQeT10lIKoL7",
+     "begin": "2023-06-11T13:55:55.059Z",
+     "broadcast": "R/2023-06-11T13:55:55.059Z/P7D"
+    },
+    {
+     "site": "unext",
+     "id": "SID0022658",
+     "begin": "2018-09-01T03:00:00.000Z",
+     "broadcast": "R/2018-09-01T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "gamer_hk",
+     "id": "68752",
+     "begin": "2022-08-18T09:00:00.000Z",
+     "broadcast": "R/2022-08-18T09:00:00.000Z/P7D"
+    },
+    {
+     "site": "bangumi_moe",
+     "id": "5511812c1fe5c31a190a06e7"
+    },
+    {
+     "site": "danime",
+     "id": "21866",
+     "begin": "2021-06-09T01:00:00.000Z",
+     "broadcast": "R/2021-06-09T01:00:00.000Z/P7D"
+    },
+    {
+     "site": "muse_tw",
+     "id": "PL12UaAf_xzfrMeRvKrk2OnxkpTArc_4HN",
+     "begin": "2021-01-19T12:00:09.000Z",
+     "broadcast": "R/2021-01-19T12:00:09.000Z/P7D",
+     "comment": "國語: PL12UaAf_xzfqPNx7M21380CnVsYqEyRcO"
+    },
+    {
+     "site": "tmdb",
+     "id": "movie/330081"
+    },
+    {
+     "site": "mal",
+     "id": "23777"
+    },
+    {
+     "site": "aniList",
+     "id": "20692"
+    }
+   ]
+  },
+  {
+   "title": "進撃の巨人 Season2",
+   "titleTranslate": {
+    "en": [
+     "attack on titan Season2"
+    ],
+    "zh-Hans": [
+     "进击的巨人 第二季",
+     "自由之翼"
+    ],
+    "zh-Hant": [
+     "進擊的巨人 第二季"
+    ]
+   },
+   "type": "tv",
+   "lang": "ja",
+   "officialSite": "http://shingeki.tv/season2/",
+   "begin": "2017-04-01T13:00:00.000Z",
+   "end": "2017-06-17T13:30:00.000Z",
+   "sites": [
+    {
+     "site": "iqiyi",
+     "id": "a_19rrh9brh9",
+     "begin": "2017-04-01T20:00:00.000Z"
+    },
+    {
+     "site": "bilibili_tw",
+     "id": "5970",
+     "begin": "2017-04-01T20:30:03.000Z",
+     "broadcast": "R/2017-04-01T20:30:03.000Z/P7D"
+    },
+    {
+     "site": "bangumi",
+     "id": "118335"
+    },
+    {
+     "site": "nicovideo",
+     "id": "shingeki_season2",
+     "begin": "2017-03-24T06:00:00.000Z",
+     "broadcast": "R/2017-03-24T06:00:00.000Z/P7D"
+    },
+    {
+     "site": "gamer",
+     "id": "72755",
+     "begin": "2017-04-01T19:27:00.000Z",
+     "broadcast": "R/2017-04-01T19:27:00.000Z/P7D"
+    },
+    {
+     "site": "muse_hk",
+     "id": "PLuxqoToY7UchkFx6Rl70VbQeT10lIKoL7",
+     "begin": "2023-06-11T13:55:55.059Z",
+     "broadcast": "R/2023-06-11T13:55:55.059Z/P7D"
+    },
+    {
+     "site": "disneyplus",
+     "id": "5D0Qx5ecSvHm",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "abema",
+     "id": "30-5",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "unext",
+     "id": "SID0029083",
+     "begin": "2017-04-09T03:00:00.000Z",
+     "broadcast": "R/2017-04-09T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "gamer_hk",
+     "id": "72755",
+     "begin": "2017-04-01T19:27:00.000Z",
+     "broadcast": "R/2017-04-01T19:27:00.000Z/P7D"
+    },
+    {
+     "site": "dmhy",
+     "id": "進擊"
+    },
+    {
+     "site": "bangumi_moe",
+     "id": "58df7ea179c3a0541f4b6203"
+    },
+    {
+     "site": "mikan",
+     "id": "1259"
+    },
+    {
+     "site": "danime",
+     "id": "21484",
+     "begin": "2017-04-02T03:00:00.000Z",
+     "broadcast": "R/2017-04-02T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "muse_tw",
+     "id": "PLFlphUH5ofro",
+     "url": "https://www.youtube.com/show/VLPLFlphUH5ofro?sbp=KgtOUzVwbjZZMkwxc0AB",
+     "begin": "2023-03-12T14:00:09.000Z",
+     "broadcast": "R/2023-03-12T14:00:09.000Z/P7D",
+     "comment": "國語: https://www.youtube.com/show/VLPLEvdKEeruqeA?season=2&sbp=CgEyGgAqC1BRaWE1NnVlSnZrQAFKDVBTWlVxT1ZheXd5ZHc%253D"
+    },
+    {
+     "site": "prime",
+     "id": "B07454HDXL",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "tmdb",
+     "id": "tv/1429/season/2"
+    },
+    {
+     "site": "mal",
+     "id": "25777"
+    },
+    {
+     "site": "anidb",
+     "id": "10944"
+    },
+    {
+     "site": "aniList",
+     "id": "20958"
+    },
+    {
+     "site": "acgnx",
+     "id": "進擊"
+    }
+   ]
+  },
+  {
+   "title": "進撃の巨人 LOST GIRLS",
+   "titleTranslate": {
+    "zh-Hans": [
+     "进击的巨人 LOST GIRLS"
+    ],
+    "zh-Hant": [
+     "進擊的巨人 LOST GIRLS"
+    ]
+   },
+   "type": "ova",
+   "lang": "ja",
+   "officialSite": "https://shingeki.tv/",
+   "begin": "2017-12-08T16:00:00.000Z",
+   "end": "2018-08-09T16:30:00.000Z",
+   "sites": [
+    {
+     "site": "bangumi",
+     "id": "221781"
+    },
+    {
+     "site": "muse_hk",
+     "id": "PLuxqoToY7UcisKxV6lK7plJ2rIATfqPOn",
+     "begin": "2022-01-07T16:00:00.000Z",
+     "broadcast": "R/2022-01-07T16:00:00.000Z/P7D"
+    },
+    {
+     "site": "gamer",
+     "id": "100516",
+     "begin": "2021-11-07T15:54:00.000Z",
+     "broadcast": "R/2021-11-07T15:54:00.000Z/P7D",
+     "comment": "Wall Sina,Goodbye―Part Two―: 120438, Lost Girls Lost in the Cruel World: 120635"
+    },
+    {
+     "site": "gamer_hk",
+     "id": "100516",
+     "begin": "2021-11-07T15:54:00.000Z",
+     "broadcast": "R/2021-11-07T15:54:00.000Z/P7D",
+     "comment": "Wall Sina,Goodbye―Part Two―: 120438, Lost Girls Lost in the Cruel World: 120635"
+    },
+    {
+     "site": "danime",
+     "id": "25148",
+     "begin": "2021-12-27T03:00:00.000Z",
+     "broadcast": "R/2021-12-27T03:00:00.000Z/P7D",
+     "comment": "Lost in the cruel world: 25150"
+    },
+    {
+     "site": "muse_tw",
+     "id": "PLFlphUH5ofro",
+     "url": "https://www.youtube.com/show/VLPLFlphUH5ofro?sbp=KgtOUzVwbjZZMkwxc0AB",
+     "begin": "",
+     "broadcast": "",
+     "comment": "國語: https://www.youtube.com/show/VLPLEvdKEeruqeA?sbp=KgtQUWlhNTZ1ZUp2a0AB"
+    },
+    {
+     "site": "tmdb",
+     "id": "tv/1429/season/0/episode/17"
+    },
+    {
+     "site": "mal",
+     "id": "36106"
+    },
+    {
+     "site": "aniList",
+     "id": "99634"
+    },
+    {
+     "site": "nicovideo",
+     "id": "shingeki_oad",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "anidb",
+     "id": "13374"
+    }
+   ]
+  },
+  {
+   "title": "劇場版 進撃の巨人 Season2〜覚醒の咆哮〜",
+   "titleTranslate": {
+    "zh-Hans": [
+     "剧场版 进击的巨人 Season2～觉醒的咆哮～"
+    ],
+    "zh-Hant": [
+     "劇場版 進擊的巨人 覺醒的咆哮"
+    ]
+   },
+   "type": "movie",
+   "lang": "ja",
+   "officialSite": "http://shingeki.tv/movie_season2/",
+   "begin": "2018-01-13T16:00:00.000Z",
+   "end": "2018-01-13T16:00:00.000Z",
+   "sites": [
+    {
+     "site": "bangumi",
+     "id": "228407"
+    },
+    {
+     "site": "nicovideo",
+     "id": "shingeki_movie_season2",
+     "begin": "2018-12-27T03:00:00.000Z",
+     "broadcast": "R/2018-12-27T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "gamer",
+     "id": "92275",
+     "begin": "2022-08-18T09:00:00.000Z",
+     "broadcast": "R/2022-08-18T09:00:00.000Z/P7D"
+    },
+    {
+     "site": "muse_hk",
+     "id": "PLuxqoToY7UchkFx6Rl70VbQeT10lIKoL7",
+     "begin": "2023-06-11T13:55:55.059Z",
+     "broadcast": "R/2023-06-11T13:55:55.059Z/P7D"
+    },
+    {
+     "site": "unext",
+     "id": "SID0039027",
+     "begin": "2018-12-27T03:00:00.000Z",
+     "broadcast": "R/2018-12-27T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "gamer_hk",
+     "id": "92275",
+     "begin": "2022-08-18T09:00:00.000Z",
+     "broadcast": "R/2022-08-18T09:00:00.000Z/P7D"
+    },
+    {
+     "site": "mikan",
+     "id": "1655"
+    },
+    {
+     "site": "danime",
+     "id": "24766",
+     "begin": "2021-06-09T01:00:00.000Z",
+     "broadcast": "R/2021-06-09T01:00:00.000Z/P7D"
+    },
+    {
+     "site": "muse_tw",
+     "id": "PLFlphUH5ofro",
+     "url": "https://www.youtube.com/watch?v=DYFfCuZo7n4",
+     "begin": "2021-01-19T12:00:09.000Z",
+     "broadcast": "R/2021-01-19T12:00:09.000Z/P7D"
+    },
+    {
+     "site": "tmdb",
+     "id": "movie/492999"
+    },
+    {
+     "site": "mal",
+     "id": "36702"
+    },
+    {
+     "site": "aniList",
+     "id": "100465"
+    },
+    {
+     "site": "anidb",
+     "id": "13546"
+    }
+   ]
+  },
+  {
+   "title": "進撃の巨人 Season3",
+   "titleTranslate": {
+    "zh-Hans": [
+     "进击的巨人 第三季",
+     "自由之翼 3"
+    ],
+    "zh-Hant": [
+     "進擊的巨人 第三季"
+    ]
+   },
+   "type": "tv",
+   "lang": "ja",
+   "officialSite": "https://shingeki.tv/season3/",
+   "begin": "2018-07-22T15:35:00.000Z",
+   "end": "2018-10-14T16:00:00.000Z",
+   "sites": [
+    {
+     "site": "bangumi",
+     "id": "217300"
+    },
+    {
+     "site": "nicovideo",
+     "id": "shingeki_season3",
+     "begin": "2018-07-30T03:00:00.000Z",
+     "broadcast": "R/2018-07-30T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "bilibili_tw",
+     "id": "117372",
+     "begin": "2018-07-22T18:05:00.000Z",
+     "broadcast": "R/2018-07-22T18:05:00.000Z/P7D"
+    },
+    {
+     "site": "gamer",
+     "id": "89557",
+     "begin": "2018-07-22T18:05:00.000Z",
+     "broadcast": "R/2018-07-22T18:05:00.000Z/P7D"
+    },
+    {
+     "site": "muse_hk",
+     "id": "PLuxqoToY7UchkFx6Rl70VbQeT10lIKoL7",
+     "begin": "2023-06-11T13:55:55.059Z",
+     "broadcast": "R/2023-06-11T13:55:55.059Z/P7D"
+    },
+    {
+     "site": "disneyplus",
+     "id": "5D0Qx5ecSvHm",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "abema",
+     "id": "30-5",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "unext",
+     "id": "SID0035564",
+     "begin": "2018-07-23T03:00:00.000Z",
+     "broadcast": "R/2018-07-23T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "gamer_hk",
+     "id": "89557",
+     "begin": "2018-07-22T18:05:00.000Z",
+     "broadcast": "R/2018-07-22T18:05:00.000Z/P7D"
+    },
+    {
+     "site": "bangumi_moe",
+     "id": "5b38d01cf1a82c8443d7fc8f"
+    },
+    {
+     "site": "mikan",
+     "id": "1693"
+    },
+    {
+     "site": "danime",
+     "id": "22200",
+     "begin": "2018-07-23T03:00:00.000Z",
+     "broadcast": "R/2018-07-23T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "muse_tw",
+     "id": "PLFlphUH5ofro",
+     "url": "https://www.youtube.com/show/VLPLFlphUH5ofro?sbp=KgtOUzVwbjZZMkwxc0AB",
+     "begin": "",
+     "broadcast": "",
+     "comment": "國語: https://www.youtube.com/show/VLPLEvdKEeruqeA?season=3&sbp=CgEzGgAqC1BRaWE1NnVlSnZrQAFKDVBTVzJ0YmxjclEyWFE%253D"
+    },
+    {
+     "site": "prime",
+     "id": "B07FS5QNWX",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "tmdb",
+     "id": "tv/1429/season/3"
+    },
+    {
+     "site": "mal",
+     "id": "35760"
+    },
+    {
+     "site": "anidb",
+     "id": "13241"
+    },
+    {
+     "site": "aniList",
+     "id": "99147"
+    },
+    {
+     "site": "acgnx",
+     "id": "進擊"
+    },
+    {
+     "site": "dmhy",
+     "id": "進擊"
+    }
+   ]
+  },
+  {
+   "title": "進撃の巨人 Season3 Part.2",
+   "titleTranslate": {
+    "zh-Hans": [
+     "进击的巨人 第三季 Part.2",
+     "自由之翼 3 Part.2"
+    ],
+    "zh-Hant": [
+     "進擊的巨人 第三季 Part.2"
+    ]
+   },
+   "type": "tv",
+   "lang": "ja",
+   "officialSite": "https://shingeki.tv/season3/",
+   "begin": "2019-04-28T15:10:00.000Z",
+   "end": "2019-06-30T15:35:00.000Z",
+   "sites": [
+    {
+     "site": "bangumi",
+     "id": "263750"
+    },
+    {
+     "site": "bilibili_tw",
+     "id": "26360655",
+     "begin": "2019-04-28T17:40:00.000Z",
+     "broadcast": "R/2019-04-28T17:40:00.000Z/P7D"
+    },
+    {
+     "site": "muse_hk",
+     "id": "PLuxqoToY7UchkFx6Rl70VbQeT10lIKoL7",
+     "begin": "2023-06-11T13:55:55.059Z",
+     "broadcast": "R/2023-06-11T13:55:55.059Z/P7D"
+    },
+    {
+     "site": "disneyplus",
+     "id": "5D0Qx5ecSvHm",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "mikan",
+     "id": "1948"
+    },
+    {
+     "site": "muse_tw",
+     "id": "PLFlphUH5ofro",
+     "url": "https://www.youtube.com/show/VLPLFlphUH5ofro?sbp=KgtOUzVwbjZZMkwxc0AB",
+     "begin": "2021-01-19T12:00:09.000Z",
+     "broadcast": "R/2021-01-19T12:00:09.000Z/P7D",
+     "comment": "國語: https://www.youtube.com/show/VLPLEvdKEeruqeA?season=3&sbp=CgEzGgAqC1BRaWE1NnVlSnZrQAFKDVBTVzJ0YmxjclEyWFE%253D"
+    },
+    {
+     "site": "nicovideo",
+     "id": "shingeki_season3",
+     "begin": "2018-07-30T03:00:00.000Z",
+     "broadcast": "R/2018-07-30T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "unext",
+     "id": "SID0035564",
+     "begin": "2018-07-23T03:00:00.000Z",
+     "broadcast": "R/2018-07-23T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "gamer",
+     "id": "89557",
+     "begin": "2018-07-22T18:05:00.000Z",
+     "broadcast": "R/2018-07-22T18:05:00.000Z/P7D"
+    },
+    {
+     "site": "gamer_hk",
+     "id": "89557",
+     "begin": "2018-07-22T18:05:00.000Z",
+     "broadcast": "R/2018-07-22T18:05:00.000Z/P7D"
+    },
+    {
+     "site": "abema",
+     "id": "30-5",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "prime",
+     "id": "B07FS5QNWX",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "tmdb",
+     "id": "tv/1429/season/3/episode/13"
+    },
+    {
+     "site": "mal",
+     "id": "38524"
+    },
+    {
+     "site": "aniList",
+     "id": "104578"
+    },
+    {
+     "site": "anidb",
+     "id": "14444"
+    },
+    {
+     "site": "acgnx",
+     "id": "進擊"
+    },
+    {
+     "site": "dmhy",
+     "id": "進擊"
+    }
+   ]
+  },
+  {
+   "title": "とある科学の超電磁砲T",
+   "titleTranslate": {
+    "zh-Hans": [
+     "科学的超电磁炮T",
+     "某科学的超电磁炮T",
+     "科学超电磁炮T"
+    ],
+    "zh-Hant": [
+     "科學超電磁砲T"
+    ]
+   },
+   "type": "tv",
+   "lang": "ja",
+   "officialSite": "https://toaru-project.com/railgun_t/",
+   "begin": "2020-01-10T13:00:00.000Z",
+   "end": "2020-09-25T13:30:00.000Z",
+   "comment": "",
+   "sites": [
+    {
+     "site": "bangumi",
+     "id": "262940"
+    },
+    {
+     "site": "bilibili",
+     "id": "28224095",
+     "begin": "2020-01-10T16:05:00.000Z",
+     "broadcast": "R/2020-01-10T16:05:00.000Z/P7D"
+    },
+    {
+     "site": "nicovideo",
+     "id": "toaru-railgun-t",
+     "begin": "2020-01-17T03:00:00.000Z",
+     "broadcast": "R/2020-01-17T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "bilibili_hk_mo_tw",
+     "id": "28226758",
+     "begin": "2020-01-10T16:05:00.000Z",
+     "broadcast": "R/2020-01-10T16:05:00.000Z/P7D"
+    },
+    {
+     "site": "unext",
+     "id": "SID0045117",
+     "begin": "2020-01-16T03:00:00.000Z",
+     "broadcast": "R/2020-01-16T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "dmhy",
+     "id": "超電磁砲T|超電磁炮T"
+    },
+    {
+     "site": "bangumi_moe",
+     "id": "5e1b4f224f7a796559d914f8"
+    },
+    {
+     "site": "mikan",
+     "id": "2127"
+    },
+    {
+     "site": "danime",
+     "id": "23150",
+     "begin": "2020-01-16T03:00:00.000Z",
+     "broadcast": "R/2020-01-16T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "tmdb",
+     "id": "tv/30977/season/3"
+    },
+    {
+     "site": "mal",
+     "id": "38481"
+    },
+    {
+     "site": "anidb",
+     "id": "14441"
+    },
+    {
+     "site": "aniList",
+     "id": "104462"
+    },
+    {
+     "site": "abema",
+     "id": "199-30",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "acgnx",
+     "id": "科學 電磁 砲|炮"
+    }
+   ]
+  },
+  {
+   "title": "「進撃の巨人」〜クロニクル〜",
+   "titleTranslate": {
+    "zh-Hans": [
+     "进击的巨人 编年史"
+    ],
+    "zh-Hant": [
+     "進擊的巨人 劇場版 CHRONICLE"
+    ]
+   },
+   "type": "movie",
+   "lang": "ja",
+   "officialSite": "https://shingeki.tv/movie_chronicle/",
+   "begin": "2020-07-01T08:59:00.000Z",
+   "end": "2020-12-31T09:00:00.000Z",
+   "comment": "",
+   "sites": [
+    {
+     "site": "bangumi",
+     "id": "310656"
+    },
+    {
+     "site": "unext",
+     "id": "SID0058629",
+     "begin": "2021-06-08T15:00:00.000Z",
+     "broadcast": "R/2021-06-08T15:00:00.000Z/P7D"
+    },
+    {
+     "site": "nicovideo",
+     "id": "shingeki-movie-chronicle",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "danime",
+     "id": "26439",
+     "begin": "2023-07-16T15:00:00.000Z",
+     "broadcast": "R/2023-07-16T15:00:00.000Z/P7D"
+    },
+    {
+     "site": "muse_tw",
+     "id": "PL12UaAf_xzfrMeRvKrk2OnxkpTArc_4HN",
+     "begin": "",
+     "broadcast": "",
+     "comment": "國語: PL12UaAf_xzfqPNx7M21380CnVsYqEyRcO"
+    },
+    {
+     "site": "tmdb",
+     "id": "movie/714194"
+    },
+    {
+     "site": "mal",
+     "id": "42091"
+    },
+    {
+     "site": "anidb",
+     "id": "15582"
+    },
+    {
+     "site": "aniList",
+     "id": "119113"
+    }
+   ]
+  },
+  {
+   "title": "進撃の巨人 The Final Season",
+   "titleTranslate": {
+    "zh-Hans": [
+     "进击的巨人 最终季",
+     "进击的巨人 第四季"
+    ],
+    "zh-Hant": [
+     "進擊的巨人 Final Season",
+     "進擊的巨人 The Final Season"
+    ],
+    "en": [
+     "Attack on Titan The Final Season"
+    ]
+   },
+   "type": "tv",
+   "lang": "ja",
+   "officialSite": "https://shingeki.tv/final/",
+   "begin": "2020-12-06T15:10:00.000Z",
+   "broadcast": "R/2020-12-06T15:10:00.000Z/P7D",
+   "end": "2021-03-28T15:35:00.000Z",
+   "comment": "",
+   "sites": [
+    {
+     "site": "bangumi",
+     "id": "285666"
+    },
+    {
+     "site": "bilibili",
+     "id": "28231940",
+     "begin": "2020-12-07T00:00:00.000Z",
+     "broadcast": "R/2020-12-07T00:00:00.000Z/P7D"
+    },
+    {
+     "site": "netflix",
+     "id": "70299043",
+     "begin": "2020-12-07T00:00:00.000Z",
+     "broadcast": "R/2020-12-07T00:00:00.000Z/P7D"
+    },
+    {
+     "site": "dmhy",
+     "id": "巨人 最終|final"
+    },
+    {
+     "site": "nicovideo",
+     "id": "shingeki_final",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "gamer",
+     "id": "106374",
+     "begin": "2020-12-07T00:00:00.000Z",
+     "broadcast": "R/2020-12-07T00:00:00.000Z/P7D"
+    },
+    {
+     "site": "bilibili_hk_mo_tw",
+     "id": "28233436",
+     "begin": "2021-01-22T03:59:00.000Z",
+     "broadcast": "R/2021-01-22T03:59:00.000Z/P7D"
+    },
+    {
+     "site": "muse_hk",
+     "id": "PLuxqoToY7UchkFx6Rl70VbQeT10lIKoL7",
+     "begin": "2023-06-11T13:55:55.059Z",
+     "broadcast": "R/2023-06-11T13:55:55.059Z/P7D"
+    },
+    {
+     "site": "disneyplus",
+     "id": "5D0Qx5ecSvHm",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "abema",
+     "id": "30-5",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "unext",
+     "id": "SID0050923",
+     "begin": "2020-12-07T03:00:00.000Z",
+     "broadcast": "R/2020-12-07T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "gamer_hk",
+     "id": "106374",
+     "begin": "2020-12-07T00:00:00.000Z",
+     "broadcast": "R/2020-12-07T00:00:00.000Z/P7D"
+    },
+    {
+     "site": "bangumi_moe",
+     "id": "5f7567d94b840abcfc63b17e"
+    },
+    {
+     "site": "mikan",
+     "id": "2335"
+    },
+    {
+     "site": "danime",
+     "id": "24242",
+     "begin": "2020-12-07T03:00:00.000Z",
+     "broadcast": "R/2020-12-07T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "muse_tw",
+     "id": "PLFlphUH5ofro",
+     "url": "https://www.youtube.com/show/VLPLFlphUH5ofro?season=4&sbp=CgE0GgAqC05TNXBuNlkyTDFzQAFKDVBTTmVFaVRCczlSRjA%253D",
+     "begin": "2021-11-29T05:00:08.000Z",
+     "broadcast": "R/2021-11-29T05:00:08.000Z/P7D",
+     "comment": "國語: https://www.youtube.com/show/VLPLEvdKEeruqeA?season=4&sbp=CgE0GgAqC1BRaWE1NnVlSnZrQAFKDVBTQ1Y1SXRveTJHQ0E%253D"
+    },
+    {
+     "site": "prime",
+     "id": "B08PNKVRH8",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "tmdb",
+     "id": "tv/1429/season/4"
+    },
+    {
+     "site": "mal",
+     "id": "40028"
+    },
+    {
+     "site": "anidb",
+     "id": "14977"
+    },
+    {
+     "site": "aniList",
+     "id": "110277"
+    },
+    {
+     "site": "acgnx",
+     "id": "進擊"
+    }
+   ]
+  },
+  {
+   "title": "進撃の巨人 The Final Season Part.2",
+   "titleTranslate": {
+    "zh-Hans": [
+     "进击的巨人 最终季 Part.2"
+    ],
+    "zh-Hant": [
+     "進擊的巨人 Final Season",
+     "進擊的巨人 The Final Season"
+    ]
+   },
+   "type": "tv",
+   "lang": "ja",
+   "officialSite": "https://shingeki.tv/final/",
+   "begin": "2022-01-09T15:05:00.000Z",
+   "broadcast": "R/2022-01-09T15:05:00.000Z/P7D",
+   "end": "2022-04-03T15:30:00.000Z",
+   "comment": "",
+   "sites": [
+    {
+     "site": "bangumi",
+     "id": "331752"
+    },
+    {
+     "site": "gamer",
+     "id": "106374",
+     "begin": "2020-12-07T00:00:00.000Z",
+     "broadcast": "R/2020-12-07T00:00:00.000Z/P7D"
+    },
+    {
+     "site": "muse_hk",
+     "id": "PLuxqoToY7UchkFx6Rl70VbQeT10lIKoL7",
+     "begin": "2023-06-11T13:55:55.059Z",
+     "broadcast": "R/2023-06-11T13:55:55.059Z/P7D"
+    },
+    {
+     "site": "disneyplus",
+     "id": "5D0Qx5ecSvHm",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "gamer_hk",
+     "id": "106374",
+     "begin": "2020-12-07T00:00:00.000Z",
+     "broadcast": "R/2020-12-07T00:00:00.000Z/P7D"
+    },
+    {
+     "site": "dmhy",
+     "id": "巨人 最終|final"
+    },
+    {
+     "site": "bangumi_moe",
+     "id": "61d721fd6e31a0815abf5404"
+    },
+    {
+     "site": "mikan",
+     "id": "2727"
+    },
+    {
+     "site": "muse_tw",
+     "id": "PLFlphUH5ofro",
+     "url": "https://www.youtube.com/show/VLPLFlphUH5ofro?season=4&sbp=CgE0GgAqC05TNXBuNlkyTDFzQAFKDVBTTmVFaVRCczlSRjA%253D",
+     "begin": "2023-03-01T14:00:00.000Z",
+     "broadcast": "R/2023-03-01T14:00:00.000Z/P1D",
+     "comment": "國語: https://www.youtube.com/show/VLPLEvdKEeruqeA?season=4&sbp=CgE0GgAqC1BRaWE1NnVlSnZrQAFKDVBTQ1Y1SXRveTJHQ0E%253D"
+    },
+    {
+     "site": "prime",
+     "id": "B09PYWTRX3",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "tmdb",
+     "id": "tv/1429/season/4/episode/17"
+    },
+    {
+     "site": "mal",
+     "id": "40028"
+    },
+    {
+     "site": "aniList",
+     "id": "110277"
+    },
+    {
+     "site": "anidb",
+     "id": "14977"
+    },
+    {
+     "site": "acgnx",
+     "id": "進擊"
+    }
+   ]
+  },
+  {
+   "title": "進撃の巨人 The Final Season 完結編 前編",
+   "titleTranslate": {
+    "zh-Hans": [
+     "进击的巨人 最终季 完结篇 前篇"
+    ],
+    "zh-Hant": [
+     "進擊的巨人 The Final Season完結篇 (前篇)",
+     "進擊的巨人 The Final Season 完結篇"
+    ],
+    "en": [
+     "Attack on Titan The Final Season Part 3 (1st Half)"
+    ]
+   },
+   "type": "tv",
+   "lang": "ja",
+   "officialSite": "https://shingeki.tv/final/",
+   "begin": "2023-03-03T15:25:00.000Z",
+   "broadcast": "R/2023-03-03T15:25:00.000Z/P7D",
+   "end": "2023-03-03T16:00:00.000Z",
+   "comment": "",
+   "sites": [
+    {
+     "site": "bangumi",
+     "id": "376739"
+    },
+    {
+     "site": "gamer",
+     "id": "130539",
+     "begin": "2023-03-03T20:00:00.000Z",
+     "broadcast": "R/2023-03-03T20:00:00.000Z/P7D"
+    },
+    {
+     "site": "bilibili_hk_mo_tw",
+     "id": "28481167",
+     "begin": "2023-11-15T12:00:00.000Z",
+     "broadcast": "R/2023-11-15T12:00:00.000Z/P7D"
+    },
+    {
+     "site": "netflix",
+     "id": "70299043",
+     "begin": "2023-03-03T20:00:00.000Z",
+     "broadcast": "R/2023-03-03T20:00:00.000Z/P7D"
+    },
+    {
+     "site": "unext",
+     "id": "SID0095559",
+     "begin": "2023-11-05T03:00:00.000Z",
+     "broadcast": "R/2023-11-05T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "gamer_hk",
+     "id": "130539",
+     "begin": "2023-03-03T20:00:00.000Z",
+     "broadcast": "R/2023-03-03T20:00:00.000Z/P7D"
+    },
+    {
+     "site": "muse_hk",
+     "id": "PLuxqoToY7UchkFx6Rl70VbQeT10lIKoL7",
+     "begin": "2024-06-22T16:00:00.000Z",
+     "broadcast": "R/2024-06-22T16:00:00.000Z/P7D"
+    },
+    {
+     "site": "mikan",
+     "id": "2954"
+    },
+    {
+     "site": "prime",
+     "id": "B0BVJQQG23",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "muse_tw",
+     "id": "PLFlphUH5ofro",
+     "url": "https://www.youtube.com/show/VLPLFlphUH5ofro?season=5&sbp=CgE1GgAqC05TNXBuNlkyTDFzQAFKDVBTUXBnSThHVjJ4VGs%253D",
+     "begin": "2025-11-05T14:00:07.000Z",
+     "broadcast": "R/2025-11-05T14:00:07.000Z/P7D",
+     "comment": "國語: https://www.youtube.com/show/VLPLEvdKEeruqeA?season=5&sbp=CgE1GgAqC1BRaWE1NnVlSnZrQAFKDVBTTlladkw4NG9vNEk%253D"
+    },
+    {
+     "site": "tmdb",
+     "id": "tv/1429/season/0/episode/36"
+    },
+    {
+     "site": "mal",
+     "id": "51535"
+    },
+    {
+     "site": "aniList",
+     "id": "146984"
+    },
+    {
+     "site": "anidb",
+     "id": "17303"
+    },
+    {
+     "site": "acgnx",
+     "id": "進擊"
+    },
+    {
+     "site": "dmhy",
+     "id": "進擊"
+    }
+   ]
+  },
+  {
+   "title": "アイドルマスター シンデレラガールズ U149",
+   "titleTranslate": {
+    "en": [
+     "THE IDOLM@STER CINDERELLA GIRLS U149"
+    ],
+    "zh-Hans": [
+     "偶像大师 灰姑娘女孩 U149"
+    ],
+    "zh-Hant": [
+     "偶像大師灰姑娘女孩U149"
+    ]
+   },
+   "type": "tv",
+   "lang": "ja",
+   "officialSite": "https://cinderella-u149-anime.idolmaster-official.jp/",
+   "begin": "2023-04-05T15:00:00.000Z",
+   "broadcast": "R/2023-04-05T15:00:00.000Z/P7D",
+   "end": "2023-06-28T15:30:00.000Z",
+   "comment": "",
+   "sites": [
+    {
+     "site": "bangumi",
+     "id": "376703"
+    },
+    {
+     "site": "unext",
+     "id": "SID0079602",
+     "begin": "2023-04-08T15:00:00.000Z",
+     "broadcast": "R/2023-04-08T15:00:00.000Z/P7D"
+    },
+    {
+     "site": "dmhy",
+     "id": "U149"
+    },
+    {
+     "site": "bangumi_moe",
+     "id": "6425d63f55eb4cdc768e3984"
+    },
+    {
+     "site": "mikan",
+     "id": "3028"
+    },
+    {
+     "site": "nicovideo",
+     "id": "cinderella-u149",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "danime",
+     "id": "26302",
+     "begin": "2023-04-08T15:00:00.000Z",
+     "broadcast": "R/2023-04-08T15:00:00.000Z/P7D"
+    },
+    {
+     "site": "gamer_hk",
+     "id": "123790",
+     "begin": "2025-07-02T09:00:00.000Z",
+     "broadcast": "R/2025-07-02T09:00:00.000Z/P7D"
+    },
+    {
+     "site": "gamer",
+     "id": "123790",
+     "begin": "2025-07-02T09:00:00.000Z",
+     "broadcast": "R/2025-07-02T09:00:00.000Z/P7D"
+    },
+    {
+     "site": "tmdb",
+     "id": "tv/216391"
+    },
+    {
+     "site": "mal",
+     "id": "51536"
+    },
+    {
+     "site": "anidb",
+     "id": "17301"
+    },
+    {
+     "site": "aniList",
+     "id": "146975"
+    },
+    {
+     "site": "acgnx",
+     "id": "偶像大師 U149"
+    }
+   ]
+  },
+  {
+   "title": "葬送のフリーレン",
+   "titleTranslate": {
+    "zh-Hans": [
+     "葬送的芙莉莲"
+    ],
+    "zh-Hant": [
+     "葬送的芙莉蓮"
+    ],
+    "en": [
+     "Frieren: Beyond the Journey's End",
+     "Frieren: Beyond Journey's End"
+    ]
+   },
+   "type": "tv",
+   "lang": "ja",
+   "officialSite": "https://frieren-anime.jp/",
+   "begin": "2023-09-29T14:00:00.000Z",
+   "broadcast": "R/2023-09-29T14:00:00.000Z/P7D",
+   "end": "2024-03-22T15:15:00.000Z",
+   "comment": "",
+   "sites": [
+    {
+     "site": "bangumi",
+     "id": "400602"
+    },
+    {
+     "site": "netflix",
+     "id": "81726714",
+     "begin": "2023-09-28T16:00:00.000Z",
+     "broadcast": "R/2023-09-28T16:00:00.000Z/P7D"
+    },
+    {
+     "site": "viu",
+     "id": "2247874",
+     "begin": "2023-09-28T16:00:00.000Z",
+     "broadcast": "R/2023-09-28T16:00:00.000Z/P7D",
+     "comment": "粵語版: 2262136"
+    },
+    {
+     "site": "gamer",
+     "id": "127137",
+     "begin": "2023-09-29T14:30:00.000Z",
+     "broadcast": "R/2023-09-29T14:30:00.000Z/P7D"
+    },
+    {
+     "site": "bilibili",
+     "id": "21087073",
+     "begin": "2023-10-24T12:00:01.000Z",
+     "broadcast": "R/2023-10-24T12:00:01.000Z/P7D",
+     "comment": "中配版: 26650111"
+    },
+    {
+     "site": "abema",
+     "id": "19-171",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "unext",
+     "id": "SID0091754",
+     "begin": "2023-09-29T15:00:00.000Z",
+     "broadcast": "R/2023-09-29T15:00:00.000Z/P7D"
+    },
+    {
+     "site": "disneyplus",
+     "id": "1rlaH8IM0pkQ",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "gamer_hk",
+     "id": "127137",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "dmhy",
+     "id": "葬送"
+    },
+    {
+     "site": "bangumi_moe",
+     "id": "65186f864c90aa63daeaa22b"
+    },
+    {
+     "site": "mikan",
+     "id": "3141"
+    },
+    {
+     "site": "crunchyroll",
+     "id": "GG5H5XQX4",
+     "begin": "2023-09-29T12:00:00.000Z",
+     "broadcast": "R/2023-09-29T12:00:00.000Z/P7D"
+    },
+    {
+     "site": "danime",
+     "id": "26609",
+     "begin": "2023-09-29T15:00:00.000Z",
+     "broadcast": "R/2023-09-29T15:00:00.000Z/P7D"
+    },
+    {
+     "site": "prime",
+     "id": "B0CJRFZ6JD",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "muse_hk",
+     "id": "PLuxqoToY7UchK0q9OZI8AlRs8MusD5gAr",
+     "begin": "2024-08-06T13:30:06.000Z",
+     "broadcast": "R/2024-08-06T13:30:06.000Z/P7D"
+    },
+    {
+     "site": "tmdb",
+     "id": "tv/209867"
+    },
+    {
+     "site": "nicovideo",
+     "id": "frieren-anime",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "mal",
+     "id": "52991"
+    },
+    {
+     "site": "anidb",
+     "id": "17617"
+    },
+    {
+     "site": "aniList",
+     "id": "154587"
+    },
+    {
+     "site": "muse_tw",
+     "id": "PLBfXfKRiIs1A",
+     "begin": "2023-09-29T14:30:10.000Z",
+     "broadcast": "R/2023-09-29T14:30:10.000Z/P7D",
+     "comment": "國語: PLLx6IBB_YSpA"
+    },
+    {
+     "site": "acgnx",
+     "id": "芙莉蓮"
+    }
+   ]
+  },
+  {
+   "title": "薬屋のひとりごと",
+   "titleTranslate": {
+    "zh-Hans": [
+     "药屋少女的呢喃",
+     "药师少女的独语"
+    ],
+    "zh-Hant": [
+     "藥師少女的獨語"
+    ],
+    "en": [
+     "The Apothecary Diaries"
+    ]
+   },
+   "type": "tv",
+   "lang": "ja",
+   "officialSite": "https://kusuriyanohitorigoto.jp/season1/",
+   "begin": "2023-10-21T15:55:00.000Z",
+   "broadcast": "R/2023-10-21T15:55:00.000Z/P7D",
+   "end": "2024-03-23T16:25:00.000Z",
+   "comment": "",
+   "sites": [
+    {
+     "site": "bangumi",
+     "id": "420628"
+    },
+    {
+     "site": "netflix",
+     "id": "81712068",
+     "begin": "2023-10-21T00:00:00.000Z",
+     "broadcast": "R/2023-10-21T00:00:00.000Z/P7D"
+    },
+    {
+     "site": "abema",
+     "id": "19-174",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "unext",
+     "id": "SID0091755",
+     "begin": "2023-10-21T17:40:00.000Z",
+     "broadcast": "R/2023-10-21T17:40:00.000Z/P7D"
+    },
+    {
+     "site": "disneyplus",
+     "id": "1Mw6AaFMAfzE",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "dmhy",
+     "id": "藥師|藥屋 獨語|呢喃"
+    },
+    {
+     "site": "bangumi_moe",
+     "id": "65186f8e4c90aa63daeaa251"
+    },
+    {
+     "site": "mikan",
+     "id": "3203"
+    },
+    {
+     "site": "nicovideo",
+     "id": "kusuriyanohitorigoto",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "danime",
+     "id": "26610",
+     "begin": "2023-10-21T17:40:00.000Z",
+     "broadcast": "R/2023-10-21T17:40:00.000Z/P7D"
+    },
+    {
+     "site": "prime",
+     "id": "B0CHHPLWM5",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "tmdb",
+     "id": "tv/220542"
+    },
+    {
+     "site": "mal",
+     "id": "54492"
+    },
+    {
+     "site": "anidb",
+     "id": "17870"
+    },
+    {
+     "site": "aniList",
+     "id": "161645"
+    },
+    {
+     "site": "acgnx",
+     "id": "藥師|藥屋 獨語|呢喃"
+    }
+   ]
+  },
+  {
+   "title": "進撃の巨人 The Final Season 完結編 後編",
+   "titleTranslate": {
+    "zh-Hans": [
+     "进击的巨人 最终季 完结篇 后篇"
+    ],
+    "zh-Hant": [
+     "進擊的巨人 The Final Season完結篇 (後篇)",
+     "進擊的巨人 The Final Season 完結篇"
+    ],
+    "en": [
+     "Attack on Titan The Final Season Part 3 (2nd Half)"
+    ]
+   },
+   "type": "tv",
+   "lang": "ja",
+   "officialSite": "https://shingeki.tv/final/",
+   "begin": "2023-11-03T15:00:00.000Z",
+   "broadcast": "R/2023-11-03T15:00:00.000Z/P0D",
+   "end": "2023-11-03T16:30:00.000Z",
+   "comment": "",
+   "sites": [
+    {
+     "site": "bangumi",
+     "id": "415779"
+    },
+    {
+     "site": "netflix",
+     "id": "70299043",
+     "begin": "2023-11-04T16:00:00.000Z",
+     "broadcast": "R/2023-11-04T16:00:00.000Z/P7D"
+    },
+    {
+     "site": "gamer",
+     "id": "136226",
+     "begin": "2023-11-04T18:25:00.000Z",
+     "broadcast": "R/2023-11-04T18:25:00.000Z/P7D"
+    },
+    {
+     "site": "unext",
+     "id": "SID0095559",
+     "begin": "2023-11-05T03:00:00.000Z",
+     "broadcast": "R/2023-11-05T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "gamer_hk",
+     "id": "136226",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "muse_hk",
+     "id": "PLuxqoToY7UchkFx6Rl70VbQeT10lIKoL7",
+     "begin": "2024-06-25T16:00:00.000Z",
+     "broadcast": "R/2024-06-25T16:00:00.000Z/P7D"
+    },
+    {
+     "site": "mikan",
+     "id": "3215"
+    },
+    {
+     "site": "prime",
+     "id": "B0CL7F5T8Q",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "muse_tw",
+     "id": "PLFlphUH5ofro",
+     "url": "https://www.youtube.com/show/VLPLFlphUH5ofro?season=5&sbp=CgE1GgAqC05TNXBuNlkyTDFzQAFKDVBTUXBnSThHVjJ4VGs%253D",
+     "begin": "2025-11-05T14:00:07.000Z",
+     "broadcast": "R/2025-11-05T14:00:07.000Z/P7D",
+     "comment": "國語: https://www.youtube.com/show/VLPLEvdKEeruqeA?season=5&sbp=CgE1GgAqC1BRaWE1NnVlSnZrQAFKDVBTTlladkw4NG9vNEk%253D"
+    },
+    {
+     "site": "tmdb",
+     "id": "tv/1429/season/0/episode/37"
+    },
+    {
+     "site": "aniList",
+     "id": "162314"
+    },
+    {
+     "site": "mal",
+     "id": "51535"
+    },
+    {
+     "site": "anidb",
+     "id": "17303"
+    },
+    {
+     "site": "acgnx",
+     "id": "進擊"
+    },
+    {
+     "site": "dmhy",
+     "id": "進擊"
+    }
+   ]
+  },
+  {
+   "title": "劇場版 進撃の巨人 完結編 THE LAST ATTACK",
+   "titleTranslate": {
+    "zh-Hans": [
+     "剧场版 进击的巨人 完结篇 THE LAST ATTACK"
+    ],
+    "zh-Hant": [
+     "劇場版「進擊的巨人」完結篇 THE LAST ATTACK"
+    ]
+   },
+   "type": "movie",
+   "lang": "ja",
+   "officialSite": "https://shingeki.tv/final/",
+   "begin": "2024-11-07T16:00:00.000Z",
+   "broadcast": "",
+   "end": "2024-11-07T18:25:00.000Z",
+   "comment": "",
+   "sites": [
+    {
+     "site": "bangumi",
+     "id": "508708"
+    },
+    {
+     "site": "nicovideo",
+     "id": "shingeki-movie-last-attack",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "gamer",
+     "id": "140913",
+     "begin": "2025-04-21T16:00:00.000Z",
+     "broadcast": "R/2025-04-21T16:00:00.000Z/P7D"
+    },
+    {
+     "site": "gamer_hk",
+     "id": "140913",
+     "begin": "2025-04-21T16:00:00.000Z",
+     "broadcast": "R/2025-04-21T16:00:00.000Z/P7D"
+    },
+    {
+     "site": "unext",
+     "id": "SID0201307",
+     "begin": "2025-07-01T03:00:00.000Z",
+     "broadcast": "R/2025-07-01T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "danime",
+     "id": "28219",
+     "begin": "2025-09-09T03:00:00.000Z",
+     "broadcast": "R/2025-09-09T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "tmdb",
+     "id": "movie/1333100"
+    },
+    {
+     "site": "mal",
+     "id": "59571"
+    },
+    {
+     "site": "anidb",
+     "id": "18820"
+    }
+   ]
+  },
+  {
+   "title": "薬屋のひとりごと(第2期)",
+   "titleTranslate": {
+    "zh-Hans": [
+     "药屋少女的呢喃 第二季",
+     "药师少女的独语 第二季"
+    ],
+    "zh-Hant": [
+     "藥師少女的獨語 第二季"
+    ]
+   },
+   "type": "tv",
+   "lang": "ja",
+   "officialSite": "https://kusuriyanohitorigoto.jp/season2/",
+   "begin": "2025-01-10T14:40:00.000Z",
+   "broadcast": "R/2025-01-10T14:40:00.000Z/P7D",
+   "end": "2025-07-04T14:00:00.000Z",
+   "comment": "",
+   "sites": [
+    {
+     "site": "bangumi",
+     "id": "486347"
+    },
+    {
+     "site": "nicovideo",
+     "id": "kusuriyanohitorigoto_2",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "unext",
+     "id": "SID0163357",
+     "begin": "2025-01-10T15:30:00.000Z",
+     "broadcast": "R/2025-01-10T15:30:00.000Z/P7D"
+    },
+    {
+     "site": "bangumi_moe",
+     "id": "677aa0962f6756712facfc84"
+    },
+    {
+     "site": "mikan",
+     "id": "3530"
+    },
+    {
+     "site": "abema",
+     "id": "19-174",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "netflix",
+     "id": "81712068",
+     "begin": "2025-01-10T15:30:00.000Z",
+     "broadcast": "R/2025-01-10T15:30:00.000Z/P7D"
+    },
+    {
+     "site": "disneyplus",
+     "id": "1Mw6AaFMAfzE",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "danime",
+     "id": "26610",
+     "begin": "2025-01-10T15:30:00.000Z",
+     "broadcast": "R/2025-01-10T15:30:00.000Z/P7D"
+    },
+    {
+     "site": "prime",
+     "id": "B0DSCTPMTW",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "tmdb",
+     "id": "tv/220542/season/1/episode/25"
+    },
+    {
+     "site": "mal",
+     "id": "58514"
+    },
+    {
+     "site": "anidb",
+     "id": "18562"
+    },
+    {
+     "site": "aniList",
+     "id": "176301"
+    },
+    {
+     "site": "acgnx",
+     "id": "藥師|藥屋 獨語|呢喃"
+    },
+    {
+     "site": "dmhy",
+     "id": "藥師|藥屋 獨語|呢喃"
+    }
+   ]
+  },
+  {
+   "title": "葬送のフリーレン(第2期)",
+   "titleTranslate": {
+    "zh-Hans": [
+     "葬送的芙莉莲 第二季"
+    ],
+    "zh-Hant": [
+     "葬送的芙莉蓮 第二季"
+    ]
+   },
+   "type": "tv",
+   "lang": "ja",
+   "officialSite": "https://frieren-anime.jp/",
+   "begin": "2026-01-16T14:00:00.000Z",
+   "broadcast": "R/2026-01-16T14:00:00.000Z/P7D",
+   "end": "2026-03-27T14:30:00.000Z",
+   "comment": "",
+   "sites": [
+    {
+     "site": "bangumi",
+     "id": "515759"
+    },
+    {
+     "site": "nicovideo",
+     "id": "frieren-anime2",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "unext",
+     "id": "SID0251484",
+     "begin": "2026-01-16T15:00:00.000Z",
+     "broadcast": "R/2026-01-16T15:00:00.000Z/P7D"
+    },
+    {
+     "site": "tmdb",
+     "id": "tv/209867/season/1/episode/29"
+    },
+    {
+     "site": "danime",
+     "id": "28608",
+     "begin": "2026-01-16T15:00:00.000Z",
+     "broadcast": "R/2026-01-16T15:00:00.000Z/P7D"
+    },
+    {
+     "site": "viu",
+     "id": "2878774",
+     "begin": "2026-01-16T15:00:08.000Z",
+     "broadcast": "R/2026-01-16T15:00:08.000Z/P7D",
+     "comment": "粵語版: 3029412"
+    },
+    {
+     "site": "gamer_hk",
+     "id": "141647",
+     "begin": "2026-01-16T15:00:00.000Z",
+     "broadcast": "R/2026-01-16T15:00:00.000Z/P7D"
+    },
+    {
+     "site": "gamer",
+     "id": "141647",
+     "begin": "2026-01-16T15:00:00.000Z",
+     "broadcast": "R/2026-01-16T15:00:00.000Z/P7D"
+    },
+    {
+     "site": "muse_tw",
+     "id": "PL12UaAf_xzfozjD1CFWt-xcn9_TEyH-m2",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "mikan",
+     "id": "3821"
+    },
+    {
+     "site": "abema",
+     "id": "19-171",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "netflix",
+     "id": "81726714",
+     "begin": "2026-01-15T16:00:00.000Z",
+     "broadcast": "R/2026-01-15T16:00:00.000Z/P7D"
+    },
+    {
+     "site": "disneyplus",
+     "id": "1rlaH8IM0pkQ",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "prime",
+     "id": "B0GDC42LLV",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "mal",
+     "id": "59978"
+    },
+    {
+     "site": "anidb",
+     "id": "18886"
+    },
+    {
+     "site": "aniList",
+     "id": "182255"
+    },
+    {
+     "site": "crunchyroll",
+     "id": "GG5H5XQX4",
+     "begin": "2026-01-16T15:00:00.000Z",
+     "broadcast": "R/2026-01-16T15:00:00.000Z/P7D"
+    },
+    {
+     "site": "muse_hk",
+     "id": "PLFLbtPA6YnAY",
+     "begin": "2026-08-01T13:00:06.000Z",
+     "broadcast": "R/2026-08-01T13:00:06.000Z/P7D"
+    },
+    {
+     "site": "acgnx",
+     "id": "芙莉蓮"
+    },
+    {
+     "site": "anibt",
+     "id": "515759"
+    },
+    {
+     "site": "dmhy",
+     "id": "芙莉蓮"
+    }
+   ]
+  },
+  {
+   "title": "とある暗部の少女共棲",
+   "titleTranslate": {
+    "zh-Hans": [
+     "某暗部的少女共栖",
+     "暗部共生少女",
+     "暗部少女共栖"
+    ],
+    "zh-Hant": [
+     "暗部共生少女",
+     "暗部少女共栖"
+    ]
+   },
+   "type": "tv",
+   "lang": "ja",
+   "officialSite": "https://toaru-project.com/item/",
+   "begin": "2026-10-09T13:30:00.000Z",
+   "broadcast": "R/2026-10-09T13:30:00.000Z/P7D",
+   "end": "",
+   "comment": "",
+   "sites": [
+    {
+     "site": "bangumi",
+     "id": "537738"
+    },
+    {
+     "site": "tmdb",
+     "id": "tv/284580"
+    },
+    {
+     "site": "aniList",
+     "id": "186742"
+    },
+    {
+     "site": "anidb",
+     "id": "19159"
+    },
+    {
+     "site": "mal",
+     "id": "61014"
+    },
+    {
+     "site": "anibt",
+     "id": "537738"
+    },
+    {
+     "site": "gamer",
+     "id": "143816",
+     "begin": "2026-10-09T15:30:00.000Z",
+     "broadcast": "R/2026-10-09T15:30:00.000Z/P7D"
+    },
+    {
+     "site": "gamer_hk",
+     "id": "143816",
+     "begin": "2026-10-09T15:30:00.000Z",
+     "broadcast": "R/2026-10-09T15:30:00.000Z/P7D"
+    },
+    {
+     "site": "unext",
+     "id": "SID0318100",
+     "begin": "2026-10-16T03:00:00.000Z",
+     "broadcast": "R/2026-10-16T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "abema",
+     "id": "199-61",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "bangumi_moe",
+     "id": "6abdf90e98d9339c5c7431be"
+    },
+    {
+     "site": "nicovideo",
+     "id": "toaru-item",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "muse_hk",
+     "id": "PLHRjIi3PwDcI",
+     "begin": "2026-10-09T15:30:07.000Z",
+     "broadcast": "R/2026-10-09T15:30:07.000Z/P7D"
+    },
+    {
+     "site": "mikan",
+     "id": "4061"
+    },
+    {
+     "site": "acgnx",
+     "id": "暗部 少女"
+    },
+    {
+     "site": "dmhy",
+     "id": "暗部 少女"
+    },
+    {
+     "site": "muse_tw",
+     "id": "PLBFWoq0JqkGE",
+     "begin": "2026-10-16T15:30:07.000Z",
+     "broadcast": "R/2026-10-16T15:30:07.000Z/P7D"
+    },
+    {
+     "site": "danime",
+     "id": "29270",
+     "begin": "2026-10-16T03:00:00.000Z",
+     "broadcast": "R/2026-10-16T03:00:00.000Z/P7D"
+    }
+   ]
+  },
+  {
+   "title": "薬屋のひとりごと(第3期)",
+   "titleTranslate": {
+    "zh-Hans": [
+     "药屋少女的呢喃 第三季",
+     "药师少女的独语 第三季"
+    ],
+    "zh-Hant": [
+     "藥師少女的獨語 第三季"
+    ]
+   },
+   "type": "tv",
+   "lang": "ja",
+   "officialSite": "https://kusuriyanohitorigoto.jp/season3/",
+   "begin": "2026-10-02T14:00:00.000Z",
+   "broadcast": "R/2026-10-02T14:00:00.000Z/P7D",
+   "end": "",
+   "comment": "",
+   "sites": [
+    {
+     "site": "bangumi",
+     "id": "568244"
+    },
+    {
+     "site": "nicovideo",
+     "id": "kusuriyanohitorigoto3",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "unext",
+     "id": "SID0316422",
+     "begin": "2026-09-16T03:00:00.000Z",
+     "broadcast": "R/2026-09-16T03:00:00.000Z/P7D"
+    },
+    {
+     "site": "abema",
+     "id": "19-174",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "netflix",
+     "id": "81712068",
+     "begin": "2026-10-01T16:00:00.000Z",
+     "broadcast": "R/2026-10-01T16:00:00.000Z/P7D"
+    },
+    {
+     "site": "danime",
+     "id": "26610",
+     "begin": "2026-10-02T15:00:00.000Z",
+     "broadcast": "R/2026-10-02T15:00:00.000Z/P7D"
+    },
+    {
+     "site": "prime",
+     "id": "B0HF81TV1T",
+     "begin": "",
+     "broadcast": ""
+    },
+    {
+     "site": "acgnx",
+     "id": "藥師|藥屋 獨語|呢喃"
+    },
+    {
+     "site": "anibt",
+     "id": "568244"
+    },
+    {
+     "site": "dmhy",
+     "id": "藥師|藥屋 獨語|呢喃"
+    },
+    {
+     "site": "mikan",
+     "id": "4106"
+    },
+    {
+     "site": "bangumi_moe",
+     "id": "6abdf90d98d9339c5c7431b6"
+    },
+    {
+     "site": "tmdb",
+     "id": "tv/220542/season/1/episode/49"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: 3.12.2
+
+      - name: SQLite (FTS5 with the trigram tokenizer needs 3.34+)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsqlite3-dev
+
+      - name: Shared matcher package
+        working-directory: packages/moduo_match
+        run: |
+          dart pub get
+          dart test
+
+      - name: Protocol package
+        working-directory: packages/moduo_protocol
+        run: dart pub get
+
+      - name: Get packages
+        run: dart pub get
+
+      - name: Analyze
+        run: dart analyze --no-fatal-warnings
+
+      - name: Test
+        run: dart test

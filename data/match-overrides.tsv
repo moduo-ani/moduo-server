@@ -1,0 +1,9 @@
+# 认番改正表（/v1/match 用；服务端启动时读，文件变了一分钟内自动重读，不用重建库）。
+# 一行一条，tab 隔开：作品名	季	年份	类型	结论	说明
+# - 作品名按搜索同一个归一化比，请求里任何一个候选名对上就算；季、年份、类型（tv / movie）空着不限；
+# - 结论：条目 id（直接认成它）、not_anime（不是番剧：回待确认，由用户点）、pending（回待确认）。
+# 改完跑 dart run tool/match_eval.dart --db build/catalog-<日期>.db，看没有别的组变坏再提交。
+Yama no Susume Next Summit				290980	向山进发 Next Summit（第四季）。VCB 的文件夹名带父文件夹「向山进发」，第一季和它同分
+Yama no Susume Omoide Present				216311	向山进发 回忆的礼物（OVA）。第一季比它分高一点，差距不够自动认
+星际穿越		2014	movie	not_anime	真人电影 Interstellar
+银翼杀手2049			movie	not_anime	真人电影 Blade Runner 2049

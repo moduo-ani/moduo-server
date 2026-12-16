@@ -1,0 +1,850 @@
+{
+ "about": "搜索的黄金样例。作品名取自：近两季新番和剧场版的作品名、发布名里常见的作品名写法、应用解析器测试里的标题，以及人工写的繁体、日文原名、罗马字、错字、季数写法变体。期望 id 的标法：新番按「名字完全相同 + 开播月份落在所在季度」自动标，其余人工核对。作品名是番剧标题，条目 id 来自 Bangumi（CC BY-SA 3.0）。",
+ "items": [
+  {
+   "q": "BanG Dream! YUME∞MITA",
+   "id": 583729,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "Grow Up Show ～向日葵马戏团～",
+   "id": 570583,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "LV999的村民",
+   "id": 579787,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "Re：从零开始的异世界生活 第四季 夺还篇",
+   "id": 633836,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "THE WORLD IS DANCING 世界在起舞",
+   "id": 622633,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "与你相恋到生命尽头",
+   "id": 541285,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "与奔驰于透明之夜的你，谈一场看不见的恋爱。",
+   "id": 607340,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "世界最强的后卫 ～迷宫国的新人探索者～",
+   "id": 583862,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "乡下大叔成为剑圣 第二季",
+   "id": 565701,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "二十世纪电气目录",
+   "id": 255209,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "从0位居民开始的边境领主大人",
+   "id": 571895,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "从后面来的神威先生",
+   "id": 627136,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "再见菈菈",
+   "id": 495291,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "在超市后门吸烟的二人",
+   "id": 571784,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "奇招百出的维多利亚",
+   "id": 584641,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "女主角？圣女？不，我是杂役女仆（自豪）！",
+   "id": 558064,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "少女怪兽焦糖味",
+   "id": 617123,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "尼古喵喵",
+   "id": 622206,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "幼女战记 第二季",
+   "id": 339515,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "才女的侍从 在满是高岭之花的贵族学校暗中照顾（毫无生活自理能力的）学院第一大小姐",
+   "id": 602733,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "擅长逃跑的殿下 第二季",
+   "id": 517106,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "攻壳机动队 THE GHOST IN THE SHELL",
+   "id": 496276,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "无用圣女的异世界美食之旅 凭借隐藏技能召唤露营车",
+   "id": 636067,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "无职转生 第三季 ～到了异世界就拿出真本事～",
+   "id": 501963,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "暴怒千金发誓复仇。～凭借魔导书之力打垮祖国～",
+   "id": 579246,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "最强废渣皇子暗中活跃于帝位之争",
+   "id": 456081,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "炒翻天",
+   "id": 615835,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "猫与龙",
+   "id": 538760,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "画完这个再去死",
+   "id": 545917,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "相反的你和我 第二季",
+   "id": 638497,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "碧蓝之海 第三季",
+   "id": 569116,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "穹庐下的魔女",
+   "id": 552533,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "落第贤者的学院无双～第二次转生的S级开外挂魔术师冒险录～",
+   "id": 630163,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "超超超超超喜欢你的100个女朋友 第三季",
+   "id": 598058,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "转学后班上的清纯可爱美少女，竟是小时候玩在一起的哥们儿",
+   "id": 456080,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "遭到流放的转生重骑士凭借游戏知识大开无双",
+   "id": 511177,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "骸骨骑士大人异世界冒险中 第二季",
+   "id": 528828,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "魔法光源股份有限公司 第二季",
+   "id": 529723,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "魔法少女奈叶 EXCEEDS Gun Blaze Vengeance",
+   "id": 530729,
+   "category": "listing-serial",
+   "source": "2026 年 7 月新番的作品名"
+  },
+  {
+   "q": "FX战士久留美",
+   "id": 622288,
+   "category": "listing-serial",
+   "source": "2026 年 10 月新番的作品名"
+  },
+  {
+   "q": "世界最强的魔女，就此开始",
+   "id": 646154,
+   "category": "listing-serial",
+   "source": "2026 年 10 月新番的作品名"
+  },
+  {
+   "q": "侦探已经死了。 第二季",
+   "id": 393010,
+   "category": "listing-serial",
+   "source": "2026 年 10 月新番的作品名"
+  },
+  {
+   "q": "冰剑的魔术师将要统一世界 第二季",
+   "id": 654294,
+   "category": "listing-serial",
+   "source": "2026 年 10 月新番的作品名"
+  },
+  {
+   "q": "冷淡的佐藤同学只对我撒娇",
+   "id": 634708,
+   "category": "listing-serial",
+   "source": "2026 年 10 月新番的作品名"
+  },
+  {
+   "q": "学生会也有洞！",
+   "id": 554779,
+   "category": "listing-serial",
+   "source": "2026 年 10 月新番的作品名"
+  },
+  {
+   "q": "弹珠汽水瓶里的千岁同学 第2部分",
+   "id": 584847,
+   "category": "listing-serial",
+   "source": "2026 年 10 月新番的作品名"
+  },
+  {
+   "q": "某暗部的少女共栖",
+   "id": 537738,
+   "category": "listing-serial",
+   "source": "2026 年 10 月新番的作品名"
+  },
+  {
+   "q": "罗梅莉亚战记",
+   "id": 511936,
+   "category": "listing-serial",
+   "source": "2026 年 10 月新番的作品名"
+  },
+  {
+   "q": "药屋少女的呢喃 第三季",
+   "id": 568244,
+   "category": "listing-serial",
+   "source": "2026 年 10 月新番的作品名"
+  },
+  {
+   "q": "赛博朋克：边缘行者 2",
+   "id": 513878,
+   "category": "listing-serial",
+   "source": "2026 年 10 月新番的作品名"
+  },
+  {
+   "q": "转生就是剑 第二季",
+   "id": 412008,
+   "category": "listing-serial",
+   "source": "2026 年 10 月新番的作品名"
+  },
+  {
+   "q": "转生贵族凭鉴定技能扭转人生 第三季",
+   "id": 530104,
+   "category": "listing-serial",
+   "source": "2026 年 10 月新番的作品名"
+  },
+  {
+   "q": "铁旅！meet with 铁道少女",
+   "id": 590553,
+   "category": "listing-serial",
+   "source": "2026 年 10 月新番的作品名"
+  },
+  {
+   "q": "乱马1",
+   "id": 637802,
+   "category": "listing-serial",
+   "source": "2026 年 10 月新番的作品名",
+   "note": "文件夹名里的「/2」被截掉，也没写第几季；人工标为这一季（乱马1/2 第三季）"
+  },
+  {
+   "q": "颠倒的帕特玛",
+   "id": 29414,
+   "category": "listing-seeding",
+   "source": "剧场版和其他作品的名字"
+  },
+  {
+   "q": "机动战士高达 闪光的哈萨维",
+   "id": 243429,
+   "category": "listing-seeding",
+   "source": "剧场版和其他作品的名字"
+  },
+  {
+   "q": "四重星",
+   "id": 469877,
+   "category": "listing-seeding",
+   "source": "剧场版和其他作品的名字"
+  },
+  {
+   "q": "剧场版总集篇 少女乐队的呐喊 青春狂走曲",
+   "id": 512792,
+   "category": "listing-seeding",
+   "source": "剧场版和其他作品的名字"
+  },
+  {
+   "q": "剧场版总集篇 少女乐队的呐喊 呐、未来。",
+   "id": 512793,
+   "category": "listing-seeding",
+   "source": "剧场版和其他作品的名字"
+  },
+  {
+   "q": "机动战士高达 闪光的哈萨维 喀耳刻的魔女",
+   "id": 243430,
+   "category": "listing-seeding",
+   "source": "剧场版和其他作品的名字"
+  },
+  {
+   "q": "剧场版 我心里危险的东西",
+   "id": 515869,
+   "category": "listing-seeding",
+   "source": "剧场版和其他作品的名字"
+  },
+  {
+   "q": "Fatekaleid liner 魔法少女☆伊莉雅",
+   "id": 43951,
+   "category": "listing-seeding",
+   "source": "剧场版和其他作品的名字"
+  },
+  {
+   "q": "向山进发",
+   "id": 41658,
+   "category": "listing-seeding",
+   "source": "剧场版和其他作品的名字"
+  },
+  {
+   "q": "银魂",
+   "id": 247,
+   "category": "listing-seeding",
+   "source": "剧场版和其他作品的名字"
+  },
+  {
+   "q": "超时空辉夜姬！",
+   "id": 604826,
+   "category": "listing-seeding",
+   "source": "剧场版和其他作品的名字"
+  },
+  {
+   "q": "Sakasama no Patema",
+   "id": 29414,
+   "category": "release-title",
+   "source": "发布名里的作品名写法"
+  },
+  {
+   "q": "Mobile Suit Gundam Hathaway",
+   "id": 243429,
+   "category": "release-title",
+   "source": "发布名里的作品名写法"
+  },
+  {
+   "q": "Girls Band Cry Youth Frenzy Song",
+   "id": 512792,
+   "category": "release-title",
+   "source": "发布名里的作品名写法"
+  },
+  {
+   "q": "Girls Band Cry Hey Future",
+   "id": 512793,
+   "category": "release-title",
+   "source": "发布名里的作品名写法"
+  },
+  {
+   "q": "Fate／Kaleid Liner Prisma Illya",
+   "id": 43951,
+   "category": "release-title",
+   "source": "发布名里的作品名写法"
+  },
+  {
+   "q": "Yama no Susume",
+   "id": 41658,
+   "category": "release-title",
+   "source": "发布名里的作品名写法"
+  },
+  {
+   "q": "Gintama",
+   "id": 247,
+   "category": "release-title",
+   "source": "发布名里的作品名写法"
+  },
+  {
+   "q": "Chou Kaguya-hime",
+   "id": 604826,
+   "category": "release-title",
+   "source": "发布名里的作品名写法"
+  },
+  {
+   "q": "Cosmic Princess Kaguya",
+   "id": 604826,
+   "category": "release-title",
+   "source": "发布名里的作品名写法"
+  },
+  {
+   "q": "Kusuriya no Hitorigoto",
+   "id": 420628,
+   "category": "release-title",
+   "source": "应用解析器测试"
+  },
+  {
+   "q": "86 Eighty Six",
+   "id": 302189,
+   "category": "release-title",
+   "source": "应用解析器测试（86 - Eighty Six）"
+  },
+  {
+   "q": "Mob Psycho 100",
+   "id": 158316,
+   "category": "release-title",
+   "source": "应用解析器测试"
+  },
+  {
+   "q": "Spy x Family",
+   "id": 329906,
+   "category": "release-title",
+   "source": "应用解析器测试"
+  },
+  {
+   "q": "Re Zero kara Hajimeru Isekai Seikatsu",
+   "id": 140001,
+   "category": "release-title",
+   "source": "应用解析器测试"
+  },
+  {
+   "q": "Your Name",
+   "id": 160209,
+   "category": "release-title",
+   "source": "应用解析器测试"
+  },
+  {
+   "q": "紫罗兰永恒花园",
+   "id": 183878,
+   "category": "release-title",
+   "source": "应用解析器测试"
+  },
+  {
+   "q": "鬼灭之刃 游郭篇",
+   "id": 328195,
+   "category": "release-title",
+   "source": "应用解析器测试"
+  },
+  {
+   "q": "藥屋少女的呢喃 第三季",
+   "id": 568244,
+   "category": "traditional",
+   "source": "人工写的繁体"
+  },
+  {
+   "q": "某暗部的少女共棲",
+   "id": 537738,
+   "category": "traditional",
+   "source": "人工写的繁体"
+  },
+  {
+   "q": "轉生就是劍 第二季",
+   "id": 412008,
+   "category": "traditional",
+   "source": "人工写的繁体"
+  },
+  {
+   "q": "無職轉生 第三季 ～到了異世界就拿出真本事～",
+   "id": 501963,
+   "category": "traditional",
+   "source": "人工写的繁体"
+  },
+  {
+   "q": "幼女戰記 第二季",
+   "id": 339515,
+   "category": "traditional",
+   "source": "人工写的繁体"
+  },
+  {
+   "q": "碧藍之海 第三季",
+   "id": 569116,
+   "category": "traditional",
+   "source": "人工写的繁体"
+  },
+  {
+   "q": "冰劍的魔術師將要統一世界 第二季",
+   "id": 654294,
+   "category": "traditional",
+   "source": "人工写的繁体"
+  },
+  {
+   "q": "偵探已經死了。 第二季",
+   "id": 393010,
+   "category": "traditional",
+   "source": "人工写的繁体"
+  },
+  {
+   "q": "魔法光源股份有限公司 第二季",
+   "id": 529723,
+   "category": "traditional",
+   "source": "人工写的繁体"
+  },
+  {
+   "q": "攻殼機動隊 THE GHOST IN THE SHELL",
+   "id": 496276,
+   "category": "traditional",
+   "source": "人工写的繁体"
+  },
+  {
+   "q": "鬼滅之刃 遊郭篇",
+   "id": 328195,
+   "category": "traditional",
+   "source": "人工写的繁体"
+  },
+  {
+   "q": "紫羅蘭永恆花園",
+   "id": 183878,
+   "category": "traditional",
+   "source": "人工写的繁体"
+  },
+  {
+   "q": "薬屋のひとりごと 第3期",
+   "id": 568244,
+   "category": "japanese",
+   "source": "条目的日文原名"
+  },
+  {
+   "q": "とある暗部の少女共棲",
+   "id": 537738,
+   "category": "japanese",
+   "source": "条目的日文原名"
+  },
+  {
+   "q": "葬送のフリーレン",
+   "id": 400602,
+   "category": "japanese",
+   "source": "条目的日文原名"
+  },
+  {
+   "q": "転生したら剣でしたII",
+   "id": 412008,
+   "category": "japanese",
+   "source": "条目的日文原名"
+  },
+  {
+   "q": "幼女戦記Ⅱ",
+   "id": 339515,
+   "category": "japanese",
+   "source": "条目的日文原名"
+  },
+  {
+   "q": "ぐらんぶる Season 3",
+   "id": 569116,
+   "category": "japanese",
+   "source": "条目的日文原名"
+  },
+  {
+   "q": "探偵はもう、死んでいる。 Season 2",
+   "id": 393010,
+   "category": "japanese",
+   "source": "条目的日文原名"
+  },
+  {
+   "q": "株式会社マジルミエ 第2期",
+   "id": 529723,
+   "category": "japanese",
+   "source": "条目的日文原名"
+  },
+  {
+   "q": "ヤニねこ",
+   "id": 622206,
+   "category": "japanese",
+   "source": "条目的日文原名"
+  },
+  {
+   "q": "さよならララ",
+   "id": 495291,
+   "category": "japanese",
+   "source": "条目的日文原名"
+  },
+  {
+   "q": "正反対な君と僕 第2期",
+   "id": 638497,
+   "category": "japanese",
+   "source": "条目的日文原名"
+  },
+  {
+   "q": "逃げ上手の若君 第二期",
+   "id": 517106,
+   "category": "japanese",
+   "source": "条目的日文原名"
+  },
+  {
+   "q": "Kusuriya no Hitorigoto 3rd Season",
+   "id": 568244,
+   "category": "romaji",
+   "source": "条目别名里的罗马字或英文名"
+  },
+  {
+   "q": "Toaru Anbu no Item",
+   "id": 537738,
+   "category": "romaji",
+   "source": "条目别名里的罗马字或英文名"
+  },
+  {
+   "q": "Sousou no Frieren",
+   "id": 400602,
+   "category": "romaji",
+   "source": "条目别名里的罗马字或英文名"
+  },
+  {
+   "q": "Tensei Shitara Ken Deshita 2nd Season",
+   "id": 412008,
+   "category": "romaji",
+   "source": "条目别名里的罗马字或英文名"
+  },
+  {
+   "q": "Youjo Senki II",
+   "id": 339515,
+   "category": "romaji",
+   "source": "条目别名里的罗马字或英文名"
+  },
+  {
+   "q": "Grand Blue Season 3",
+   "id": 569116,
+   "category": "romaji",
+   "source": "条目别名里的罗马字或英文名"
+  },
+  {
+   "q": "The Detective Is Already Dead Season 2",
+   "id": 393010,
+   "category": "romaji",
+   "source": "条目别名里的罗马字或英文名"
+  },
+  {
+   "q": "Yani Neko",
+   "id": 622206,
+   "category": "romaji",
+   "source": "条目别名里的罗马字或英文名"
+  },
+  {
+   "q": "Sayonara Lara",
+   "id": 495291,
+   "category": "romaji",
+   "source": "条目别名里的罗马字或英文名"
+  },
+  {
+   "q": "Kore Kaite Shine",
+   "id": 545917,
+   "category": "romaji",
+   "source": "条目别名里的罗马字或英文名"
+  },
+  {
+   "q": "葬送的芙丽莲",
+   "id": 400602,
+   "category": "typo",
+   "source": "人工改错一两个字"
+  },
+  {
+   "q": "药屋少女的妮喃 第三季",
+   "id": 568244,
+   "category": "typo",
+   "source": "人工改错一两个字"
+  },
+  {
+   "q": "某暗部的少女共西",
+   "id": 537738,
+   "category": "typo",
+   "source": "人工改错一两个字"
+  },
+  {
+   "q": "再见拉拉",
+   "id": 495291,
+   "category": "typo",
+   "source": "人工改错一两个字"
+  },
+  {
+   "q": "尼古猫猫",
+   "id": 622206,
+   "category": "typo",
+   "source": "人工改错一两个字"
+  },
+  {
+   "q": "转生就是箭 第二季",
+   "id": 412008,
+   "category": "typo",
+   "source": "人工改错一两个字"
+  },
+  {
+   "q": "骸骨骑士大人异世界冒险 第二季",
+   "id": 528828,
+   "category": "typo",
+   "source": "人工改错一两个字"
+  },
+  {
+   "q": "魔法光源股份公司 第二季",
+   "id": 529723,
+   "category": "typo",
+   "source": "人工改错一两个字"
+  },
+  {
+   "q": "落第贤者的学院无敌",
+   "id": 630163,
+   "category": "typo",
+   "source": "人工改错一两个字"
+  },
+  {
+   "q": "在超市后门抽烟的二人",
+   "id": 571784,
+   "category": "typo",
+   "source": "人工改错一两个字"
+  },
+  {
+   "q": "幼女战记 Season 2",
+   "id": 339515,
+   "category": "season",
+   "source": "人工改季数写法"
+  },
+  {
+   "q": "碧蓝之海 Season 3",
+   "id": 569116,
+   "category": "season",
+   "source": "人工改季数写法"
+  },
+  {
+   "q": "转生就是剑 2nd Season",
+   "id": 412008,
+   "category": "season",
+   "source": "人工改季数写法"
+  },
+  {
+   "q": "药屋少女的呢喃 第3期",
+   "id": 568244,
+   "category": "season",
+   "source": "人工改季数写法"
+  },
+  {
+   "q": "药屋少女的呢喃 S3",
+   "id": 568244,
+   "category": "season",
+   "source": "人工改季数写法"
+  },
+  {
+   "q": "超超超超超喜欢你的100个女朋友 Season 3",
+   "id": 598058,
+   "category": "season",
+   "source": "人工改季数写法"
+  },
+  {
+   "q": "相反的你和我 第2季",
+   "id": 638497,
+   "category": "season",
+   "source": "人工改季数写法"
+  },
+  {
+   "q": "骸骨骑士大人异世界冒险中 S2",
+   "id": 528828,
+   "category": "season",
+   "source": "人工改季数写法"
+  },
+  {
+   "q": "魔法光源股份有限公司 2nd Season",
+   "id": 529723,
+   "category": "season",
+   "source": "人工改季数写法"
+  },
+  {
+   "q": "侦探已经死了。 Season 2",
+   "id": 393010,
+   "category": "season",
+   "source": "人工改季数写法"
+  },
+  {
+   "q": "擅长逃跑的殿下 第2期",
+   "id": 517106,
+   "category": "season",
+   "source": "人工改季数写法"
+  },
+  {
+   "q": "冰剑的魔术师将要统一世界 S2",
+   "id": 654294,
+   "category": "season",
+   "source": "人工改季数写法"
+  },
+  {
+   "q": "乡下大叔成为剑圣 Season 2",
+   "id": 565701,
+   "category": "season",
+   "source": "人工改季数写法"
+  }
+ ],
+ "negatives": [
+  {
+   "q": "星际穿越",
+   "source": "电影（不是动画）"
+  },
+  {
+   "q": "银翼杀手2049",
+   "source": "电影（不是动画）"
+  }
+ ]
+}

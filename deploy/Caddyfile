@@ -1,0 +1,25 @@
+# /etc/caddy/Caddyfile on the Hong Kong host (Caddy 2.6 from Debian).
+# Certificates come from Let's Encrypt; ports 80 and 443 must be reachable from outside.
+# No access logs: Caddy only writes them when a `log` directive is present, so none is.
+{
+	servers {
+		# No HTTP/3: the cloud firewall opens TCP 443 only, so don't advertise QUIC on UDP 443.
+		protocols h1 h2
+	}
+}
+
+api.moduo.tv {
+	encode zstd gzip
+	# moduo-api runs with --trust-proxy and takes the last X-Forwarded-For entry, the one Caddy adds.
+	reverse_proxy 127.0.0.1:8080
+}
+
+moduo.tv {
+	encode zstd gzip
+	root * /var/www/moduo
+	file_server
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+	}
+}

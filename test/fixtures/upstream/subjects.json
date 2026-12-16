@@ -1,0 +1,355 @@
+{
+ "511936": {
+  "date": "2026-10-05",
+  "platform": "TV",
+  "images": {
+   "small": "https://lain.bgm.tv/r/200/pic/cover/l/dc/f7/511936_XDkXO.jpg",
+   "grid": "https://lain.bgm.tv/r/100/pic/cover/l/dc/f7/511936_XDkXO.jpg",
+   "large": "https://lain.bgm.tv/pic/cover/l/dc/f7/511936_XDkXO.jpg",
+   "medium": "https://lain.bgm.tv/r/800/pic/cover/l/dc/f7/511936_XDkXO.jpg",
+   "common": "https://lain.bgm.tv/r/400/pic/cover/l/dc/f7/511936_XDkXO.jpg"
+  },
+  "summary": "经过漫长旅程，罗梅莉亚与未婚夫亨利王子成功打倒了魔王泽尔吉斯。然而，亨利王子却无情地对罗梅莉亚宣告：“我要和你解除婚约。",
+  "name": "ロメリア戦記",
+  "name_cn": "罗梅莉亚战记",
+  "tags": [
+   {
+    "name": "2026年10月",
+    "count": 211,
+    "total_count": 14120
+   },
+   {
+    "name": "奇幻",
+    "count": 174,
+    "total_count": 496359
+   },
+   {
+    "name": "轻小说改",
+    "count": 136,
+    "total_count": 512195
+   },
+   {
+    "name": "战斗",
+    "count": 126,
+    "total_count": 494121
+   },
+   {
+    "name": "TV",
+    "count": 124,
+    "total_count": 1454623
+   }
+  ],
+  "infobox": [
+   {
+    "key": "中文名",
+    "value": "罗梅莉亚战记"
+   },
+   {
+    "key": "别名",
+    "value": [
+     {
+      "v": "Romelia Senki"
+     },
+     {
+      "v": "Romelia War Chronicle"
+     },
+     {
+      "v": "A History of the Romelia"
+     }
+    ]
+   },
+   {
+    "key": "话数",
+    "value": "12"
+   },
+   {
+    "key": "放送开始",
+    "value": "2026年10月5日"
+   },
+   {
+    "key": "放送星期",
+    "value": "星期一"
+   },
+   {
+    "key": "官方网站",
+    "value": "https://romelia-senki.com/"
+   },
+   {
+    "key": "播放电视台",
+    "value": "TOKYO MX"
+   },
+   {
+    "key": "音乐",
+    "value": "KOHTA YAMAMOTO"
+   },
+   {
+    "key": "链接",
+    "value": [
+     {
+      "k": "YouTube",
+      "v": "https://www.youtube.com/@anime.romeliasenki"
+     },
+     {
+      "k": "X",
+      "v": "https://x.com/romelia_senki"
+     }
+    ]
+   },
+   {
+    "key": "Copyright",
+    "value": "©有山リョウ／小学館／『ロメリア戦記』製作委員会"
+   },
+   {
+    "key": "原作",
+    "value": "有山リョウ（小学館「ガガガブックス」刊）；漫画：上戸亮（マッグガーデン「BLADEコミックス」刊）"
+   },
+   {
+    "key": "系列监督",
+    "value": "齊藤浩二"
+   },
+   {
+    "key": "人物设定",
+    "value": "齊藤佳子·大髙雄太"
+   },
+   {
+    "key": "美术设计",
+    "value": "株式会社クリープ、新妻雅行（千住工房）、佐南友里、上垣裕起子"
+   },
+   {
+    "key": "主题歌演出",
+    "value": "超学生 / Maika Loubté"
+   },
+   {
+    "key": "主题歌作词",
+    "value": "辻村有記 / Keisei Loubté、Maika Loubté"
+   },
+   {
+    "key": "主题歌作曲",
+    "value": "辻村有記、MEG(MEGMETAL) / KOHTA YAMAMOTO"
+   },
+   {
+    "key": "主题歌编曲",
+    "value": "辻村有記、MEG(MEGMETAL) / KOHTA YAMAMOTO"
+   },
+   {
+    "key": "音乐制作人",
+    "value": "鎗水善史、吉山凌司"
+   },
+   {
+    "key": "製作",
+    "value": "『ロメリア戦記』製作委員会（ポニーキャニオン、楽天グループ、TOKYO MX、日本BS放送、ムービック、SANKYO、ビットグルーヴプロモーション）；小林克彦、井東真一"
+   },
+   {
+    "key": "企画",
+    "value": "若月賢一、高橋宙生、鈴木博喜、崎田竜也、小倉敏男、福井詔雄"
+   },
+   {
+    "key": "原作协力",
+    "value": "小学館「ガガガ文庫」編集部（星野文彦、濵田廣幸）"
+   },
+   {
+    "key": "执行制片人",
+    "value": "堀越大、長渕陽介、大和田智之、大村恵一、井出豊"
+   },
+   {
+    "key": "制片人",
+    "value": "渡部祐樹、末田裕美、片山陽、金子広孝、多田祐一、萩原美香、長幡剛、中村暢"
+   },
+   {
+    "key": "脚本",
+    "value": "皐月彩"
+   },
+   {
+    "key": "分镜",
+    "value": "グラフィニカ"
+   },
+   {
+    "key": "演出",
+    "value": "吾妻たかあき、新子太一"
+   },
+   {
+    "key": "总作画监督",
+    "value": "大髙雄太"
+   },
+   {
+    "key": "作画监督",
+    "value": "叶昌"
+   },
+   {
+    "key": "动画检查",
+    "value": "伊澤萌南"
+   },
+   {
+    "key": "色彩指定",
+    "value": "門松諭生"
+   },
+   {
+    "key": "上色检查",
+    "value": "菊地慶翔"
+   },
+   {
+    "key": "特效",
+    "value": "福田直征"
+   },
+   {
+    "key": "背景美术",
+    "value": "IVANOVA ANNA、caleb foote、長岡慎治、佐藤いたる、クリープ（郭凱麟、畑中志のぶ、ブーフォントエン、王逸飛、キム チェウォン、吉井卓実）"
+   },
+   {
+    "key": "美术板",
+    "value": "三宅昌和、株式会社クリープ、白井加奈子(グラフィニカ)、山口忍(グラフィニカ)、上田瑞香"
+   },
+   {
+    "key": "怪物设计",
+    "value": "兵士･魔族デザイン：反田誠二"
+   },
+   {
+    "key": "道具设计",
+    "value": "反田誠二、大髙雄太、太田悌記、稲垣宏"
+   },
+   {
+    "key": "2D 设计",
+    "value": "鎌田誠(ガロア)"
+   },
+   {
+    "key": "3DCG",
+    "value": "グラフィニカ"
+   },
+   {
+    "key": "3DCG 导演",
+    "value": "長濵夏海"
+   },
+   {
+    "key": "3D 动画师",
+    "value": "岡野蒼太"
+   },
+   {
+    "key": "建模/模型",
+    "value": "謝柏廷、菅谷悠貴、森絢哉"
+   },
+   {
+    "key": "CG 制作人",
+    "value": "池上由佳"
+   },
+   {
+    "key": "摄影监督",
+    "value": "姫野めぐみ"
+   },
+   {
+    "key": "摄影",
+    "value": "グラフィニカ（東海林功、畑中宏信）"
+   },
+   {
+    "key": "音效",
+    "value": "小川大貴"
+   },
+   {
+    "key": "录音",
+    "value": "平圭介"
+   },
+   {
+    "key": "录音助理",
+    "value": "宇野好絵"
+   },
+   {
+    "key": "录音工作室",
+    "value": "ONSEN STUDIO"
+   },
+   {
+    "key": "音响",
+    "value": "ビットグルーヴプロモーション"
+   },
+   {
+    "key": "音响制作担当",
+    "value": "渡邊慎唯"
+   },
+   {
+    "key": "在线剪辑",
+    "value": "qooop/クープ（久嶋庸泰、杉山夏菜）"
+   },
+   {
+    "key": "OP・ED 分镜",
+    "value": "[OP导演] creamin / [ED导演] ゆいま、[ED分镜] グラフィニカ"
+   },
+   {
+    "key": "OP・ED 演出",
+    "value": "[OP导演]creamin / [ED导演] ゆいま"
+   },
+   {
+    "key": "OP・ED 动画制作",
+    "value": "OP动画制作：UKIYO / ED动画制作：Enban Inc."
+   },
+   {
+    "key": "助理制片人",
+    "value": "寺田茉弥、三浦史"
+   },
+   {
+    "key": "宣传制片人",
+    "value": "髙橋優紀、木戸みなみ"
+   },
+   {
+    "key": "宣传",
+    "value": "川迫麻佑美"
+   },
+   {
+    "key": "宣传协力",
+    "value": "佐々木麦歩(マッグガーデン)、西村祐紀(マッグガーデン)"
+   },
+   {
+    "key": "企画协力",
+    "value": "松岡貴徳"
+   },
+   {
+    "key": "动画制片人",
+    "value": "小森卓巳"
+   },
+   {
+    "key": "设定制作",
+    "value": "田中良介"
+   },
+   {
+    "key": "制作协力",
+    "value": "Fincrossed Studio"
+   }
+  ],
+  "rating": {
+   "rank": 5662,
+   "total": 425,
+   "count": {
+    "1": 2,
+    "2": 1,
+    "3": 6,
+    "4": 10,
+    "5": 47,
+    "6": 152,
+    "7": 166,
+    "8": 31,
+    "9": 4,
+    "10": 6
+   },
+   "score": 6.4
+  },
+  "total_episodes": 0,
+  "collection": {
+   "on_hold": 38,
+   "dropped": 79,
+   "wish": 477,
+   "collect": 66,
+   "doing": 2265
+  },
+  "id": 511936,
+  "eps": 12,
+  "meta_tags": [
+   "TV",
+   "日本",
+   "奇幻",
+   "战斗",
+   "小说改"
+  ],
+  "volumes": 0,
+  "series": false,
+  "locked": false,
+  "nsfw": false,
+  "type": 2
+ }
+}

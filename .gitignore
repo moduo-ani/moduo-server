@@ -1,0 +1,8 @@
+.dart_tool/
+build/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+pubspec.lock.tmp
+var/

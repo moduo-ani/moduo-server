@@ -1,0 +1,2431 @@
+[
+ {
+  "work": "机动战士高达 闪光的哈萨维 喀耳刻的魔女",
+  "query": {
+   "titles": [
+    "机动战士高达 闪光的哈萨维 喀耳刻的魔女",
+    "MOBILE SUIT GUNDAM HATHAWAY The Sorcery of Nymph Circe"
+   ],
+   "year": 2026,
+   "kind": "movie",
+   "episodes": []
+  },
+  "expect": {
+   "state": "auto",
+   "id": 243430
+  }
+ },
+ {
+  "work": "剧场版 我心里危险的东西",
+  "query": {
+   "titles": [
+    "剧场版 我心里危险的东西",
+    "Boku no Kokoro no Yabai Yatsu"
+   ],
+   "year": 2026,
+   "kind": "movie",
+   "episodes": []
+  },
+  "expect": {
+   "state": "auto",
+   "id": 515869
+  }
+ },
+ {
+  "work": "超时空辉夜姬！",
+  "query": {
+   "titles": [
+    "超时空辉夜姬！",
+    "Cosmic Princess Kaguya",
+    "Chou Kaguya-hime"
+   ],
+   "kind": "tv",
+   "episodes": []
+  },
+  "expect": {
+   "state": "auto",
+   "id": 604826
+  }
+ },
+ {
+  "work": "颠倒的帕特玛",
+  "query": {
+   "titles": [
+    "颠倒的帕特玛",
+    "Sakasama no Patema"
+   ],
+   "year": 2013,
+   "kind": "movie",
+   "episodes": []
+  },
+  "expect": {
+   "state": "auto",
+   "id": 29414
+  }
+ },
+ {
+  "work": "机动战士高达 闪光的哈萨维",
+  "query": {
+   "titles": [
+    "机动战士高达 闪光的哈萨维",
+    "Mobile Suit Gundam Hathaway"
+   ],
+   "year": 2021,
+   "kind": "tv",
+   "episodes": [
+    1
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 243429
+  }
+ },
+ {
+  "work": "四重星",
+  "query": {
+   "titles": [
+    "四重星",
+    "Trapezium"
+   ],
+   "year": 2024,
+   "kind": "tv",
+   "episodes": []
+  },
+  "expect": {
+   "state": "auto",
+   "id": 469877
+  }
+ },
+ {
+  "work": "剧场版总集篇 少女乐队的呐喊 青春狂走曲",
+  "query": {
+   "titles": [
+    "剧场版总集篇 少女乐队的呐喊 青春狂走曲",
+    "Girls Band Cry Youth Frenzy Song"
+   ],
+   "year": 2025,
+   "kind": "movie",
+   "episodes": []
+  },
+  "expect": {
+   "state": "auto",
+   "id": 512792
+  }
+ },
+ {
+  "work": "剧场版总集篇 少女乐队的呐喊 呐、未来。",
+  "query": {
+   "titles": [
+    "剧场版总集篇 少女乐队的呐喊 呐、未来。",
+    "Girls Band Cry Hey Future"
+   ],
+   "year": 2025,
+   "kind": "movie",
+   "episodes": []
+  },
+  "expect": {
+   "state": "auto",
+   "id": 512793
+  }
+ },
+ {
+  "work": "粤配 银魂316",
+  "query": {
+   "titles": [
+    "粤配 银魂316",
+    "银魂",
+    "银魂 Gintama"
+   ],
+   "year": 2006,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240,
+    241,
+    242,
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269,
+    270,
+    271,
+    272,
+    273,
+    274,
+    275,
+    276,
+    277,
+    278,
+    279,
+    280,
+    281,
+    282,
+    283,
+    284,
+    285,
+    286,
+    287,
+    288,
+    289,
+    290,
+    291,
+    292,
+    293,
+    294,
+    295,
+    296,
+    297,
+    298,
+    299,
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 247
+  }
+ },
+ {
+  "work": "超时空辉夜姬！",
+  "query": {
+   "titles": [
+    "超时空辉夜姬！",
+    "Chou Kaguya-hime"
+   ],
+   "kind": "movie",
+   "episodes": []
+  },
+  "expect": {
+   "state": "auto",
+   "id": 604826
+  }
+ },
+ {
+  "work": "超时空辉夜姬！",
+  "query": {
+   "titles": [
+    "超时空辉夜姬！",
+    "Chou Kaguya-hime!",
+    "Chou Kaguya-hime! - ray MV"
+   ],
+   "kind": "movie",
+   "episodes": []
+  },
+  "expect": {
+   "state": "auto",
+   "id": 604826
+  }
+ },
+ {
+  "work": "超时空辉夜姬！",
+  "query": {
+   "titles": [
+    "超时空辉夜姬！",
+    "超时空辉夜姬",
+    "超时空辉夜姬 Chou Kaguya-hime!"
+   ],
+   "kind": "tv",
+   "episodes": []
+  },
+  "expect": {
+   "state": "auto",
+   "id": 604826
+  }
+ },
+ {
+  "work": "超时空辉夜姬！",
+  "query": {
+   "titles": [
+    "超时空辉夜姬！",
+    "Chou Kaguya-hime"
+   ],
+   "kind": "movie",
+   "episodes": []
+  },
+  "expect": {
+   "state": "auto",
+   "id": 604826
+  }
+ },
+ {
+  "work": "超时空辉夜姬！",
+  "query": {
+   "titles": [
+    "超时空辉夜姬！",
+    "Cosmic Princess Kaguya"
+   ],
+   "year": 2026,
+   "kind": "movie",
+   "episodes": []
+  },
+  "expect": {
+   "state": "auto",
+   "id": 604826
+  }
+ },
+ {
+  "work": "BanG Dream! YUME∞MITA",
+  "query": {
+   "titles": [
+    "BanG Dream! YUME∞MITA",
+    "BanG Dream！YUME∞MITA"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 583729
+  }
+ },
+ {
+  "work": "向日葵马戏团",
+  "query": {
+   "titles": [
+    "向日葵马戏团",
+    "Grow Up Show ～向日葵马戏团",
+    "Grow Up Show - Himawari no Circus-dan"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 570583
+  }
+ },
+ {
+  "work": "LV999的村民",
+  "query": {
+   "titles": [
+    "LV999的村民",
+    "Lv999 no Murabito"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 579787
+  }
+ },
+ {
+  "work": "Re：从零开始的异世界生活 夺还篇",
+  "query": {
+   "titles": [
+    "Re：从零开始的异世界生活 夺还篇",
+    "Re Zero kara Hajimeru Isekai Seikatsu"
+   ],
+   "season": 4,
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    78,
+    79,
+    80,
+    81,
+    81,
+    82,
+    83,
+    84,
+    85
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 633836
+  }
+ },
+ {
+  "work": "世界在起舞",
+  "query": {
+   "titles": [
+    "世界在起舞",
+    "THE WORLD IS DANCING 世界在起舞",
+    "The World Is Dancing"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 622633
+  }
+ },
+ {
+  "work": "与你相恋到生命尽头",
+  "query": {
+   "titles": [
+    "与你相恋到生命尽头",
+    "Kimi ga Shinu made Koi wo Shitai"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    9,
+    9,
+    10,
+    10,
+    11,
+    11,
+    12,
+    12,
+    13,
+    13,
+    13
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 541285
+  }
+ },
+ {
+  "work": "与奔驰于透明之夜的你，谈一场看不见的恋爱。",
+  "query": {
+   "titles": [
+    "与奔驰于透明之夜的你，谈一场看不见的恋爱。",
+    "Toumei na Yoru ni Kakeru Kimi to, Me ni Mienai Koi wo Shita"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 607340
+  }
+ },
+ {
+  "work": "世界最强的后卫 ～迷宫国的新人探索者",
+  "query": {
+   "titles": [
+    "世界最强的后卫 ～迷宫国的新人探索者",
+    "Sekai Saikyou no Kouei"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 583862
+  }
+ },
+ {
+  "work": "乡下大叔成为剑圣",
+  "query": {
+   "titles": [
+    "乡下大叔成为剑圣",
+    "Katainaka no Ossan, Kensei ni Naru"
+   ],
+   "season": 2,
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 565701
+  }
+ },
+ {
+  "work": "二十世纪电气目录",
+  "query": {
+   "titles": [
+    "二十世纪电气目录",
+    "20 Seiki Denki Mokuroku"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 255209
+  }
+ },
+ {
+  "work": "从0位居民开始的边境领主大人",
+  "query": {
+   "titles": [
+    "从0位居民开始的边境领主大人",
+    "Ryoumin 0-nin Start no Henkyou Ryoushu-sama"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 571895
+  }
+ },
+ {
+  "work": "从后面来的神威先生",
+  "query": {
+   "titles": [
+    "从后面来的神威先生",
+    "Ushiro no Shoumen Kamui-san"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 627136
+  }
+ },
+ {
+  "work": "再见菈菈",
+  "query": {
+   "titles": [
+    "再见菈菈",
+    "Sayonara Lara"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    9,
+    9,
+    10,
+    10,
+    11,
+    11,
+    12,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 495291
+  }
+ },
+ {
+  "work": "在超市后门吸烟的二人",
+  "query": {
+   "titles": [
+    "在超市后门吸烟的二人",
+    "Super no Ura de Yani Suu Futari"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 571784
+  }
+ },
+ {
+  "work": "奇招百出的维多利亚",
+  "query": {
+   "titles": [
+    "奇招百出的维多利亚"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 584641
+  }
+ },
+ {
+  "work": "女主角？圣女？不，我是杂役女仆（自豪）！",
+  "query": {
+   "titles": [
+    "女主角？圣女？不，我是杂役女仆（自豪）！",
+    "Heroine？ Seijo？ Iie, All Works Maid Desu"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 558064
+  }
+ },
+ {
+  "work": "少女怪兽焦糖味",
+  "query": {
+   "titles": [
+    "少女怪兽焦糖味",
+    "少女怪兽焦糖恋心"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 617123
+  }
+ },
+ {
+  "work": "尼古喵喵",
+  "query": {
+   "titles": [
+    "尼古喵喵",
+    "Yani Neko"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 622206
+  }
+ },
+ {
+  "work": "幼女战记",
+  "query": {
+   "titles": [
+    "幼女战记",
+    "Youjo Senki"
+   ],
+   "season": 2,
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 339515
+  }
+ },
+ {
+  "work": "才女的侍从 在满是高岭之花的贵族学校暗中照顾（毫无生活自理能力的）学院第一大小姐",
+  "query": {
+   "titles": [
+    "才女的侍从 在满是高岭之花的贵族学校暗中照顾（毫无生活自理能力的）学院第一大小姐",
+    "Saijo no Osewa"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 602733
+  }
+ },
+ {
+  "work": "擅长逃跑的殿下",
+  "query": {
+   "titles": [
+    "擅长逃跑的殿下",
+    "Nige Jouzu no Wakagimi"
+   ],
+   "season": 2,
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 517106
+  }
+ },
+ {
+  "work": "攻壳机动队",
+  "query": {
+   "titles": [
+    "攻壳机动队",
+    "攻壳机动队 THE GHOST IN THE SHELL",
+    "The Ghost in the Shell"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 496276
+  }
+ },
+ {
+  "work": "无用圣女的异世界美食之旅 凭借隐藏技能召唤露营车",
+  "query": {
+   "titles": [
+    "无用圣女的异世界美食之旅 凭借隐藏技能召唤露营车"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 636067
+  }
+ },
+ {
+  "work": "无职转生 ～到了异世界就拿出真本事",
+  "query": {
+   "titles": [
+    "无职转生 ～到了异世界就拿出真本事",
+    "无职转生～到了异世界就拿出真本事",
+    "Mushoku Tensei"
+   ],
+   "season": 3,
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    13,
+    14
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 501963
+  }
+ },
+ {
+  "work": "暴怒千金发誓复仇。～凭借魔导书之力打垮祖国",
+  "query": {
+   "titles": [
+    "暴怒千金发誓复仇。～凭借魔导书之力打垮祖国",
+    "Buchigire Reijou wa Houfuku wo Chikaimashita"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 579246
+  }
+ },
+ {
+  "work": "最强废渣皇子暗中活跃于帝位之争",
+  "query": {
+   "titles": [
+    "最强废渣皇子暗中活跃于帝位之争",
+    "Saikyou Degarashi Ouji no Anyaku Teii Arasoi"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 456081
+  }
+ },
+ {
+  "work": "猫与龙",
+  "query": {
+   "titles": [
+    "猫与龙",
+    "Neko to Ryuu"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 538760
+  }
+ },
+ {
+  "work": "画完这个再去死",
+  "query": {
+   "titles": [
+    "画完这个再去死",
+    "Kore Kaite Shine"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 545917
+  }
+ },
+ {
+  "work": "相反的你和我",
+  "query": {
+   "titles": [
+    "相反的你和我",
+    "Seihantai na Kimi to Boku"
+   ],
+   "season": 2,
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 638497
+  }
+ },
+ {
+  "work": "碧蓝之海",
+  "query": {
+   "titles": [
+    "碧蓝之海",
+    "碧蓝之海 3",
+    "GRAND BLUE 碧蓝之海 3"
+   ],
+   "season": 3,
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 569116
+  }
+ },
+ {
+  "work": "穹庐下的魔女",
+  "query": {
+   "titles": [
+    "穹庐下的魔女",
+    "Tenmaku no Jaadugar"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 552533
+  }
+ },
+ {
+  "work": "落第贤者的学院无双～第二次转生的S级开外挂魔术师冒险录",
+  "query": {
+   "titles": [
+    "落第贤者的学院无双～第二次转生的S级开外挂魔术师冒险录",
+    "Rakudai Kenja no Gakuin Musou"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 630163
+  }
+ },
+ {
+  "work": "超超超超超喜欢你的100个女朋友",
+  "query": {
+   "titles": [
+    "超超超超超喜欢你的100个女朋友",
+    "Hyakkano"
+   ],
+   "season": 3,
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 598058
+  }
+ },
+ {
+  "work": "转学后班上的清纯可爱美少女，竟是小时候玩在一起的哥们儿",
+  "query": {
+   "titles": [
+    "转学后班上的清纯可爱美少女，竟是小时候玩在一起的哥们儿",
+    "Tenbin"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 456080
+  }
+ },
+ {
+  "work": "遭到流放的转生重骑士凭借游戏知识大开无双",
+  "query": {
+   "titles": [
+    "遭到流放的转生重骑士凭借游戏知识大开无双",
+    "Tsuihou sareta Tensei Juukishi wa Game Chishiki de Musou suru"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 511177
+  }
+ },
+ {
+  "work": "骸骨骑士大人异世界冒险中",
+  "query": {
+   "titles": [
+    "骸骨骑士大人异世界冒险中",
+    "Gaikotsu Kishi-sama, Tadaima Isekai e Odekakechuu"
+   ],
+   "season": 2,
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 528828
+  }
+ },
+ {
+  "work": "魔法光源股份有限公司",
+  "query": {
+   "titles": [
+    "魔法光源股份有限公司"
+   ],
+   "season": 2,
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 529723
+  }
+ },
+ {
+  "work": "魔法少女奈叶",
+  "query": {
+   "titles": [
+    "魔法少女奈叶",
+    "魔法少女奈叶 EXCEEDS Gun Blaze Vengeance",
+    "Magical Girl Lyrical Nanoha EXCEEDS Gun Blaze Vengeance"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 530729
+  }
+ },
+ {
+  "work": "FX战士久留美",
+  "query": {
+   "titles": [
+    "FX战士久留美",
+    "FX 战士久留美"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 622288
+  }
+ },
+ {
+  "work": "世界最强的魔女，就此开始",
+  "query": {
+   "titles": [
+    "世界最强的魔女，就此开始",
+    "Sekai Saikyou no Majo, Hajimemashita"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 646154
+  }
+ },
+ {
+  "work": "侦探已经死了。",
+  "query": {
+   "titles": [
+    "侦探已经死了。",
+    "Tantei wa Mou, Shindeiru"
+   ],
+   "season": 2,
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 393010
+  }
+ },
+ {
+  "work": "冰剑的魔术师将要统一世界",
+  "query": {
+   "titles": [
+    "冰剑的魔术师将要统一世界",
+    "Hyouken no Majutsushi ga Sekai o Suberu"
+   ],
+   "season": 2,
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 654294
+  }
+ },
+ {
+  "work": "冷淡的佐藤同学只对我撒娇",
+  "query": {
+   "titles": [
+    "冷淡的佐藤同学只对我撒娇"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 634708
+  }
+ },
+ {
+  "work": "学生会也有洞！",
+  "query": {
+   "titles": [
+    "学生会也有洞！",
+    "Seitokai ni mo Ana wa Aru"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    4,
+    4,
+    4,
+    5,
+    6
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 554779
+  }
+ },
+ {
+  "work": "弹珠汽水瓶里的千岁同学",
+  "query": {
+   "titles": [
+    "弹珠汽水瓶里的千岁同学"
+   ],
+   "season": 2,
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    13.5,
+    14,
+    15,
+    16,
+    17,
+    18
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 584847
+  }
+ },
+ {
+  "work": "某暗部的少女共栖",
+  "query": {
+   "titles": [
+    "某暗部的少女共栖",
+    "Toaru Anbu no Item"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 537738
+  }
+ },
+ {
+  "work": "罗梅莉亚战记",
+  "query": {
+   "titles": [
+    "罗梅莉亚战记",
+    "Romelia Senki"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 511936
+  }
+ },
+ {
+  "work": "药屋少女的呢喃",
+  "query": {
+   "titles": [
+    "药屋少女的呢喃",
+    "Kusuriya no Hitorigoto"
+   ],
+   "season": 3,
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    49,
+    50,
+    51,
+    52,
+    53,
+    53,
+    54
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 568244
+  }
+ },
+ {
+  "work": "赛博朋克：边缘行者 2",
+  "query": {
+   "titles": [
+    "赛博朋克：边缘行者 2",
+    "Cyberpunk Edgerunners 2",
+    "Cyberpunk Edgerunners"
+   ],
+   "season": 2,
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 513878
+  }
+ },
+ {
+  "work": "转生就是剑",
+  "query": {
+   "titles": [
+    "转生就是剑"
+   ],
+   "season": 2,
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 412008
+  }
+ },
+ {
+  "work": "转生贵族凭鉴定技能扭转人生",
+  "query": {
+   "titles": [
+    "转生贵族凭鉴定技能扭转人生",
+    "Tensei Kizoku, Kantei Skill de Nariagaru"
+   ],
+   "season": 3,
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    25,
+    25,
+    26,
+    26,
+    27,
+    27,
+    28,
+    28,
+    29,
+    29,
+    30,
+    30,
+    31
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 530104
+  }
+ },
+ {
+  "work": "铁旅！meet with 铁道少女",
+  "query": {
+   "titles": [
+    "铁旅！meet with 铁道少女"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 590553
+  }
+ },
+ {
+  "work": "魔法少女☆伊莉雅",
+  "query": {
+   "titles": [
+    "魔法少女☆伊莉雅",
+    "Fatekaleid liner 魔法少女☆伊莉雅",
+    "Fate／Kaleid Liner Prisma Illya"
+   ],
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "expect": {
+   "state": "pending",
+   "id": null
+  }
+ },
+ {
+  "work": "向山进发",
+  "query": {
+   "titles": [
+    "向山进发",
+    "Yama no Susume Next Summit"
+   ],
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 290980,
+   "note": "改正表钉住（M4，2026-11-18 核对过名字、年份）"
+  }
+ },
+ {
+  "work": "向山进发",
+  "query": {
+   "titles": [
+    "向山进发",
+    "Yama no Susume Omoide Present"
+   ],
+   "kind": "movie",
+   "episodes": []
+  },
+  "expect": {
+   "state": "auto",
+   "id": 216311,
+   "note": "改正表钉住（M4，2026-11-18 核对过名字、年份）"
+  }
+ },
+ {
+  "work": "向山进发",
+  "query": {
+   "titles": [
+    "向山进发",
+    "Yama no Susume"
+   ],
+   "season": 2,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 86670
+  }
+ },
+ {
+  "work": "向山进发",
+  "query": {
+   "titles": [
+    "向山进发",
+    "Yama no Susume"
+   ],
+   "season": 3,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 216310
+  }
+ },
+ {
+  "work": "向山进发",
+  "query": {
+   "titles": [
+    "向山进发",
+    "Yama no Susume"
+   ],
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 41658
+  }
+ },
+ {
+  "work": "星际穿越",
+  "query": {
+   "titles": [
+    "星际穿越",
+    "Interstellar"
+   ],
+   "year": 2014,
+   "kind": "movie",
+   "episodes": []
+  },
+  "expect": {
+   "state": "pending",
+   "id": null
+  }
+ },
+ {
+  "work": "银翼杀手2049",
+  "query": {
+   "titles": [
+    "银翼杀手2049",
+    "Blade Runner"
+   ],
+   "kind": "movie",
+   "episodes": []
+  },
+  "expect": {
+   "state": "pending",
+   "id": null
+  }
+ },
+ {
+  "work": "银魂",
+  "query": {
+   "titles": [
+    "银魂"
+   ],
+   "kind": "movie",
+   "episodes": []
+  },
+  "expect": {
+   "state": "pending",
+   "id": null
+  }
+ },
+ {
+  "work": "从后面来的神威先生",
+  "query": {
+   "titles": [
+    "从后面来的神威先生",
+    "Ushiro no Shoumen Kamui-san"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 627136
+  }
+ },
+ {
+  "work": "在超市后门吸烟的二人",
+  "query": {
+   "titles": [
+    "在超市后门吸烟的二人",
+    "Super no Ura de Yani Suu Futari"
+   ],
+   "season": 1,
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 571784
+  }
+ },
+ {
+  "work": "擅长逃跑的殿下",
+  "query": {
+   "titles": [
+    "擅长逃跑的殿下",
+    "Nige Jouzu no Wakagimi"
+   ],
+   "season": 2,
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    8
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 517106
+  }
+ },
+ {
+  "work": "炒翻天",
+  "query": {
+   "titles": [
+    "炒翻天",
+    "Tetsunabe no Jan!"
+   ],
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 615835
+  }
+ },
+ {
+  "work": "乱马1",
+  "query": {
+   "titles": [
+    "乱马1",
+    "Ranma ½"
+   ],
+   "season": 3,
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 637802
+  }
+ },
+ {
+  "work": "赛博朋克：边缘行者 2",
+  "query": {
+   "titles": [
+    "赛博朋克：边缘行者 2",
+    "Cyberpunk Edgerunners"
+   ],
+   "season": 2,
+   "year": 2026,
+   "kind": "tv",
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "expect": {
+   "state": "auto",
+   "id": 513878
+  }
+ }
+]

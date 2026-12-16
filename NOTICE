@@ -1,0 +1,11 @@
+moduo-server
+Copyright (C) the Moduo contributors. Licensed under the GNU Affero General Public License v3.0 (see LICENSE).
+
+This repository includes third-party data:
+
+- data/TSCharacters.txt — from Open Chinese Convert (OpenCC), https://github.com/BYVoid/OpenCC,
+  commit 5c764a5a886f46eb365656ed91a0410d7162fac6. Copyright (c) the OpenCC contributors.
+  Licensed under the Apache License, Version 2.0 (see data/LICENSE-Apache-2.0.txt). Unmodified.
+
+The catalog data built by this code comes from Bangumi (CC BY-SA 3.0) and bangumi-data
+(CC BY 4.0); see DATA-LICENSE.

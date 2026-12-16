@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>摩多</title>
+  <path fill="#0B7F86" d="M116 16H204A36 36 0 0 1 240 52V140A36 36 0 0 1 204 176H194A8 8 0 0 1 186 168V116A46 46 0 0 0 140 70H88A8 8 0 0 1 80 62V52A36 36 0 0 1 116 16Z"/>
+  <rect x="16" y="80" width="160" height="160" rx="36" fill="#45CFC4"/>
+  <path fill="#04211F" stroke="#04211F" stroke-width="14" stroke-linejoin="round" d="M82 130V190L132 160Z"/>
+</svg>

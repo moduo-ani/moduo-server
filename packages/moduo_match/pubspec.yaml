@@ -1,0 +1,10 @@
+name: moduo_match
+description: Which anime entry a folder of files is — scoring and decisions shared by the Moduo server (/v1/match) and the client (local fallback). Pure Dart.
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+
+dev_dependencies:
+  test: ^1.25.0

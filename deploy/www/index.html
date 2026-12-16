@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>摩多服务</title>
+<meta name="description" content="摩多番剧应用的资料接口。">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#121516" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfcfc" media="(prefers-color-scheme: light)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root {
+    color-scheme: dark light;
+    --canvas: #121516;
+    --border: rgba(255, 255, 255, 0.07);
+    --text: #ecefef;
+    --text-2: #a7afb1;
+    --link: #5bd6cc;
+    --focus: #7fe5dc;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --canvas: #fbfcfc;
+      --border: rgba(16, 24, 26, 0.08);
+      --text: #14181a;
+      --text-2: #4f585b;
+      --link: #0a747a;
+      --focus: #0b7f86;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--text-2);
+    font: 15px/26px "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", system-ui, sans-serif;
+  }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+  main { max-width: 640px; margin: 0 auto; padding: 96px 24px 72px; }
+  h1 { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--text); font-size: 24px; line-height: 32px; font-weight: 700; }
+  h1 img { width: 28px; height: 28px; }
+  .lead { margin: 6px 0 0; }
+  .notes { margin: 32px 0 0; padding: 24px 0 0; border-top: 1px solid var(--border); }
+  .notes p { margin: 0; }
+  .notes p + p { margin-top: 8px; }
+
+  @media (max-width: 600px) {
+    main { padding: 56px 20px 56px; }
+    h1 { font-size: 22px; line-height: 30px; }
+    .notes { margin-top: 24px; padding-top: 20px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1><img src="icon.svg" alt="">摩多服务</h1>
+  <p class="lead">摩多番剧应用的资料接口。</p>
+  <div class="notes">
+    <p>资料来自 <a href="https://bgm.tv/">Bangumi 番组计划</a>（<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.zh-hans">CC BY-SA 3.0</a>）和 <a href="https://github.com/bangumi-data/bangumi-data">bangumi-data</a>（<a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans">CC BY 4.0</a>）。</p>
+    <p>海报版权归原作者。</p>
+    <p>项目地址：<a href="https://github.com/moduo-ani">github.com/moduo-ani</a></p>
+  </div>
+</main>
+</body>
+</html>

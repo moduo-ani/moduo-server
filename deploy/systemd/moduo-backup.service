@@ -1,0 +1,14 @@
+[Unit]
+Description=Moduo auxiliary.db snapshot (keep 14)
+
+[Service]
+Type=oneshot
+User=moduo
+Group=moduo
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadOnlyPaths=/var/lib/moduo
+ReadWritePaths=/var/backups/moduo
+ExecStart=/bin/sh -c "sqlite3 -readonly /var/lib/moduo/auxiliary.db \".backup /var/backups/moduo/auxiliary-$(date +%%Y%%m%%d).db\" && ls -1t /var/backups/moduo/auxiliary-*.db | tail -n +15 | xargs -r rm -f"

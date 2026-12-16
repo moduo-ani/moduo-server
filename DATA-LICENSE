@@ -1,0 +1,51 @@
+Data license
+============
+
+The code in this repository is licensed under the GNU Affero General Public
+License v3.0 (see LICENSE). The anime catalog data that the code produces is
+licensed separately, as follows.
+
+Bangumi
+-------
+
+The catalog database (catalog-<date>.db) is built from the weekly public data
+export of Bangumi (番组计划, https://bgm.tv/, export published at
+https://github.com/bangumi/Archive). Bangumi licenses its subject data under
+the Creative Commons Attribution-ShareAlike 3.0 license (CC BY-SA 3.0,
+https://creativecommons.org/licenses/by-sa/3.0/).
+
+We changed the data: only anime subjects (type 2) and their episodes and
+relations are kept; names and aliases are parsed out of the infobox text and
+normalized for search; other fields are converted into a SQLite schema. The
+resulting catalog data is likewise offered under CC BY-SA 3.0, with
+attribution to Bangumi. Each subject keeps a link back to its source page
+(https://bgm.tv/subject/<id>).
+
+Persons and characters come from the same Bangumi export and are under the
+same CC BY-SA 3.0 license, with attribution to Bangumi. Only persons
+(individuals, companies and groups) linked to anime subjects (as staff or as
+voice actors) and characters that appear in anime subjects are kept, together
+with how they relate to those subjects (staff positions, character roles and
+voice casts). Some infobox fields (simplified Chinese name, aliases, gender,
+birthday, blood type, height and the like) are parsed into columns; images are
+not included. Fields derived from Bangumi's data (the director and animation
+studio shown on a subject, its source type and season) are part of the same
+CC BY-SA 3.0 data. Each person and character keeps a link back to its source
+page (https://bgm.tv/person/<id>, https://bgm.tv/character/<id>).
+
+bangumi-data
+------------
+
+Site ids (for example Mikan Project ids) and broadcast times come from
+bangumi-data (https://github.com/bangumi-data/bangumi-data), licensed under
+the Creative Commons Attribution 4.0 license (CC BY 4.0,
+https://creativecommons.org/licenses/by/4.0/). We keep only the site ids and
+broadcast fields and store them next to the Bangumi subjects.
+
+Test fixtures
+-------------
+
+test/fixtures/mini-dump.zip contains about 50 anime subjects taken from the
+same Bangumi export, with their staff, characters, voice casts and the persons
+and characters they point to (summaries shortened), under the same CC BY-SA 3.0
+license; see test/fixtures/README.md.
