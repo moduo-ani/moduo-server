@@ -471,12 +471,22 @@ void main() {
       r.dispose();
     });
 
-    test('同时只跑一个任务（jobs.lock）', () {
+    test('同时只跑一个任务（jobs.lock）', () async {
+      // Each job is its own process, so the other side of the lock is a child process too:
+      // on Linux the lock belongs to the process, and a second try from this one would succeed.
+      Future<String> probe(MoHome home) async {
+        final r = await Process.run(Platform.resolvedExecutable,
+            ['--packages=.dart_tool/package_config.json', 'test/support/lock_probe.dart', home.dir.path]);
+        expect(r.exitCode, 0, reason: '${r.stderr}');
+        return (r.stdout as String).trim();
+      }
+
       final home = MoHome(Directory('${tmp.path}/lock'));
       final a = MoJobLock.tryAcquire(home);
       expect(a, isNotNull);
-      expect(MoJobLock.tryAcquire(home), isNull);
+      expect(await probe(home), 'busy');
       a!.release();
+      expect(await probe(home), 'got');
       MoJobLock.tryAcquire(home)!.release();
     });
   });
