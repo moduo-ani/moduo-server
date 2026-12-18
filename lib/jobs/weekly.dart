@@ -2,16 +2,16 @@
 ///
 /// 1. read `aux/latest.json` of bangumi/Archive; same file as last time → nothing to do;
 /// 2. download the zip, checking size and sha256 against latest.json;
-/// 3. refresh bangumi-data (the last good copy is used when the new one is unusable);
+/// 3. refresh bangumi-data and the site id ledger (the last good copy is used when the new one is
+///    unusable or its site ids are refused);
 /// 4. import into `catalog-<dump date>.db` with the self-check (counts, samples, no more than 5 %
 ///    fewer subjects than the live catalog, search golden set);
-/// 5. put back the increments the new export does not have yet;
+/// 5. put back the increments the new export does not have yet, and take the site ids from the ledger;
 /// 6. switch atomically, keep the two catalogs before it, delete older ones.
 ///
 /// Any failure leaves the live catalog serving and returns a non-zero exit code.
 library;
 
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
@@ -23,9 +23,11 @@ import '../catalog/check.dart';
 import '../catalog/importer.dart';
 import '../search/golden.dart';
 import '../state/auxiliary.dart';
+import '../state/site_ledger.dart';
 import '../upstream/upstream.dart';
 import 'daily.dart';
 import 'home.dart';
+import 'sites.dart';
 
 /// Default places (not contacted in tests).
 final moArchiveLatestUrl = Uri.parse('https://raw.githubusercontent.com/bangumi/Archive/master/aux/latest.json');
@@ -80,7 +82,7 @@ class MoWeeklyOptions {
     this.golden,
     this.minGoldenTop1 = 0.90,
     this.check = const MoCheckOptions(),
-    this.minBangumiDataItems = 1000,
+    this.siteLimits = const MoSiteLimits(),
     this.keep = 2,
     this.archive,
   });
@@ -98,7 +100,7 @@ class MoWeeklyOptions {
   final Map<String, Object?>? golden;
   final double minGoldenTop1;
   final MoCheckOptions check;
-  final int minBangumiDataItems;
+  final MoSiteLimits siteLimits;
   final int keep;
 }
 
@@ -170,15 +172,13 @@ Future<MoWeeklyResult> moWeekly(MoWeeklyOptions o, MoUpstream up, MoAuxiliary au
   }
 
   // 3. bangumi-data.
+  final ledger = MoSiteLedger(aux);
   File? bd = home.bangumiData.existsSync() ? home.bangumiData : null;
   try {
-    final bytes = await up.getBytes(o.bangumiDataUrl ?? moBangumiDataUrl, accept: 'application/json');
-    final items = ((jsonDecode(utf8.decode(bytes)) as Map)['items'] as List?)?.length ?? 0;
-    if (items < o.minBangumiDataItems) throw FormatException('只有 $items 部');
-    final tmp = File('${home.bangumiData.path}.tmp')..writeAsBytesSync(bytes, flush: true);
-    tmp.renameSync(home.bangumiData.path);
-    bd = home.bangumiData;
-    say('bangumi-data：$items 部');
+    final r = moTakeBangumiData(home, ledger, await up.getBytes(o.bangumiDataUrl ?? moBangumiDataUrl, accept: 'application/json'),
+        now: now(), limits: o.siteLimits);
+    say('bangumi-data：$r');
+    if (home.bangumiData.existsSync()) bd = home.bangumiData;
   } on Object catch (e) {
     if (e is! MoUpstreamError && e is! FormatException && e is! TypeError) rethrow;
     say('bangumi-data 没取到能用的（$e），${bd == null ? '这次没有' : '用上次的'}');
@@ -233,6 +233,8 @@ Future<MoWeeklyResult> moWeekly(MoWeeklyOptions o, MoUpstream up, MoAuxiliary au
   try {
     final r = moReapplyIncrements(db, aux, o.normalizer, date);
     say('增量：新导出已有 ${r.dropped} 部，补回 ${r.kept} 部');
+    final s = moProjectSites(db, ledger);
+    say('站点编号按账本对齐：加 ${s.added} 条，删 ${s.removed} 条');
   } finally {
     db.dispose();
   }

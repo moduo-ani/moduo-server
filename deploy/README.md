@@ -18,4 +18,5 @@ dart compile exe bin/catalog.dart --target-os linux --target-arch x64 -o moduo-c
 
 - 程序和 `data/`、`test/fixtures/golden.json` 解到 `/opt/moduo/releases/<提交号>/`，`/opt/moduo/current` 指过去。
 - `/etc/moduo/moduo.env`（root:moduo 640）写 `BGM_DEVELOPER`、`MODUO_HOMEPAGE`，不进仓库。
+- 运维命令用服务的身份跑，免得留下属主不对的文件：`cd /opt/moduo/current && sudo -u moduo ./moduo-catalog sites batches --home /var/lib/moduo`。带 `--yes` 的先 `systemctl stop moduo-daemon`，完了再启动。
 - 数据目录 `/var/lib/moduo`，属 `moduo` 用户。接口服务也要对它可写：SQLite 的 WAL 要写 `-shm`。

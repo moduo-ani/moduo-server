@@ -1,7 +1,8 @@
 /// The persistent side database (`auxiliary.db`, not "aux.db": `AUX` is a reserved
 /// device name on Windows, so the file is called auxiliary.db). Unlike the catalog it is never
 /// rebuilt: it keeps cover state, the subjects added between two exports, the last calendar, job
-/// runs and small key/value state (last imported export, …).
+/// runs, small key/value state (last imported export, …), the change versions (`changes.dart`) and
+/// the site id ledger (`site_ledger.dart`).
 library;
 
 import 'package:sqlite3/sqlite3.dart';
@@ -132,6 +133,12 @@ class MoAuxiliary {
 
   void runFinished(int id, DateTime now, String status, String note) =>
       db.execute('UPDATE runs SET finished_at = ?, status = ?, note = ? WHERE id = ?', [now.toUtc().toIso8601String(), status, note, id]);
+
+  /// Status of the latest finished run of [job] (`ok`, `failed`, `held`), or null.
+  String? lastStatus(String job) {
+    final r = db.select('SELECT status FROM runs WHERE job = ? AND finished_at IS NOT NULL ORDER BY id DESC LIMIT 1', [job]);
+    return r.isEmpty ? null : r.first['status'] as String?;
+  }
 
   /// When [job] last finished with status ok, or null.
   DateTime? lastOk(String job) {

@@ -20,19 +20,12 @@ import 'aliases.dart';
   final insSite = db.prepare('INSERT OR IGNORE INTO sites(subject_id, site, site_id) VALUES(?,?,?)');
   final upd = db.prepare('UPDATE subjects SET air_begin = ?, air_end = ?, broadcast = ?, air_weekday = COALESCE(?, air_weekday) WHERE id = ?');
   for (final raw in items) {
-    if (raw is! Map) continue;
-    final siteList = (raw['sites'] as List?) ?? const [];
-    int? bgm;
-    for (final s in siteList) {
-      if (s is Map && s['site'] == 'bangumi') bgm = int.tryParse('${s['id']}');
-    }
-    if (bgm == null || !anime.contains(bgm)) continue;
+    final ids = moSiteIdsOf(raw);
+    if (raw is! Map || ids == null || !anime.contains(ids.subjectId)) continue;
+    final bgm = ids.subjectId;
     matched++;
-    for (final s in siteList) {
-      if (s is! Map || s['site'] == 'bangumi') continue;
-      final site = s['site'], id = s['id'];
-      if (site is! String || id == null || '$id'.isEmpty) continue;
-      insSite.execute([bgm, site, '$id']);
+    for (final (site, id) in ids.links) {
+      insSite.execute([bgm, site, id]);
       sites++;
     }
     final begin = raw['begin'] as String?;
@@ -54,6 +47,26 @@ import 'aliases.dart';
   upd.dispose();
   db.execute('COMMIT');
   return (matched: matched, sites: sites, aliases: aliases);
+}
+
+/// The Bangumi subject id of one bangumi-data item and its ids on other sites; null when the item has
+/// no Bangumi id.
+({int subjectId, List<(String site, String id)> links})? moSiteIdsOf(Object? item) {
+  if (item is! Map) return null;
+  final list = (item['sites'] as List?) ?? const [];
+  int? bgm;
+  for (final s in list) {
+    if (s is Map && s['site'] == 'bangumi') bgm = int.tryParse('${s['id']}');
+  }
+  if (bgm == null) return null;
+  return (
+    subjectId: bgm,
+    links: [
+      for (final s in list)
+        if (s is Map && s['site'] != 'bangumi')
+          if ((s['site'], s['id']) case (final String site, final Object id) when '$id'.isNotEmpty) (site, '$id'),
+    ],
+  );
 }
 
 /// Broadcast slot in Japan time from bangumi-data `broadcast` (`R/2023-09-29T14:00:00.000Z/P7D`,

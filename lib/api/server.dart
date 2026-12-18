@@ -25,6 +25,7 @@ import '../match/match_service.dart';
 import '../posters/posters.dart';
 import '../search/search.dart';
 import '../state/changes.dart';
+import 'health.dart';
 import 'rate_limit.dart';
 import 'source.dart';
 
@@ -43,6 +44,7 @@ class MoApiConfig {
     this.maintenance = false,
     this.posters,
     this.endpoints,
+    this.health = const MoHealthLimits(),
   });
 
   /// NSFW subjects may be returned: lists when the request sends `nsfw: 1`, single subjects by id
@@ -74,6 +76,9 @@ class MoApiConfig {
   /// The signed address list for `/v1/meta` (`{payload, signature, key_id}`, made offline by
   /// `tool/sign_endpoints.dart`); null until there is one.
   final Map<String, Object?>? endpoints;
+
+  /// How old the data may get before `/v1/health` says it is stale.
+  final MoHealthLimits health;
 }
 
 /// One line of the access log.
@@ -153,6 +158,7 @@ class MoApiServer {
     (RegExp(r'^/v1/browse$'), '/v1/browse'),
     (RegExp(r'^/v1/sites/[^/]+/[^/]+$'), '/v1/sites/:site/:site_id'),
     (RegExp(r'^/v1/meta$'), '/v1/meta'),
+    (RegExp(r'^/v1/health$'), '/v1/health'),
     (RegExp(r'^/v1/changes$'), '/v1/changes'),
     (RegExp(r'^/p/placeholder/[^/]+$'), '/p/placeholder/:size'),
     (RegExp(r'^/p/[^/]+/[^/]+/[^/]+$'), '/p/:id/:hash/:size'),
@@ -254,6 +260,7 @@ class MoApiServer {
     r.get('/v1/browse', _browse);
     r.get('/v1/sites/<site>/<siteId>', _site);
     r.get('/v1/meta', _meta);
+    r.get('/v1/health', _health);
     r.post('/v1/changes', _changes);
     r.post('/v1/match', _match);
     r.post('/v1/match/batch', _matchBatch);
@@ -480,6 +487,14 @@ class MoApiServer {
         'placeholder': 'p/placeholder/{size}.jpg',
       },
     }, cache: 'public, max-age=3600');
+  }
+
+  /// `GET /v1/health`: 200 while the data is being refreshed, 503 when a part is stale.
+  Response _health(Request req) {
+    final aux = source.auxiliary;
+    if (aux == null) return _error(404, 'unsupported', '这个服务不记任务情况');
+    final h = moHealth(aux, dumpDate: catalog.meta()['dump_date'], now: _clock(), limits: config.health);
+    return Response(h.ok ? 200 : 503, body: jsonEncode(h.body), headers: {..._json, 'cache-control': 'no-store'});
   }
 
   /// `POST /v1/match`：一组 → 结论、候选、续集链。

@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:moduo_match/moduo_match.dart';
 import 'package:moduo_protocol/normalize.dart';
 import 'package:moduo_server/api/endpoints.dart';
+import 'package:moduo_server/api/health.dart';
 import 'package:moduo_server/api/rate_limit.dart';
 import 'package:moduo_server/api/server.dart';
 import 'package:moduo_server/catalog/catalog.dart';
@@ -541,6 +542,24 @@ void main() {
     for (final secret in ['203.0.113', '芙莉莲', '葬送', '400602', '537738', '3141', 'mikan', 'type=0', 'limit', 'Mozilla', '7575', '86246']) {
       expect(all, isNot(contains(secret)), reason: '日志里不该有 $secret');
     }
+  });
+
+  test('健康检查：--db 服务 404 unsupported；返回和接口约定一致', () async {
+    final r = await call(server(), 'GET', '/v1/health');
+    expect((r.status, ((r.body as Map)['error'] as Map)['code']), (404, 'unsupported'));
+    conforms('/v1/health', 'GET', 404, r.body);
+    final aux = MoAuxiliary.open('${out.path}/health.db');
+    for (final job in ['daily', 'sites']) {
+      aux.runFinished(aux.runStarted(job, now), now, 'ok', '');
+    }
+    final fresh = moHealth(aux, dumpDate: '2026-11-10', now: now);
+    expect(fresh.ok, isTrue);
+    conforms('/v1/health', 'GET', 200, fresh.body);
+    final stale = moHealth(aux, dumpDate: null, now: now);
+    expect(stale.ok, isFalse);
+    conforms('/v1/health', 'GET', 503, stale.body);
+    aux.dispose();
+    expect(MoApiServer.templateOf('/v1/health'), '/v1/health');
   });
 
   group('变更（/v1/changes）', () {

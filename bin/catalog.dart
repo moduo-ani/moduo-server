@@ -1,5 +1,5 @@
 /// Catalog command line: `import`, `search`, `check` and the jobs — `covers`, `daily`,
-/// `weekly`, `rollback`, `status`, `daemon` (see `lib/jobs/cli.dart`).
+/// `weekly`, `rollback`, `status`, `daemon`, `sites` (see `lib/jobs/cli.dart`).
 ///
 /// ```
 /// dart run bin/catalog.dart import --archive dump-2026-11-10.210405Z.zip --bangumi-data data.json --out build
@@ -46,13 +46,13 @@ Future<void> main(List<String> argv) async {
   try {
     args = parser.parse(argv);
   } on FormatException catch (e) {
-    stderr.writeln('${e.message}\n\n用法：catalog <import|search|check|covers|daily|weekly|rollback|status|daemon> [选项]\n${parser.usage}');
+    stderr.writeln('${e.message}\n\n用法：catalog <import|search|check|covers|daily|weekly|rollback|status|daemon|sites> [选项]\n${parser.usage}');
     exitCode = 64;
     return;
   }
   final cmd = args.command;
   if (cmd == null) {
-    stderr.writeln('用法：catalog <import|search|check|covers|daily|weekly|rollback|status|daemon> [选项]\n${parser.usage}');
+    stderr.writeln('用法：catalog <import|search|check|covers|daily|weekly|rollback|status|daemon|sites> [选项]\n${parser.usage}');
     exitCode = 64;
     return;
   }

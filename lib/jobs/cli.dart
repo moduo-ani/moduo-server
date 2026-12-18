@@ -1,5 +1,5 @@
 /// Command-line side of the jobs (`bin/catalog.dart covers | daily | weekly | rollback | status |
-/// daemon`). Every job needs `--home`; jobs that contact Bangumi also need `--developer` and
+/// daemon | sites`). Every job needs `--home`; jobs that contact Bangumi also need `--developer` and
 /// `--homepage` (the User-Agent Bangumi asks for) and refuse to start without them.
 library;
 
@@ -10,16 +10,19 @@ import 'dart:io';
 import 'package:args/args.dart';
 import 'package:moduo_protocol/normalize.dart';
 import 'package:path/path.dart' as p;
+import 'package:sqlite3/sqlite3.dart';
 
 import '../catalog/check.dart';
 import '../state/auxiliary.dart';
+import '../state/site_ledger.dart';
 import '../upstream/upstream.dart';
 import 'home.dart';
 import 'runner.dart';
 import 'scheduler.dart';
+import 'sites_cli.dart';
 import 'weekly.dart';
 
-const moJobCommands = {'covers', 'daily', 'weekly', 'rollback', 'status', 'daemon'};
+const moJobCommands = {'covers', 'daily', 'weekly', 'rollback', 'status', 'daemon', 'sites'};
 
 void moAddJobCommands(ArgParser parser) {
   void home(ArgParser c) => c.addOption('home', mandatory: true, help: '服务数据目录（current.json、各版库、auxiliary.db、posters/）');
@@ -28,9 +31,9 @@ void moAddJobCommands(ArgParser parser) {
     ..addOption('homepage', defaultsTo: '', help: '项目主页，写进 User-Agent；不设不启动')
     ..addOption('api-interval-ms', defaultsTo: '1000', help: '两次 api.bgm.tv 请求至少间隔')
     ..addOption('image-interval-ms', defaultsTo: '1000', help: '两次 lain.bgm.tv 请求至少间隔');
+  void bangumiData(ArgParser c) => c.addOption('bangumi-data-url', defaultsTo: moBangumiDataUrl.toString());
   void weekly(ArgParser c) => c
     ..addOption('latest-url', defaultsTo: moArchiveLatestUrl.toString(), help: 'bangumi/Archive 的 aux/latest.json')
-    ..addOption('bangumi-data-url', defaultsTo: moBangumiDataUrl.toString())
     ..addOption('manual-aliases', defaultsTo: p.join('data', 'aliases-manual.tsv'))
     ..addOption('golden', defaultsTo: p.join('test', 'fixtures', 'golden.json'), help: '金标（自检用；文件不在就跳过）')
     ..addOption('min-subjects', defaultsTo: '10000')
@@ -41,22 +44,24 @@ void moAddJobCommands(ArgParser parser) {
 
   for (final (name, parts) in [
     ('covers', [home, upstream, covers]),
-    ('daily', [home, upstream]),
-    ('weekly', [home, upstream, weekly]),
+    ('daily', [home, upstream, bangumiData]),
+    ('weekly', [home, upstream, bangumiData, weekly]),
     ('rollback', [home]),
     ('status', [home]),
-    ('daemon', [home, upstream, weekly]),
+    ('daemon', [home, upstream, bangumiData, weekly]),
   ]) {
     final c = parser.addCommand(name);
     for (final add in parts) {
       add(c);
     }
   }
+  moAddSiteCommands(parser.addCommand('sites'));
   final d = parser.commands['daemon']!;
   d.addOption('covers-hours', defaultsTo: '6', help: '每天补封面最多跑几小时');
 }
 
 Future<int> moRunJobCommand(ArgResults cmd, MoNormalizer normalizer) async {
+  if (cmd.name == 'sites') return moRunSitesCommand(cmd, normalizer);
   final home = MoHome(Directory(cmd['home'] as String));
   void log(String s) => stdout.writeln('${DateTime.now().toUtc().toIso8601String().substring(0, 19)}Z $s');
 
@@ -65,11 +70,13 @@ Future<int> moRunJobCommand(ArgResults cmd, MoNormalizer normalizer) async {
       final lock = MoJobLock.tryAcquire(home);
       if (lock == null) return _busy();
       try {
-        final to = home.rollback(now: DateTime.now());
+        final to = home.rollbackTarget;
         if (to == null) {
           stderr.writeln('没有更早的库可以退回');
           return MoExit.switchFailed;
         }
+        moAlignSites(home, to, log: log);
+        home.rollback(now: DateTime.now());
         log('退回到 $to（服务会在几秒内换上）');
         return MoExit.ok;
       } finally {
@@ -83,6 +90,8 @@ Future<int> moRunJobCommand(ArgResults cmd, MoNormalizer normalizer) async {
         for (final r in aux.db.select('SELECT state, COUNT(*) AS n FROM covers GROUP BY state')) {
           stdout.writeln('封面 ${r['state']}：${r['n']}');
         }
+        final ledger = MoSiteLedger(aux);
+        stdout.writeln('站点编号：${ledger.isEmpty ? '还没有账本' : '${ledger.links().length} 条'}${ledger.held ? '；自动更新停着（sites resume 恢复）' : ''}');
         stdout.writeln('增量条目：${aux.db.select('SELECT COUNT(*) AS n FROM increments').first['n']}');
         for (final r in aux.db.select('SELECT job, started_at, finished_at, status, note FROM runs ORDER BY id DESC LIMIT 5')) {
           stdout.writeln('${r['job']} ${r['started_at']} → ${r['finished_at'] ?? '…'} ${r['status'] ?? ''} ${r['note'] ?? ''}');
@@ -108,7 +117,8 @@ Future<int> moRunJobCommand(ArgResults cmd, MoNormalizer normalizer) async {
   if (lock == null) return _busy();
   final up = MoUpstream(config, log: log);
   final aux = MoAuxiliary.open(home.auxiliaryPath);
-  final ctx = MoJobContext(home: home, normalizer: normalizer, upstream: up, aux: aux, log: log);
+  final bdUrl = cmd.options.contains('bangumi-data-url') ? Uri.parse(cmd['bangumi-data-url'] as String) : null;
+  final ctx = MoJobContext(home: home, normalizer: normalizer, upstream: up, aux: aux, bangumiDataUrl: bdUrl, log: log);
   var stopping = false;
   final sigint = ProcessSignal.sigint.watch().listen((_) {
     log('收到停止信号，做完手上这一部就停');
@@ -157,7 +167,7 @@ Future<int> moRunJobCommand(ArgResults cmd, MoNormalizer normalizer) async {
         await daemon.run(
           stop: () => stopping,
           weeklyNow: home.current == null,
-          dailyNow: lastDaily == null || DateTime.now().difference(lastDaily) > const Duration(hours: 24),
+          dailyNow: lastDaily == null || aux.lastStatus('sites') == null || DateTime.now().difference(lastDaily) > const Duration(hours: 24),
         );
         return MoExit.ok;
     }
@@ -167,6 +177,20 @@ Future<int> moRunJobCommand(ArgResults cmd, MoNormalizer normalizer) async {
     up.close();
     aux.dispose();
     lock.release();
+  }
+}
+
+/// Brings the site ids of the catalog [name] in line with the ledger (before a rollback makes an
+/// older catalog the live one).
+void moAlignSites(MoHome home, String name, {void Function(String line)? log}) {
+  final aux = MoAuxiliary.open(home.auxiliaryPath);
+  final db = sqlite3.open(home.path(name))..execute('PRAGMA busy_timeout = 5000');
+  try {
+    final r = moProjectSites(db, MoSiteLedger(aux));
+    log?.call('$name 的站点编号按账本对齐：加 ${r.added} 条，删 ${r.removed} 条');
+  } finally {
+    db.dispose();
+    aux.dispose();
   }
 }
 

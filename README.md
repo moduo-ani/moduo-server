@@ -15,6 +15,7 @@ Moduo 的服务端，第一步提供番剧资料：从 Bangumi 每周公开的�
   - 条目另带导演（`directors`）、制作公司（`studios`，动画制作）、原作类型（`source_type`：原创、漫画改、小说改、轻小说改、游戏改、其他；依次看官方标签、至少 3 人用过的用户标签、资料表「原作」的写法、列为「原作」的人物的职业，推不出时是 null）、季度（`season`，首播日期所在的季，季度最后一个月 15 号以后开播的算下一季；`/v1/seasons` 也按它分）、评分分布（`rating_count`）和各状态收藏人数（`collection`）。`/v1/browse` 能按 `studio`（人物 id 或名字）、`source_type`、`season` 筛。`/v1/studios` 给分类浏览用的常见制作公司（导出前五年当动画制作最多的十家，导入时算好）。
   - 番剧页「关联」：`/v1/subjects/{id}` 的 `relations` 每项另带对方的 `platform`、`date`、`eps`、`poster`；另有 `series`，沿前传 / 续集走到头的整条线（含这部本身，按开播日期排，广度优先最多 30 部）。归类规则在共用包的 `moRelatedGroups`（客户端用同一份）。认番不看 `series`；批量接口不带这些。整条线上任何一部改了，线上每一部都算变了（变更查询照这个记）。
   - 变更查询 `POST /v1/changes`：`{since, subjects}` → 这批条目里从 `since` 之后变了的（`changed` 是 id 列表，或 `"all"`）。每次任务（每周切换、每日增量、补封面）结束后，把每个条目的详情和全部章节算一次指纹，变了的记成下一个版本（`auxiliary.db` 的 `subject_versions`，重建不丢）；`/v1/meta` 的 `change_version` 是现在的版本号。第一次带着它启动 `--home` 服务时先给在用的库记一版。只在 `--home` 下有，`--db` 时返回 404 `unsupported`。
+  - 健康检查 `GET /v1/health`：每日增量、站点编号、资料导出各自的上次成功时间和是否过旧。都正常回 200，有一项过旧回 503，外面的定时检查只看状态码（`.github/workflows/health.yml`）。界限用 `--health-job-hours 50`、`--health-catalog-days 10` 改。只在 `--home` 下有。
 - 认番 `POST /v1/match`、`POST /v1/match/batch`（最多 20 组）：客户端只发一个作品组解析出的作品名、季、年份、类型、正片集号，不发文件名和路径；服务端按共用包 `moduo_match`（`packages/moduo_match`，和摩多应用仓库里的是同一份，客户端也用它）搜索、打分、判定，回结论、原因、最多 5 个候选，自动认出时带对集要用的条目、章节和关联。回复和 `/v1/meta` 里的 `matcher_version` 是规则版本加改正表的哈希。
   - 认番改正表 `data/match-overrides.tsv`（`--match-overrides` 换路径）：作品名（和搜索同一个归一化）加可选的季、年份、类型，结论是条目 id、`not_anime` 或 `pending`；一分钟内自动重读，查错的行在日志里报出来、不用。`--no-match` 关掉认番。
   - 认番单独限流：`--match-per-minute 600`（每个 IP 每分钟多少组，批量的按组数扣）。
@@ -23,6 +24,8 @@ Moduo 的服务端，第一步提供番剧资料：从 Bangumi 每周公开的�
   - `catalog weekly`：读 bangumi/Archive 的 `aux/latest.json`，下载导出并核对大小和 sha256，bangumi-data 从它的 GitHub 仓库取 `dist/data.json`（`--bangumi-data-url` 可换成 jsDelivr 上的同一份），`--archive` 用本机已有的这一期导出（大小和 sha256 对得上才用，不下载），导入、自检（含金标），原子切换，保留前两版；失败时旧库照常服务，退出码非 0。
   - `catalog daily`：每日放送和当季、下季的新条目补进在用的库（记在 `auxiliary.db`，重建后新导出还没有的会补回）；在播条目刷新章节；顺手更新这些条目的海报。
   - `catalog covers [--max-items N] [--max-minutes M]`：逐个调 `/v0/subjects/{id}` 补封面，可中断续跑；近半年的 7 天重查一次，其余 30 天，封面换了才重取。
+  - 站点编号（蜜柑等）：`catalog daily` 每天取一次 bangumi-data，只把变了的几条写进在用的库，不重建；单独记成 `sites` 任务，和增量互不拖累。来历记在 `auxiliary.db` 的账本里（`site_batches`、`site_links`、`site_changes`：来源、哪一批、什么时候进来的、核对结果），每周重建和 `catalog rollback` 之后按账本对齐。一版里部数少于 1000、编号删掉超过 3%、或者蜜柑编号删掉超过 1%，就不收（存成 `bangumi-data.refused.json`），旧的照用。
+  - `catalog sites show <条目号>`：编号哪来的、什么时候进来的、对过没有、以前的变化。`catalog sites batches`：各批一览。`catalog sites rollback`：退回最近一批（可以连着退，起点不能退），之后自动更新停住；`catalog sites resume` 恢复。`catalog sites apply --file <data.json> [--force]`：手动收一份，比如人看过的没收那份。后三个只显示会改哪几条，加 `--yes` 才执行；执行时要先停 daemon（它占着任务锁）。
   - `catalog rollback`：退回上一版库。`catalog status`：在用的库、封面状态、最近的任务。
   - `catalog daemon`：常驻，北京时间每天 05:30 增量加补封面（最多 6 小时），每周三 12:00 重建。
   - 速率：补封面时 `api.bgm.tv` 和 `lain.bgm.tv` 合起来每秒不超过 1 次（全量约 17 小时）；每日增量里两边各自每秒不超过 1 次（`--api-interval-ms`、`--image-interval-ms`）。429 照 `Retry-After` 等，5xx 指数退避。

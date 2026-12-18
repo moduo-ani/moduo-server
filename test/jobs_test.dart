@@ -23,6 +23,7 @@ import 'package:moduo_server/jobs/weekly.dart';
 import 'package:moduo_server/posters/posters.dart';
 import 'package:moduo_server/state/auxiliary.dart';
 import 'package:moduo_server/state/changes.dart';
+import 'package:moduo_server/state/site_ledger.dart';
 import 'package:moduo_server/upstream/bangumi_api.dart';
 import 'package:moduo_server/upstream/upstream.dart';
 import 'package:shelf/shelf.dart';
@@ -50,7 +51,8 @@ class Rig {
         home = MoHome(Directory('${tmp.path}/$name')..createSync(recursive: true)) {
     up = MoUpstream(upstreamConfig(maxAttempts: maxAttempts), clock: clock.call, sleep: clock.sleep);
     aux = MoAuxiliary.open(home.auxiliaryPath);
-    ctx = MoJobContext(home: home, normalizer: normalizer, upstream: up, aux: aux, clock: clock.call);
+    ctx = MoJobContext(
+        home: home, normalizer: normalizer, upstream: up, aux: aux, clock: clock.call, siteLimits: const MoSiteLimits(minItems: 10));
   }
   final FakeClock clock;
   final MoHome home;
@@ -64,7 +66,7 @@ class Rig {
         manualAliases: File('data/aliases-manual.tsv'),
         golden: golden ?? {'items': [{'q': '葬送的芙莉莲', 'id': 400602, 'category': 'x'}]},
         check: MoCheckOptions(minSubjects: minSubjects),
-        minBangumiDataItems: 10,
+        siteLimits: const MoSiteLimits(minItems: 10),
       );
 
   Future<MoWeeklyResult> weekly({int minSubjects = 10}) => moRunWeekly(ctx, weeklyOptions(minSubjects: minSubjects));
@@ -453,7 +455,7 @@ void main() {
             manualAliases: o.manualAliases,
             golden: o.golden,
             check: o.check,
-            minBangumiDataItems: o.minBangumiDataItems,
+            siteLimits: o.siteLimits,
             archive: f);
       }
 

@@ -19,6 +19,9 @@ abstract class MoCatalogSource {
   /// Which subjects changed since a version (`POST /v1/changes`); null when this source does not
   /// keep the record (a fixed `--db` catalog has no `auxiliary.db`).
   MoChangeLog? get changes;
+
+  /// `auxiliary.db` of a server home (job records for `GET /v1/health`); null without one.
+  MoAuxiliary? get auxiliary;
 }
 
 class MoFixedSource implements MoCatalogSource {
@@ -29,6 +32,8 @@ class MoFixedSource implements MoCatalogSource {
   final MoCatalogSearch search;
   @override
   final MoChangeLog? changes;
+  @override
+  MoAuxiliary? get auxiliary => null;
 }
 
 class MoHomeSource implements MoCatalogSource {
@@ -42,6 +47,8 @@ class MoHomeSource implements MoCatalogSource {
   final void Function(String line)? log;
   @override
   final MoChangeLog changes;
+  @override
+  MoAuxiliary get auxiliary => aux;
 
   late String _name;
   late Database _db;

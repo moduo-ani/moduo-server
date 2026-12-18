@@ -15,6 +15,7 @@ import 'package:args/args.dart';
 import 'package:moduo_protocol/normalize.dart';
 import 'package:moduo_server/api/rate_limit.dart';
 import 'package:moduo_server/api/endpoints.dart';
+import 'package:moduo_server/api/health.dart';
 import 'package:moduo_server/api/server.dart';
 import 'package:moduo_server/api/source.dart';
 import 'package:moduo_server/catalog/catalog.dart';
@@ -46,7 +47,9 @@ Future<void> main(List<String> argv) async {
     ..addOption('search-per-minute', defaultsTo: '60')
     ..addOption('other-per-minute', defaultsTo: '300')
     ..addOption('match-per-minute', defaultsTo: '600', help: '认番每个 IP 每分钟最多几组')
-    ..addOption('max-concurrent', defaultsTo: '64');
+    ..addOption('max-concurrent', defaultsTo: '64')
+    ..addOption('health-job-hours', defaultsTo: '50', help: '/v1/health：每日增量、站点编号多少小时没成功算过旧')
+    ..addOption('health-catalog-days', defaultsTo: '10', help: '/v1/health：资料导出超过多少天算过旧');
   final ArgResults a;
   try {
     a = parser.parse(argv);
@@ -72,6 +75,10 @@ Future<void> main(List<String> argv) async {
     allowNsfw: a['allow-nsfw'] as bool,
     trustProxy: a['trust-proxy'] as bool,
     maxConcurrent: int.parse(a['max-concurrent'] as String),
+    health: MoHealthLimits(
+      job: Duration(hours: int.parse(a['health-job-hours'] as String)),
+      catalog: Duration(days: int.parse(a['health-catalog-days'] as String)),
+    ),
     limits: MoRateLimits(
       searchPerMinute: int.parse(a['search-per-minute'] as String),
       otherPerMinute: int.parse(a['other-per-minute'] as String),

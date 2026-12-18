@@ -350,6 +350,24 @@ paths:
                       path: {type: string, example: 'p/{id}/{hash}/{size}.jpg', description: '海报文件的地址模板'}
                       sizes: {type: object, additionalProperties: {type: integer}, description: '尺寸字母 → 宽（像素）：s 200、m 400、l 800'}
                       placeholder: {type: string, example: 'p/placeholder/{size}.jpg', description: '没有封面时的占位图'}
+  /v1/health:
+    get:
+      summary: 资料是不是还在更新（给外面的定时检查用）
+      description: |
+        都正常回 200，有一项过旧回 503，两种返回体结构一样。过旧：每日增量或站点编号 50 小时没成功，或者资料导出日期超过 10 天
+        （两个界限是部署时的设置）。上游没有新版本不算过旧。不缓存。只在 `--home` 下有，`--db` 时返回 404。
+      responses:
+        '200':
+          description: 都正常
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Health'}
+        '503':
+          description: 有一项过旧（服务维护或太忙时也是 503，返回体是 Error）
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Health'}
+        '404': {$ref: '#/components/responses/Error'}
   /v1/changes:
     post:
       summary: 这批条目里，从某个版本之后哪些变了
@@ -476,6 +494,35 @@ components:
           properties:
             code: {type: string}
             message: {type: string}
+    Health:
+      type: object
+      required: [status, catalog, daily, sites]
+      properties:
+        status: {type: string, enum: [ok, stale]}
+        catalog:
+          type: object
+          required: [ok, data_version]
+          properties:
+            ok: {type: boolean}
+            data_version: {type: string, nullable: true, description: 数据导出的日期}
+        daily:
+          type: object
+          description: 每日增量
+          required: [ok, last_success, last_run]
+          properties:
+            ok: {type: boolean}
+            last_success: {type: string, nullable: true, description: 上次成功的时间（UTC）}
+            last_run: {type: string, nullable: true, description: '最近一次的结果：ok、failed'}
+        sites:
+          type: object
+          description: 站点编号
+          required: [ok, last_success, last_run, source_changed_at, held]
+          properties:
+            ok: {type: boolean}
+            last_success: {type: string, nullable: true, description: 上次成功查过上游的时间（UTC），没有新内容也算}
+            last_run: {type: string, nullable: true, description: '最近一次的结果：ok、failed、held'}
+            source_changed_at: {type: string, nullable: true, description: 上游上次换版本时我们取到的时间（UTC），只供查看}
+            held: {type: boolean, description: 退回过一批以后停着，等人恢复}
     MatchQuery:
       type: object
       required: [titles]

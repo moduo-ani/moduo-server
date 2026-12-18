@@ -6,6 +6,7 @@
 /// auxiliary.db              cover state, increments, runs (never rebuilt)
 /// posters/                  poster files (see posters.dart)
 /// bangumi-data.json         last good copy of bangumi-data
+/// bangumi-data.refused.json the latest one whose site ids were refused, if any
 /// downloads/                the weekly export while it is being fetched
 /// jobs.lock                 one job (daily / weekly / covers) at a time
 /// ```
@@ -32,6 +33,9 @@ class MoHome {
   Directory get posters => Directory(path('posters'));
   Directory get downloads => Directory(path('downloads'));
   File get bangumiData => File(path('bangumi-data.json'));
+
+  /// The latest bangumi-data whose site ids were refused, kept for a look and for `sites apply`.
+  File get refusedBangumiData => File(path('bangumi-data.refused.json'));
 
   /// File name of the live catalog, or null before the first switch.
   String? get current {
@@ -62,14 +66,18 @@ class MoHome {
     tmp.renameSync(currentFile.path);
   }
 
-  /// Switches back to the newest catalog older than the live one; returns its name, or null when
-  /// there is none.
-  String? rollback({required DateTime now}) {
+  /// The newest catalog older than the live one ([rollback] switches to it), or null.
+  String? get rollbackTarget {
     final cur = current;
     final older = [for (final v in versions()) if (cur == null || v.compareTo(cur) < 0) v];
-    if (older.isEmpty) return null;
-    switchTo(older.last, now: now, reason: 'rollback');
-    return older.last;
+    return older.isEmpty ? null : older.last;
+  }
+
+  /// Switches back to [rollbackTarget]; returns its name, or null when there is none.
+  String? rollback({required DateTime now}) {
+    final to = rollbackTarget;
+    if (to != null) switchTo(to, now: now, reason: 'rollback');
+    return to;
   }
 
   /// Deletes catalogs older than the live one beyond the [keep] before it. Returns what was deleted.
