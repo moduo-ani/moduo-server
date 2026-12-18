@@ -1,0 +1,25 @@
+name: Data freshness
+
+# Looks at the public health endpoint once a day. The run fails when the data is stale or the
+# service cannot be reached; GitHub then notifies whoever is set up to hear about failed runs.
+
+on:
+  schedule:
+    - cron: '23 1 * * *' # 09:23 in Beijing, well after the 05:30 jobs
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: GET /v1/health
+        run: |
+          code=$(curl -sS --retry 4 --retry-delay 20 --retry-all-errors --max-time 30 \
+            -o health.json -w '%{http_code}' https://api.moduo.tv/v1/health || true)
+          cat health.json || true
+          echo
+          echo "status code: $code"
+          test "$code" = 200
