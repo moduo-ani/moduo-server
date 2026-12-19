@@ -121,12 +121,15 @@ class MoUpdatesStatus {
 }
 
 class MoUpdates {
-  MoUpdates(this.dir, {this.limits = const MoUpdatesLimits(), DateTime Function()? clock, void Function(String line)? log})
+  MoUpdates(this.dir, {this.limits = const MoUpdatesLimits(), this.every = const Duration(seconds: 5), DateTime Function()? clock, void Function(String line)? log})
       : _clock = clock ?? DateTime.now,
         _log = log;
 
   final Directory dir;
   final MoUpdatesLimits limits;
+
+  /// How often the files are looked at for a change.
+  final Duration every;
   final DateTime Function() _clock;
   final void Function(String)? _log;
 
@@ -135,8 +138,6 @@ class MoUpdates {
   /// The time of the last successful look, in seconds; on every 200, 304 and 503 that knows it.
   static const checkedHeader = 'X-Moduo-Checked';
 
-  /// How often the files are looked at for a change.
-  static const _every = Duration(seconds: 5);
   static const _json = {'content-type': 'application/json; charset=utf-8'};
 
   MoUpdatesList? _recent, _all;
@@ -146,7 +147,7 @@ class MoUpdates {
 
   void _refresh() {
     final now = _clock(), last = _looked;
-    if (last != null && now.difference(last).abs() < _every) return;
+    if (last != null && now.difference(last).abs() < every) return;
     _looked = now;
     // A removed list is withdrawn at once; a broken file leaves the previous one in use.
     _read(recentFile, (t) => _recent = t == null ? null : MoUpdatesList.parse(t));
