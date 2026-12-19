@@ -28,6 +28,7 @@ import '../state/changes.dart';
 import 'health.dart';
 import 'rate_limit.dart';
 import 'source.dart';
+import 'updates.dart';
 
 class MoApiConfig {
   const MoApiConfig({
@@ -45,6 +46,7 @@ class MoApiConfig {
     this.posters,
     this.endpoints,
     this.health = const MoHealthLimits(),
+    this.updates,
   });
 
   /// NSFW subjects may be returned: lists when the request sends `nsfw: 1`, single subjects by id
@@ -79,6 +81,9 @@ class MoApiConfig {
 
   /// How old the data may get before `/v1/health` says it is stale.
   final MoHealthLimits health;
+
+  /// The lists of `/v1/updates/mikan`; null: 404.
+  final MoUpdates? updates;
 }
 
 /// One line of the access log.
@@ -159,6 +164,9 @@ class MoApiServer {
     (RegExp(r'^/v1/sites/[^/]+/[^/]+$'), '/v1/sites/:site/:site_id'),
     (RegExp(r'^/v1/meta$'), '/v1/meta'),
     (RegExp(r'^/v1/health$'), '/v1/health'),
+    (RegExp(r'^/v1/health/updates$'), '/v1/health/updates'),
+    (RegExp(r'^/v1/updates/mikan$'), '/v1/updates/mikan'),
+    (RegExp(r'^/v1/updates/mikan/all$'), '/v1/updates/mikan/all'),
     (RegExp(r'^/v1/changes$'), '/v1/changes'),
     (RegExp(r'^/p/placeholder/[^/]+$'), '/p/placeholder/:size'),
     (RegExp(r'^/p/[^/]+/[^/]+/[^/]+$'), '/p/:id/:hash/:size'),
@@ -261,6 +269,9 @@ class MoApiServer {
     r.get('/v1/sites/<site>/<siteId>', _site);
     r.get('/v1/meta', _meta);
     r.get('/v1/health', _health);
+    r.get('/v1/health/updates', (Request _) => config.updates?.health() ?? _noUpdates);
+    r.get('/v1/updates/mikan', (Request req) => config.updates?.list(req, all: false) ?? _noUpdates);
+    r.get('/v1/updates/mikan/all', (Request req) => config.updates?.list(req, all: true) ?? _noUpdates);
     r.post('/v1/changes', _changes);
     r.post('/v1/match', _match);
     r.post('/v1/match/batch', _matchBatch);
@@ -623,6 +634,8 @@ class MoApiServer {
   /// The `nsfw` parameter of list endpoints: 0 (default) or 1, as a JSON number or query string;
   /// null when it is anything else.
   static bool? _flag(Object? v) => switch (v) { null || 0 || '0' => false, 1 || '1' => true, _ => null };
+
+  static Response get _noUpdates => _error(404, 'unsupported', '这个服务不提供新集清单');
 
   static Response get _nsfwError => _error(400, 'bad_request', 'nsfw 是 0 或 1');
 

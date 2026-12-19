@@ -368,6 +368,73 @@ paths:
             application/json:
               schema: {$ref: '#/components/schemas/Health'}
         '404': {$ref: '#/components/responses/Error'}
+  /v1/updates/mikan:
+    get:
+      summary: 蜜柑上哪些订阅源有新发布（最近 7 天）
+      description: |
+        所有人拿到的都一样，只有编号。客户端按「番剧号＋字幕组号」对上自己的订阅源，`n` 比上次处理到的大，就去取那个订阅源。
+        每条新发布都会涨 `n`，同一集的别的版本也算。合集不在里面。没有开这个功能的服务回 404。
+        上次存的 `latest` 比 `since` 小时，中间的可能已经不在这份里了，改取 `/v1/updates/mikan/all`。
+        `epoch` 变了：序号重新开始了，以前存的 `n` 和 `latest` 都作废，改按 `t` 判断。
+      parameters:
+        - {name: If-None-Match, in: header, schema: {type: string}, description: 上次拿到的 ETag}
+      responses:
+        '200':
+          description: 清单
+          headers:
+            X-Moduo-Checked: {schema: {type: integer}, description: 上次成功看过站点的时间（秒）；304 和 503 也带}
+            ETag: {schema: {type: string}}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Updates'}
+        '304': {description: 没有变化}
+        '503':
+          description: 超过 40 分钟没有成功看过站点，或者清单撤下了（服务维护或太忙时也是 503，没有 `checked_at`）
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/UpdatesStale'}
+        '404': {$ref: '#/components/responses/Error'}
+  /v1/updates/mikan/all:
+    get:
+      summary: 同上，一年内的全部订阅源
+      description: |
+        格式和 `/v1/updates/mikan` 一样，很久没取过时用一次。
+      parameters:
+        - {name: If-None-Match, in: header, schema: {type: string}, description: 上次拿到的 ETag}
+      responses:
+        '200':
+          description: 清单
+          headers:
+            X-Moduo-Checked: {schema: {type: integer}, description: 上次成功看过站点的时间（秒）；304 和 503 也带}
+            ETag: {schema: {type: string}}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Updates'}
+        '304': {description: 没有变化}
+        '503':
+          description: 超过 40 分钟没有成功看过站点，或者清单撤下了（服务维护或太忙时也是 503，没有 `checked_at`）
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/UpdatesStale'}
+        '404': {$ref: '#/components/responses/Error'}
+  /v1/health/updates:
+    get:
+      summary: 新集清单是不是还在更新（给外面的定时检查用）
+      description: |
+        都正常回 200，有一项不正常回 503，两种返回体结构一样。不正常：超过 40 分钟没成功；超过 24 小时没有一条新发布；
+        一天里认不出的超过三成；自己停了。不缓存。
+      responses:
+        '200':
+          description: 都正常
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/UpdatesHealth'}
+        '503':
+          description: 有一项不正常（服务维护或太忙时也是 503，返回体是 Error）
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/UpdatesHealth'}
+        '404': {$ref: '#/components/responses/Error'}
   /v1/changes:
     post:
       summary: 这批条目里，从某个版本之后哪些变了
@@ -494,6 +561,49 @@ components:
           properties:
             code: {type: string}
             message: {type: string}
+    Updates:
+      type: object
+      required: [epoch, latest, since, spread, items]
+      properties:
+        epoch: {type: string, description: 序号是哪一批的；变了表示服务端重建过}
+        latest: {type: integer, description: 现在最大的序号}
+        since: {type: integer, description: 序号比它大的都在这份里}
+        spread: {type: integer, description: 客户端去取订阅源之前随机等 0 到这么多分钟}
+        items:
+          type: array
+          items:
+            type: object
+            required: [m, g, n, e, t, p]
+            properties:
+              m: {type: integer, description: 蜜柑的番剧号}
+              g: {type: integer, description: 蜜柑的字幕组号}
+              n: {type: integer, description: 这个订阅源最新的序号}
+              e: {type: number, nullable: true, description: 最新那条的集号}
+              t: {type: integer, description: 服务端看到的时间（秒）}
+              p: {type: integer, nullable: true, description: 站点上写的发布时间（秒）}
+              maybe: {type: boolean, description: 为 true 时没有核对过，可能不是这部}
+    UpdatesStale:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+        checked_at: {type: integer, description: 上次成功看过站点的时间（秒）；从没成功过时没有}
+    UpdatesHealth:
+      type: object
+      required: [status, problems, checked_at, last_release_at]
+      properties:
+        status: {type: string, enum: [ok, stale]}
+        problems:
+          type: array
+          description: 'stale 太久没成功、quiet 太久没有新发布、unmatched 认不出的太多、blocked / challenge / robots 自己停了的原因'
+          items: {type: string}
+        checked_at: {type: integer, nullable: true}
+        last_release_at: {type: integer, nullable: true}
     Health:
       type: object
       required: [status, catalog, daily, sites]

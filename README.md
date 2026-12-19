@@ -16,6 +16,7 @@ Moduo 的服务端，第一步提供番剧资料：从 Bangumi 每周公开的�
   - 番剧页「关联」：`/v1/subjects/{id}` 的 `relations` 每项另带对方的 `platform`、`date`、`eps`、`poster`；另有 `series`，沿前传 / 续集走到头的整条线（含这部本身，按开播日期排，广度优先最多 30 部）。归类规则在共用包的 `moRelatedGroups`（客户端用同一份）。认番不看 `series`；批量接口不带这些。整条线上任何一部改了，线上每一部都算变了（变更查询照这个记）。
   - 变更查询 `POST /v1/changes`：`{since, subjects}` → 这批条目里从 `since` 之后变了的（`changed` 是 id 列表，或 `"all"`）。每次任务（每周切换、每日增量、补封面）结束后，把每个条目的详情和全部章节算一次指纹，变了的记成下一个版本（`auxiliary.db` 的 `subject_versions`，重建不丢）；`/v1/meta` 的 `change_version` 是现在的版本号。第一次带着它启动 `--home` 服务时先给在用的库记一版。只在 `--home` 下有，`--db` 时返回 404 `unsupported`。
   - 健康检查 `GET /v1/health`：每日增量、站点编号、资料导出各自的上次成功时间和是否过旧。都正常回 200，有一项过旧回 503，外面的定时检查只看状态码（`.github/workflows/health.yml`）。界限用 `--health-job-hours 50`、`--health-catalog-days 10` 改。只在 `--home` 下有。
+  - 新集清单 `GET /v1/updates/mikan`（7 天）、`/v1/updates/mikan/all`（1 年）：蜜柑上哪些订阅源有新发布，所有人一样，只有编号，没有标题和链接。清单由另外的程序写进 `--updates <目录>`，这里只读、校验、照原样给，5 秒内跟上；40 分钟没更新回 503。`GET /v1/health/updates` 给外面的定时检查用。不给 `--updates` 就没有这几个接口。
 - 认番 `POST /v1/match`、`POST /v1/match/batch`（最多 20 组）：客户端只发一个作品组解析出的作品名、季、年份、类型、正片集号，不发文件名和路径；服务端按共用包 `moduo_match`（`packages/moduo_match`，和摩多应用仓库里的是同一份，客户端也用它）搜索、打分、判定，回结论、原因、最多 5 个候选，自动认出时带对集要用的条目、章节和关联。回复和 `/v1/meta` 里的 `matcher_version` 是规则版本加改正表的哈希。
   - 认番改正表 `data/match-overrides.tsv`（`--match-overrides` 换路径）：作品名（和搜索同一个归一化）加可选的季、年份、类型，结论是条目 id、`not_anime` 或 `pending`；一分钟内自动重读，查错的行在日志里报出来、不用。`--no-match` 关掉认番。
   - 认番单独限流：`--match-per-minute 600`（每个 IP 每分钟多少组，批量的按组数扣）。

@@ -18,6 +18,7 @@ import 'package:moduo_server/api/endpoints.dart';
 import 'package:moduo_server/api/health.dart';
 import 'package:moduo_server/api/server.dart';
 import 'package:moduo_server/api/source.dart';
+import 'package:moduo_server/api/updates.dart';
 import 'package:moduo_server/catalog/catalog.dart';
 import 'package:moduo_server/catalog/sqlite_loader.dart';
 import 'package:moduo_server/catalog/t2s.dart';
@@ -49,7 +50,8 @@ Future<void> main(List<String> argv) async {
     ..addOption('match-per-minute', defaultsTo: '600', help: '认番每个 IP 每分钟最多几组')
     ..addOption('max-concurrent', defaultsTo: '64')
     ..addOption('health-job-hours', defaultsTo: '50', help: '/v1/health：每日增量、站点编号多少小时没成功算过旧')
-    ..addOption('health-catalog-days', defaultsTo: '10', help: '/v1/health：资料导出超过多少天算过旧');
+    ..addOption('health-catalog-days', defaultsTo: '10', help: '/v1/health：资料导出超过多少天算过旧')
+    ..addOption('updates', help: '新集清单所在的目录（另一个程序写，这里只读），给 /v1/updates/mikan 用；不给就没有这个接口');
   final ArgResults a;
   try {
     a = parser.parse(argv);
@@ -69,7 +71,9 @@ Future<void> main(List<String> argv) async {
   final normalizer = MoNormalizer(t2s: moLoadT2s(File(a['t2s'] as String)));
   final home = homePath == null ? null : MoHome(Directory(homePath));
   final endpointsFile = a['endpoints'] as String?;
+  final updatesDir = a['updates'] as String?;
   final config = MoApiConfig(
+    updates: updatesDir == null ? null : MoUpdates(Directory(updatesDir), log: stdout.writeln),
     endpoints: endpointsFile == null ? null : moReadSignedEndpoints(File(endpointsFile).readAsStringSync()),
     posters: a['serve-posters'] as bool && home != null ? MoPosterStore(home.posters) : null,
     allowNsfw: a['allow-nsfw'] as bool,

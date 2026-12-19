@@ -7,6 +7,7 @@ import 'package:moduo_server/api/endpoints.dart';
 import 'package:moduo_server/api/health.dart';
 import 'package:moduo_server/api/rate_limit.dart';
 import 'package:moduo_server/api/server.dart';
+import 'package:moduo_server/api/updates.dart';
 import 'package:moduo_server/catalog/catalog.dart';
 import 'package:moduo_server/catalog/check.dart';
 import 'package:moduo_server/catalog/importer.dart';
@@ -829,6 +830,142 @@ void main() {
       expect(logs.any((l) => l.contains(' /v1/match ')), isTrue);
       expect(logs.any((l) => l.contains(' /v1/match/batch ')), isTrue);
       expect(logs.any((l) => l.contains('芙莉莲') || l.contains('400602')), isFalse);
+    });
+  });
+
+  group('新集清单', () {
+    late Directory dir;
+    late MoApiServer s;
+    int at(DateTime t) => t.millisecondsSinceEpoch ~/ 1000;
+    Map<String, Object?> row({int m = 4088, int g = 370, int n = 7, Object? e = 11, Map<String, Object?> more = const {}}) =>
+        {'m': m, 'g': g, 'n': n, 'e': e, 't': at(now), 'p': at(now) - 600, ...more};
+    Map<String, Object?> feed(List<Object?> items, {String epoch = 'a1', Map<String, Object?> more = const {}}) =>
+        {'epoch': epoch, 'latest': 9, 'since': 2, 'spread': 10, 'items': items, ...more};
+    void put(String name, Object body) => File('${dir.path}/$name').writeAsStringSync(jsonEncode(body));
+    void status([Map<String, Object?> more = const {}]) =>
+        put(MoUpdates.statusFile, {'checked': at(now), 'last_release': at(now), 'seen': 30, 'unmatched': 1, 'stopped': null, ...more});
+    void tick([Duration d = const Duration(seconds: 6)]) => now = now.add(d);
+
+    setUp(() {
+      dir = Directory.systemTemp.createTempSync('moduo_updates');
+      put(MoUpdates.recentFile, feed([row()]));
+      put(MoUpdates.allFile, feed([row(), row(m: 5, e: null, more: {'maybe': true})], more: {'since': 0}));
+      status();
+      s = server(config: MoApiConfig(updates: MoUpdates(dir, clock: () => now, log: logs.add)));
+    });
+    tearDown(() => dir.deleteSync(recursive: true));
+
+    Future<Response> get(String path, [Map<String, String> headers = const {}]) async =>
+        s.handler(Request('GET', Uri.parse('http://localhost$path'), headers: {'user-agent': 'Moduo/0.4.0', 'x-test-ip': '198.51.100.1', ...headers}));
+
+    test('两份清单照 openapi 的样子给，带检查时间；没开的服务回 404', () async {
+      for (final (path, n) in [('/v1/updates/mikan', 1), ('/v1/updates/mikan/all', 2)]) {
+        final r = await call(s, 'GET', path);
+        expect(r.status, 200);
+        conforms(path, 'GET', 200, r.body);
+        expect(((r.body as Map)['items'] as List).length, n);
+        expect(r.headers['x-moduo-checked'], '${at(now)}');
+        expect(r.headers['cache-control'], 'no-cache');
+        final off = await call(server(), 'GET', path);
+        expect((off.status, MoApiServer.templateOf(path)), (404, path));
+      }
+      expect((await call(server(), 'GET', '/v1/health/updates')).status, 404);
+    });
+
+    test('没变回 304，也带检查时间；代理改过的 ETag 也认；变了就给新的', () async {
+      final tag = (await get('/v1/updates/mikan')).headers['etag']!;
+      tick();
+      status();
+      for (final t in [tag, 'W/$tag', '"x", ${tag.substring(0, tag.length - 1)}-gzip"']) {
+        final r = await get('/v1/updates/mikan', {'if-none-match': t});
+        expect((r.statusCode, await r.readAsString(), r.headers['x-moduo-checked'], r.headers['etag']), (304, '', '${at(now)}', tag));
+      }
+      put(MoUpdates.recentFile, feed([row(n: 8)]));
+      tick();
+      final r = await get('/v1/updates/mikan', {'if-none-match': tag});
+      expect(r.statusCode, 200);
+      expect(r.headers['etag'], isNot(tag));
+    });
+
+    test('40 分钟没成功回 503，正文和响应头都有检查时间；恢复了照常给', () async {
+      final checked = at(now);
+      tick(const Duration(minutes: 40));
+      expect((await get('/v1/updates/mikan')).statusCode, 200);
+      tick();
+      for (final path in ['/v1/updates/mikan', '/v1/updates/mikan/all']) {
+        final r = await call(s, 'GET', path);
+        expect(r.status, 503);
+        conforms(path, 'GET', 503, r.body);
+        expect(((r.body as Map)['checked_at'], r.headers['x-moduo-checked'], r.headers['retry-after']), (checked, '$checked', '600'));
+      }
+      status();
+      tick();
+      expect((await get('/v1/updates/mikan')).statusCode, 200);
+    });
+
+    test('清单删掉就撤下，几秒内生效；从没成功过时没有检查时间', () async {
+      expect((await get('/v1/updates/mikan')).statusCode, 200);
+      File('${dir.path}/${MoUpdates.recentFile}').deleteSync();
+      tick();
+      final r = await call(s, 'GET', '/v1/updates/mikan');
+      expect((r.status, (r.body as Map).containsKey('checked_at')), (503, true));
+      final empty = server(config: MoApiConfig(updates: MoUpdates(Directory('${dir.path}/none'), clock: () => now)));
+      final e = await call(empty, 'GET', '/v1/updates/mikan');
+      expect((e.status, (e.body as Map).containsKey('checked_at'), e.headers.containsKey('x-moduo-checked')), (503, false, false));
+      expect((await call(empty, 'GET', '/v1/health/updates')).status, 503);
+    });
+
+    test('文件里混进标题、链接、哈希：整份不用，继续给上一份，日志里也没有', () async {
+      final before = await (await get('/v1/updates/mikan')).readAsString();
+      const hash = '0123456789abcdef0123456789abcdef01234567';
+      for (final bad in [
+        feed([row(more: {'title': '[组] 标题 - 11'})]),
+        feed([row(e: 'magnet:?xt=urn:btih:$hash')]),
+        feed([row(more: {'p': 'https://example.com/x.torrent'})]),
+        feed([row(more: {'maybe': '标题'})]),
+        feed([row()], epoch: hash),
+        feed([row()], more: {'link': 'https://example.com'}),
+        feed([row()], more: {'spread': '标题'}),
+        feed([row(n: 10)]),
+      ]) {
+        logs.clear();
+        put(MoUpdates.recentFile, bad);
+        tick();
+        final text = await (await get('/v1/updates/mikan')).readAsString();
+        expect(text, before);
+        expect(logs.join(), contains('updates: refused mikan.json'));
+        expect(logs.join(), isNot(matches(RegExp('标题|magnet|example|$hash|link'))));
+      }
+      expect(before, isNot(matches(RegExp(r'[^\x00-\x7f]|http|[0-9a-f]{32}'))));
+    });
+
+    test('健康检查：太久没成功、太久没新发布、认不出的太多、自己停了，各回 503', () async {
+      Future<({int status, List<Object?> problems})> health() async {
+        tick();
+        final r = await call(s, 'GET', '/v1/health/updates');
+        conforms('/v1/health/updates', 'GET', r.status, r.body);
+        return (status: r.status, problems: (r.body as Map)['problems'] as List);
+      }
+
+      expect((await health()).status, 200);
+      for (final (more, why) in [
+        ({'checked': at(now) - 2401}, 'stale'),
+        ({'checked': null}, 'stale'),
+        ({'last_release': at(now) - 86401}, 'quiet'),
+        ({'seen': 10, 'unmatched': 4}, 'unmatched'),
+        ({'stopped': 'blocked'}, 'blocked'),
+        ({'stopped': 'challenge'}, 'challenge'),
+        ({'stopped': 'robots'}, 'robots'),
+      ]) {
+        status(more);
+        final h = await health();
+        expect(h.status, 503, reason: why);
+        expect(h.problems, [why]);
+      }
+      status({'seen': 9, 'unmatched': 9});
+      expect((await health()).status, 200);
+      status({'seen': 10, 'unmatched': 3});
+      expect((await health()).status, 200);
     });
   });
 }
