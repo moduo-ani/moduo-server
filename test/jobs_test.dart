@@ -207,6 +207,26 @@ void main() {
       expect(img.decodeJpg(File(store.placeholderOf('m')).readAsBytesSync())!.width, 400);
     });
 
+    test('几十 KB 却写着几万像素见方的图：不解开，当坏图；动图只取第一帧', () {
+      final store = MoPosterStore(Directory('${tmp.path}/posters-big'));
+      final flat = img.encodePng(img.Image(width: 7000, height: 7000, numChannels: 1), level: 9);
+      expect(flat.length, lessThan(200000));
+      expect(() => store.put(1, flat), throwsA(isA<MoPosterError>().having((e) => e.message, 'message', contains('7000×7000'))));
+      // 整张画布很小、第一帧自己写着很大的 GIF
+      final gif = img.encodeGif(img.Image(width: 64, height: 64)..clear(img.ColorRgb8(200, 10, 10)));
+      final at = Iterable<int>.generate(gif.length - 9).firstWhere((i) => gif.sublist(i, i + 9).join(',') == '44,0,0,0,0,64,0,64,0');
+      final claims = Uint8List.fromList(gif)..setRange(at + 5, at + 9, [0xFF, 0xFF, 0xFF, 0xFF]);
+      expect(() => store.put(2, claims), throwsA(isA<MoPosterError>().having((e) => e.message, 'message', contains('65535×65535'))));
+      final moving = img.Image(width: 64, height: 96)..clear(img.ColorRgb8(200, 10, 10));
+      moving.addFrame(img.Image(width: 64, height: 96)..clear(img.ColorRgb8(10, 10, 200)));
+      final hash = store.put(3, img.encodeGif(moving));
+      final still = img.decodeJpg(File(store.fileOf(3, hash, 'l')).readAsBytesSync())!;
+      expect((still.width, still.height), (64, 96));
+      expect(still.getPixel(30, 40).r, greaterThan(150), reason: '第一帧是红的');
+      // 平常大小的照收
+      store.put(4, img.encodePng(img.Image(width: 1200, height: 1800)));
+    });
+
     test('补封面：可中断续跑、不重复请求；没封面、匿名看不到、坏图分别记下；隔一阵重查，封面换了才重取，旧文件删掉', () async {
       final r = Rig('covers');
       expect((await r.weekly()).switchedTo, isNotNull);

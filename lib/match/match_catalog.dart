@@ -9,7 +9,7 @@ import '../catalog/catalog.dart';
 import '../search/search.dart';
 
 class MoServerMatchCatalog implements MoMatchCatalog {
-  MoServerMatchCatalog(this.catalog, this.index, {required this.nsfw, this.searchLimit = 10});
+  MoServerMatchCatalog(this.catalog, this.index, {required this.nsfw, this.searchLimit = 10, this.pause});
 
   final MoCatalog catalog;
   final MoCatalogSearch index;
@@ -20,10 +20,14 @@ class MoServerMatchCatalog implements MoMatchCatalog {
   /// 客户端识别时每次搜索取 10 条（`MoBgmSearchCall.limit`）。
   final int searchLimit;
 
+  /// 每次搜索（认番里最费时间的一步）之前等它一下，让别的请求先过。
+  final Future<void> Function()? pause;
+
   @override
   Future<List<MoBgmSubject>> search(String keyword, {int? yearFrom, int? yearTo}) async {
     // 和 `/v1/search` 一样：原样交给搜索（归一化在搜索里做）。
     if (keyword.trim().isEmpty) return const [];
+    await pause?.call();
     final r = index.query(keyword, limit: searchLimit, offset: 0, includeNsfw: catalog.allowNsfw && nsfw, yearFrom: yearFrom, yearTo: yearTo);
     final ids = [for (final h in r.hits) h.id];
     final full = {for (final i in catalog.batch(ids, nsfw: nsfw)) i['id']: i};

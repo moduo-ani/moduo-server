@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -16,10 +17,12 @@ import 'package:moduo_server/catalog/t2s.dart';
 import 'package:moduo_server/match/match_catalog.dart';
 import 'package:moduo_server/match/match_service.dart';
 import 'package:moduo_server/match/overrides.dart';
+import 'package:moduo_server/posters/posters.dart';
 import 'package:moduo_server/search/search.dart';
 import 'package:moduo_server/state/auxiliary.dart';
 import 'package:moduo_server/state/changes.dart';
 import 'package:shelf/shelf.dart';
+import 'package:shelf/shelf_io.dart' as io;
 import 'package:sqlite3/sqlite3.dart';
 import 'package:test/test.dart';
 import 'package:yaml/yaml.dart';
@@ -501,6 +504,131 @@ void main() {
     }
     expect(await search('203.0.113.200, 198.51.100.7'), 429);
     expect(await search('198.51.100.8'), 200);
+  });
+
+  group('只发了一半的请求', () {
+    const head = 'Host: x\r\nUser-Agent: Moduo/0.1.0\r\nContent-Type: application/json\r\n';
+    Future<(HttpServer, int)> listen(MoApiConfig config) async {
+      final s = await io.serve(MoApiServer(catalog: MoCatalog(db), search: MoCatalogSearch(db, normalizer: normalizer), config: config, log: (_) {}).handler,
+          InternetAddress.loopbackIPv4, 0);
+      addTearDown(() => s.close(force: true));
+      return (s, s.port);
+    }
+
+    /// 发一段就停在那里；读到什么、什么时候断开。
+    Future<({Socket socket, StringBuffer got, Future<void> closed})> half(int port, String ip) async {
+      final s = await Socket.connect(InternetAddress.loopbackIPv4, port);
+      s.done.ignore();
+      final got = StringBuffer(), closed = Completer<void>();
+      s
+        ..listen((b) => got.write(utf8.decode(b, allowMalformed: true)), onDone: closed.complete, onError: (_) => closed.isCompleted ? null : closed.complete())
+        ..write('POST /v1/subjects/batch HTTP/1.1\r\n${head}X-Forwarded-For: $ip\r\nContent-Length: 50\r\n\r\n{');
+      await s.flush();
+      addTearDown(s.destroy);
+      return (socket: s, got: got, closed: closed.future);
+    }
+
+    Future<int> meta(int port, String ip) async {
+      final c = HttpClient();
+      try {
+        final q = await c.getUrl(Uri.parse('http://127.0.0.1:$port/v1/meta'));
+        q.headers.set('x-forwarded-for', ip);
+        final r = await q.close();
+        await r.drain<void>();
+        return r.statusCode;
+      } finally {
+        c.close(force: true);
+      }
+    }
+
+    test('开着几百个，一个名额也不占：别人照样能用；到时间就断开，断开以后自己也能用', () async {
+      final (_, port) = await listen(const MoApiConfig(trustProxy: true, bodyTimeout: Duration(milliseconds: 1500)));
+      final stuck = [for (var i = 0; i < 200; i++) await half(port, '198.51.100.${i ~/ 8}')];
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+      expect(await meta(port, '203.0.113.9'), 200);
+      // 第 9 个起，同一个 IP 的不收，别的 IP 不受影响。
+      expect(await meta(port, '198.51.100.3'), 429);
+      await Future.wait([for (final s in stuck) s.closed]).timeout(const Duration(seconds: 10));
+      expect(stuck.every((s) => s.got.toString().startsWith('HTTP/1.1 408')), isTrue);
+      expect(await meta(port, '198.51.100.3'), 200);
+    });
+
+    test('不读请求体就能答的（限次、开太多、没有的接口、带请求体的 GET）：只发一半也马上答完断开，不占着连接', () async {
+      final (_, port) = await listen(const MoApiConfig(trustProxy: true, limits: MoRateLimits(searchPerMinute: 1)));
+      Future<void> refused(String first, String status, String ip, {int length = 50}) async {
+        final s = await Socket.connect(InternetAddress.loopbackIPv4, port);
+        addTearDown(s.destroy);
+        s.done.ignore();
+        final got = StringBuffer(), closed = Completer<void>();
+        s
+          ..listen((b) => got.write(utf8.decode(b, allowMalformed: true)), onDone: closed.complete, onError: (_) => closed.isCompleted ? null : closed.complete())
+          ..write('$first HTTP/1.1\r\n${head}X-Forwarded-For: $ip\r\nContent-Length: $length\r\n\r\n{');
+        await closed.future.timeout(const Duration(seconds: 5), onTimeout: () => fail('$first：没有断开，收到 $got'));
+        expect(got.toString(), startsWith('HTTP/1.1 $status'), reason: first);
+      }
+
+      await refused('POST /v1/nope', '404', '198.51.100.1');
+      await refused('GET /v1/meta', '200', '198.51.100.1');
+      await refused('POST /v1/search', '413', '198.51.100.1', length: 100000);
+      await refused('POST /v1/search', '429', '198.51.100.1');
+      for (var i = 0; i < 8; i++) {
+        await half(port, '198.51.100.2');
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      await refused('POST /v1/subjects/batch', '429', '198.51.100.2');
+    });
+
+    test('发完整的：答 404 以后，同一个连接接着用', () async {
+      final (_, port) = await listen(const MoApiConfig(trustProxy: true));
+      final s = await Socket.connect(InternetAddress.loopbackIPv4, port);
+      addTearDown(s.destroy);
+      final got = StringBuffer();
+      s.listen((b) => got.write(utf8.decode(b, allowMalformed: true)));
+      for (var i = 1; i <= 3; i++) {
+        s.write('POST /v1/nope HTTP/1.1\r\n${head}Content-Length: 2\r\n\r\n{}');
+        for (var n = 0; n < 100 && 'HTTP/1.1 404'.allMatches(got.toString()).length < i; n++) {
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+        }
+        expect('HTTP/1.1 404'.allMatches(got.toString()).length, i);
+      }
+    });
+
+    test('一个字节一个字节地发，也从头算时间', () async {
+      final (_, port) = await listen(const MoApiConfig(trustProxy: true, bodyTimeout: Duration(milliseconds: 800)));
+      final s = await half(port, '198.51.100.1');
+      final drip = Timer.periodic(const Duration(milliseconds: 100), (_) => s.socket.write(' '));
+      addTearDown(drip.cancel);
+      final sw = Stopwatch()..start();
+      while (s.got.isEmpty && sw.elapsed < const Duration(seconds: 5)) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
+      expect(s.got.toString(), startsWith('HTTP/1.1 408'));
+      expect(sw.elapsedMilliseconds, inInclusiveRange(600, 2500));
+      drip.cancel();
+      await s.closed.timeout(const Duration(seconds: 5));
+    });
+
+    test('分几段到的、没说多长的，收齐了照常答；超过上限的照样 413', () async {
+      final s = server();
+      Future<int> send(String path, List<String> parts) async => (await s.handler(Request('POST', Uri.parse('http://localhost$path'),
+              body: Stream.fromIterable([for (final p in parts) utf8.encode(p)]), headers: {'user-agent': 'Moduo/0.4.0', 'x-test-ip': '198.51.100.1'})))
+          .statusCode;
+      expect(await send('/v1/subjects/batch', ['{"id', 's":[1', ',2]}']), 200);
+      expect(await send('/v1/search', ['{"q":"', 'x' * 3000, 'x' * 3000, '"}']), 413);
+      expect(await send('/v1/changes', ['{"since":0,"subjects":[', '1,' * 9000, '1]}']), 413);
+    });
+
+    test('海报一次要几十张：不算进同时开着的', () async {
+      final dir = await Directory.systemTemp.createTemp('moduo_posters_open');
+      addTearDown(() => dir.delete(recursive: true));
+      final s = MoApiServer(
+          catalog: MoCatalog(db),
+          search: MoCatalogSearch(db, normalizer: normalizer),
+          config: MoApiConfig(posters: MoPosterStore(dir)..ensurePlaceholder(), maxPerIp: 1),
+          log: (_) {});
+      final got = await Future.wait([for (var i = 0; i < 60; i++) Future.value(s.handler(Request('GET', Uri.parse('http://localhost/p/placeholder/m.jpg'), headers: {'user-agent': 'Moduo/0.4.0'})))]);
+      expect({for (final r in got) r.statusCode}, {200});
+    });
   });
 
   test('IP 只在内存里，10 分钟没动静就丢掉', () {

@@ -61,13 +61,21 @@ class MoCatalogSearch {
     if (q.text.isEmpty) return (hits: const <MoSearchHit>[], total: 0, normalized: q);
     // alias row id → (tier, similarity)
     final found = <int, ({int subject, String alias, String norm, int? season, MoMatchTier tier, double sim})>{};
+    // The query's trigrams, worked out once: up to 2000 candidates are compared with them.
+    late final grams = moTrigrams(_stripSeason(q.text));
+    double similarity(String norm) {
+      if (grams.isEmpty) return 0;
+      final c = moTrigrams(_stripSeason(norm));
+      return grams.where(c.contains).length / grams.length;
+    }
+
     void take(ResultSet rows, MoMatchTier tier) {
       for (final r in rows) {
         final id = r['id'] as int;
         if (found.containsKey(id)) continue;
         final norm = r['norm'] as String;
         // 相似度不算季数标记（「季2」）：季数单独参与排序，不然错一个字加上季数，三元组就少了一大半。
-        final sim = tier == MoMatchTier.exact ? 1.0 : moTrigramSimilarity(_stripSeason(q.text), _stripSeason(norm));
+        final sim = tier == MoMatchTier.exact ? 1.0 : similarity(norm);
         found[id] = (subject: r['subject_id'] as int, alias: r['alias'] as String, norm: norm, season: r['season'] as int?, tier: tier, sim: sim);
       }
     }
@@ -82,8 +90,8 @@ class MoCatalogSearch {
     } else {
       take(db.select('SELECT $cols FROM alias_fts f JOIN aliases a ON a.id = f.rowid WHERE alias_fts MATCH ? LIMIT 500', [_phrase(q.text)]),
           MoMatchTier.contains);
-      final grams = moTrigrams(q.text).map(_phrase).join(' OR ');
-      take(db.select('SELECT $cols FROM alias_fts f JOIN aliases a ON a.id = f.rowid WHERE alias_fts MATCH ? LIMIT 2000', [grams]),
+      final any = moTrigrams(q.text).map(_phrase).join(' OR ');
+      take(db.select('SELECT $cols FROM alias_fts f JOIN aliases a ON a.id = f.rowid WHERE alias_fts MATCH ? LIMIT 2000', [any]),
           MoMatchTier.similar);
     }
 

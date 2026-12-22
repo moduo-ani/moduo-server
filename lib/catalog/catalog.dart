@@ -6,12 +6,14 @@
 /// [MoCatalog.allowNsfw] off (a deployment switch) they are never returned.
 library;
 
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:moduo_match/related.dart';
 import 'package:sqlite3/sqlite3.dart';
 
 import 'bangumi_data.dart';
+import 'list_index.dart';
 import 'people.dart';
 import 'story.dart';
 import 'studios.dart';
@@ -306,16 +308,15 @@ class MoCatalog {
     final now = _clock().toUtc();
     final nowIso = now.toIso8601String();
     final from = _day(now.subtract(const Duration(days: 10))), to = _day(now.add(const Duration(days: 10)));
-    final rows = db.select('''
-SELECT $_cols, (SELECT MAX(e.airdate) FROM episodes e WHERE e.subject_id = s.id AND e.type = 0 AND e.airdate BETWEEN ? AND ?) AS near
-FROM subjects s
-WHERE ((s.air_begin IS NOT NULL AND s.air_begin <= ? AND (s.air_end IS NULL OR s.air_end >= ?))
-   OR EXISTS (SELECT 1 FROM episodes e WHERE e.subject_id = s.id AND e.type = 0 AND e.airdate BETWEEN ? AND ?))${_list(nsfw)}
-ORDER BY s.collects DESC''', [from, to, nowIso, nowIso, from, to]);
+    // Rows come in the order they always had: by collections, equal ones by id.
+    final airing = _index(from, to).airing(now: nowIso, from: from, to: to, nsfw: allowNsfw && nsfw);
+    final rows = airing.isEmpty
+        ? const <Row>[]
+        : db.select('SELECT $_cols FROM subjects s WHERE s.id IN (${airing.keys.join(',')}) ORDER BY s.collects DESC, s.id');
     final days = {for (var d = 1; d <= 7; d++) d: <Map<String, Object?>>[]};
     for (final s in rows) {
       var wd = s['air_weekday'] as int?;
-      if (wd == null && s['near'] is String) wd = DateTime.tryParse(s['near'] as String)?.weekday;
+      if (wd == null && airing[s['id']] != null) wd = DateTime.tryParse(airing[s['id']]!)?.weekday;
       if (wd == null) continue;
       days[wd]!.add({
         ...brief(s, withAliases: false),
@@ -357,58 +358,58 @@ ORDER BY s.collects DESC''', [from, to, nowIso, nowIso, from, to]);
     int offset = 0,
     bool nsfw = false,
   }) {
-    final where = <String>['1 = 1${_list(nsfw)}'];
-    final args = <Object?>[];
-    if (studio != null) {
-      final sid = int.tryParse(studio);
-      if (sid != null) {
-        where.add("EXISTS (SELECT 1 FROM subject_credits c WHERE c.subject_id = s.id AND c.kind = 'studio' AND c.person_id = ?)");
-        args.add(sid);
-      } else {
-        where.add("EXISTS (SELECT 1 FROM subject_credits c WHERE c.subject_id = s.id AND c.kind = 'studio' AND (c.name = ? COLLATE NOCASE OR c.name_cn = ?))");
-        args
-          ..add(studio)
-          ..add(studio);
+    final r = _index().browse(
+        from: from,
+        before: before,
+        platform: platform,
+        tags: tags,
+        studio: studio,
+        sourceType: sourceType,
+        season: season,
+        sort: sort,
+        limit: limit,
+        offset: offset,
+        nsfw: allowNsfw && nsfw);
+    return (items: batch(r.ids, nsfw: nsfw), total: r.total);
+  }
+
+  MoListIndex? _lists;
+  DateTime? _listsAt;
+  bool _building = false;
+
+  /// How often the list index is rebuilt at most while a job keeps writing to the catalog.
+  static const _relist = Duration(seconds: 30);
+
+  /// The list index. When the catalog has been written to since, a new one is built in the
+  /// background and the old one answers meanwhile. Built at once when there is none yet, or it does
+  /// not have the episodes of [from]..[to].
+  MoListIndex _index([String? from, String? to]) {
+    final x = _lists;
+    if (x == null || (from != null && !x.covers(from, to!))) {
+      _listsAt = _clock();
+      return _lists = MoListIndex.build(db, _clock());
+    }
+    if (!_building && _clock().difference(_listsAt!).abs() >= _relist && x.version != MoListIndex.versionOf(db)) unawaited(_rebuild());
+    return x;
+  }
+
+  /// Reads what the lists need, so that the first request does not have to wait for it.
+  void warm() => _index();
+
+  Future<void> _rebuild() async {
+    _building = true;
+    try {
+      final b = MoListIndex.begin(db, _clock());
+      for (final _ in b.steps) {
+        await Future<void>.delayed(Duration.zero);
       }
+      _lists = b.index;
+    } on Object {
+      // The catalog was replaced and closed meanwhile, or could not be read: keep what there is.
+    } finally {
+      _listsAt = _clock();
+      _building = false;
     }
-    if (sourceType != null) {
-      // 小说改 includes light novels; light_novel alone is only those.
-      if (sourceType == 'novel') {
-        where.add("s.source_type IN ('novel', 'light_novel')");
-      } else {
-        where.add('s.source_type = ?');
-        args.add(sourceType);
-      }
-    }
-    if (season != null) {
-      where.add('s.season = ?');
-      args.add(season);
-    }
-    if (from != null) {
-      where.add('s.date >= ?');
-      args.add(from);
-    }
-    if (before != null) {
-      where.add('s.date < ?');
-      args.add(before);
-    }
-    if (platform != null) {
-      where.add('s.platform_name = ?');
-      args.add(platform);
-    }
-    for (final t in tags) {
-      where.add("EXISTS (SELECT 1 FROM json_each(s.tags) j WHERE json_extract(j.value, '\$.name') = ?)");
-      args.add(t);
-    }
-    final w = where.join(' AND ');
-    final total = db.select('SELECT COUNT(*) AS n FROM subjects s WHERE $w', args).first['n'] as int;
-    final order = switch (sort) {
-      'date' => 's.date IS NULL, s.date ASC, s.collects DESC, s.id',
-      'popular' => 's.collects DESC, s.id',
-      _ => 's.rank IS NULL, s.rank ASC, s.collects DESC, s.id',
-    };
-    final rows = db.select('SELECT $_cols FROM subjects s WHERE $w ORDER BY $order LIMIT ? OFFSET ?', [...args, limit, offset]);
-    return (items: [for (final s in rows) brief(s, withAliases: false)], total: total);
   }
 
   /// A subject's directors or studios ([kind] `director` / `studio`): persons credited with the job, or

@@ -7,7 +7,8 @@ Moduo 的服务端，第一步提供番剧资料：从 Bangumi 每周公开的�
 - 接口：`dart run bin/server.dart --db build/catalog-<日期>.db --port 8080`，或 `--home <服务数据目录>`（用在用的库，每周切换后几秒内自动换上；`--serve-posters` 自己发海报文件，本机用）。默认只听 `127.0.0.1`。接口约定见 `api/openapi.yaml`。
   - NSFW 条目库里照收，每个条目带 `nsfw` 字段。列表接口（搜索、批量、每日放送、季度）由请求的 `nsfw` 参数决定，0（默认）不含、1 含；按 id 取条目和章节直接返回。`--no-allow-nsfw` 整体关掉。
   - `--trust-proxy`：从 `X-Forwarded-For` 取客户端 IP，只在反向代理后面开。
-  - `--search-per-minute 60`、`--other-per-minute 300`：每个 IP 的限流；User-Agent 不是 `Moduo/版本` 的只有四分之一。`--max-concurrent 64`：同时处理的请求上限，超过回 503。
+  - `--search-per-minute 60`、`--other-per-minute 300`：每个 IP 的限流；User-Agent 不是 `Moduo/版本` 的只有四分之一。`--max-concurrent 64`：同时处理的请求上限，超过回 503；请求体收齐以后才占名额，10 秒没收齐回 408。一个 IP 同时最多开 8 个（海报不算），超过回 429。认番一次只认一组，每次搜索之前先让别的请求过去；一组超过 60 毫秒的，每多 25 毫秒多扣一次。
+  - 分类和每日放送从内存里的几列挑条目（`lib/catalog/list_index.dart`，约 0.3 秒读好），只读要返回的那几十行。任务改了库，30 秒内在后台重读。
   - 访问日志只记时间、方法、路径模板、状态码、耗时、字节数、客户端版本；不记 IP、搜索词、请求体和具体 id。
   - `--endpoints <文件>`：签好名的地址表，放进 `/v1/meta`。用 `dart run tool/sign_endpoints.dart keygen <名字>` 生成密钥（私钥不进仓库、不放服务器），`sign` 签名；`test/fixtures/keys/` 里是**仅测试**的一对。
   - 客户端接入用到的：`/v1/browse`（分类浏览）、搜索的 `year_from` / `year_to`、章节 `type=all`、关联的 `relation`、条目的 `rank` 和 `rating_total`。

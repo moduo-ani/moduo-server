@@ -10,7 +10,7 @@ info:
     约定：
     - 返回 JSON，字段沿用 Bangumi 的 snake_case；
     - 错误统一为 `{"error":{"code","message"}}`：400 输入不对，404 没收录，413 请求体太大，
-      429 请求过于频繁（带 `Retry-After`，单位秒），503 维护中或太忙（带 `Retry-After`）；
+      408 请求体 10 秒没发完，413 请求体太大，429 请求过于频繁或者同时开着的太多（带 `Retry-After`，单位秒），503 维护中或太忙（带 `Retry-After`）；
     - 搜索用 POST，搜索词只在请求体里；服务端不记搜索词、IP 和具体条目 id；
     - 缓存：条目和章节 1 天（在播的 1 小时），角色、人物 1 天，每日放送、季度、元信息 1 小时，站点对照 1 天，搜索不缓存；
     - `poster` 是海报的相对地址前缀（如 `p/400602/3f9a1c2b7d10`），拼上 `/s.jpg`、`/m.jpg`、`/l.jpg` 得到宽 200 / 400 / 800 的
@@ -532,7 +532,65 @@ paths:
         '404': {$ref: '#/components/responses/Error'}
         '413': {$ref: '#/components/responses/Error'}
         '429': {$ref: '#/components/responses/Error'}
+  /v1/account/changes:
+    get:
+      summary: 账号同步：拉某个版本之后的记录
+      description: 只写了同步的两个请求；账号的其他接口、`field` 和 `value` 的取值、限次见 `api/account.md`。
+      security: [{accountToken: []}]
+      parameters:
+        - {name: since, in: query, schema: {type: integer, minimum: 0, default: 0}, description: 上次拿到的 `version`；整个比一遍时写 0}
+        - {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 1000, default: 500}}
+      responses:
+        '200':
+          description: 按版本号排的记录
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [epoch, version, more, items]
+                properties:
+                  epoch: {$ref: '#/components/schemas/AccountEpoch'}
+                  version: {type: integer}
+                  more: {type: boolean, description: 真时用这次的 `version` 当 `since` 接着拉}
+                  items: {type: array, items: {$ref: '#/components/schemas/AccountRecord'}}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '410': {$ref: '#/components/responses/Error'}
+        '429': {$ref: '#/components/responses/Error'}
+    post:
+      summary: 账号同步：上传改动
+      security: [{accountToken: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [items]
+              properties:
+                items: {type: array, minItems: 1, maxItems: 500, items: {$ref: '#/components/schemas/AccountRecord'}}
+      responses:
+        '200':
+          description: 写完后的版本号，和服务器上更新、没写进去的那些
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [epoch, version, rejected]
+                properties:
+                  epoch: {$ref: '#/components/schemas/AccountEpoch'}
+                  version: {type: integer}
+                  rejected: {type: array, items: {$ref: '#/components/schemas/AccountRecord'}}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+        '410': {$ref: '#/components/responses/Error'}
+        '413': {$ref: '#/components/responses/Error'}
+        '429': {$ref: '#/components/responses/Error'}
+
 components:
+  securitySchemes:
+    accountToken: {type: http, scheme: bearer, description: 登录凭证，只发给 `/v1/account/...`}
   parameters:
     Nsfw:
       name: nsfw
@@ -546,6 +604,19 @@ components:
         application/json:
           schema: {$ref: '#/components/schemas/Error'}
   schemas:
+    AccountEpoch:
+      type: string
+      description: |
+        账号库的标记，不透明字符串，只比相等。平时不变；服务端从备份恢复过就会变，这时以前存的 `version` 作废。
+        客户端看到它和上次不同，就把记录整个比一遍。回答里没有这个字段时照旧按 `version` 走。
+    AccountRecord:
+      type: object
+      required: [subject_id, field, value, changed_at]
+      properties:
+        subject_id: {type: integer, minimum: 1}
+        field: {type: string, description: '`status`、`rating`、`progress` 或 `ep:<集编号>`'}
+        value: {nullable: true, description: 见 `api/account.md`；null 是没有或清掉了}
+        changed_at: {type: integer, description: 改的时间，毫秒}
     NsfwFlag:
       type: integer
       enum: [0, 1]

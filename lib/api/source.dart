@@ -59,6 +59,10 @@ class MoHomeSource implements MoCatalogSource {
   /// How long a replaced catalog stays open for requests that already hold it.
   static const grace = Duration(seconds: 30);
 
+  /// A catalog that could not be used, and when to look at it again: reading its lists takes a while.
+  ({String name, DateTime until})? _bad;
+  static const retry = Duration(minutes: 5);
+
   @override
   MoCatalog get catalog => _catalog;
   @override
@@ -89,15 +93,18 @@ class MoHomeSource implements MoCatalogSource {
     return db;
   }
 
+  /// Nothing changes when the catalog cannot be read ([MoCatalog.warm] throws).
   void _use(String name, Database db) {
+    final catalog = MoCatalog(db, allowNsfw: allowNsfw, clock: _clock, posterOf: aux.posterOf)..warm();
     _name = name;
     _db = db;
-    _catalog = MoCatalog(db, allowNsfw: allowNsfw, clock: _clock, posterOf: aux.posterOf);
+    _catalog = catalog;
     _search = MoCatalogSearch(db, normalizer: normalizer);
   }
 
   /// Picks up a switch of `current.json`. Returns true when a new catalog is now in use. A catalog
-  /// that cannot be opened is logged and the old one keeps serving.
+  /// that cannot be opened or read is logged and the old one keeps serving; it is tried again after
+  /// [retry].
   bool refresh() {
     final now = _clock();
     _retired.removeWhere((r) {
@@ -107,16 +114,21 @@ class MoHomeSource implements MoCatalogSource {
     });
     final name = home.current;
     if (name == null || name == _name) return false;
-    final Database db;
+    if (_bad case final b? when b.name == name && now.isBefore(b.until)) return false;
+    final old = (name: _name, db: _db);
+    Database? db;
     try {
       db = _open(name);
+      _use(name, db);
     } on Object catch (e) {
-      log?.call('换库失败，继续用 $_name：$e');
+      db?.dispose();
+      _bad = (name: name, until: now.add(retry));
+      log?.call('换库失败，继续用 ${old.name}：$e');
       return false;
     }
-    _retired.add((now, _db));
-    log?.call('换上 $name（原来 $_name）');
-    _use(name, db);
+    _bad = null;
+    _retired.add((now, old.db));
+    log?.call('换上 $name（原来 ${old.name}）');
     return true;
   }
 

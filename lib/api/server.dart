@@ -1,8 +1,8 @@
 /// The `/v1` HTTP API.
 ///
 /// - JSON, Bangumi-style snake_case fields; errors are `{"error":{"code","message"}}`;
-/// - 404 not in the catalog (or hidden NSFW), 400 bad input, 413 body too large, 429 rate limited
-///   (with `Retry-After`), 503 maintenance or too busy;
+/// - 404 not in the catalog (or hidden NSFW), 400 bad input, 408 body too slow, 413 body too large,
+///   429 rate limited (with `Retry-After`), 503 maintenance or too busy;
 /// - search is POST so the words never land in URLs or access logs;
 /// - the access log has time, method, path template, status, duration, bytes and client version —
 ///   never the IP, search words, request body or concrete ids.
@@ -18,6 +18,7 @@ import 'package:moduo_protocol/normalize.dart';
 import 'package:shelf/shelf.dart';
 import 'package:shelf_router/shelf_router.dart';
 
+import '../account/service.dart';
 import '../catalog/catalog.dart';
 import '../catalog/people.dart';
 import '../catalog/studios.dart';
@@ -35,6 +36,8 @@ class MoApiConfig {
     this.allowNsfw = true,
     this.limits = const MoRateLimits(),
     this.maxConcurrent = 64,
+    this.maxPerIp = 8,
+    this.bodyTimeout = const Duration(seconds: 10),
     this.maxBodyBytes = 4096,
     this.maxQueryChars = 100,
     this.maxSearchLimit = 20,
@@ -47,6 +50,7 @@ class MoApiConfig {
     this.endpoints,
     this.health = const MoHealthLimits(),
     this.updates,
+    this.account,
   });
 
   /// NSFW subjects may be returned: lists when the request sends `nsfw: 1`, single subjects by id
@@ -56,6 +60,13 @@ class MoApiConfig {
 
   /// More requests in flight than this get 503.
   final int maxConcurrent;
+
+  /// One IP may have this many requests open at once (posters aside), counted from the first byte of
+  /// the body. The app sends its requests one after another, so a household stays far below it.
+  final int maxPerIp;
+
+  /// A request body has to arrive within this time, however slowly the bytes trickle in.
+  final Duration bodyTimeout;
   final int maxBodyBytes;
   final int maxQueryChars;
   final int maxSearchLimit;
@@ -84,6 +95,9 @@ class MoApiConfig {
 
   /// The lists of `/v1/updates/mikan`; null: 404.
   final MoUpdates? updates;
+
+  /// 摩多账号（`/v1/account/...`）；null 时没有这些接口。
+  final MoAccountService? account;
 }
 
 /// One line of the access log.
@@ -143,6 +157,7 @@ class MoApiServer {
   final DateTime Function() _clock;
   final MoRateLimiter _limiter;
   int _inFlight = 0;
+  final Map<String, int> _open = {};
 
   static const _json = {'content-type': 'application/json; charset=utf-8'};
 
@@ -174,6 +189,7 @@ class MoApiServer {
 
   static String templateOf(String path) {
     final p = path.startsWith('/') ? path : '/$path';
+    if (MoAccountService.paths.contains(p)) return p;
     for (final (re, t) in _templates) {
       if (re.hasMatch(p)) return t;
     }
@@ -192,48 +208,131 @@ class MoApiServer {
         } catch (e) {
           res = _error(500, 'internal', '服务出错了');
         }
-        // Count the bytes we send (JSON is small; posters are at most a few hundred KB).
-        final body = BytesBuilder(copy: false);
-        await for (final chunk in res.read()) {
-          body.add(chunk);
+        _drain(request);
+        void log(int bytes) => _log(MoAccessRecord(
+              time: _clock(),
+              method: request.method,
+              template: templateOf(request.requestedUri.path),
+              status: res.statusCode,
+              elapsed: sw.elapsed,
+              bytes: bytes,
+              client: _clientOf(request),
+            ));
+        final length = res.contentLength;
+        if (length != null) {
+          log(length);
+          return res;
         }
-        final bytes = body.length;
-        sw.stop();
-        _log(MoAccessRecord(
-          time: _clock(),
-          method: request.method,
-          template: templateOf(request.requestedUri.path),
-          status: res.statusCode,
-          elapsed: sw.elapsed,
-          bytes: bytes,
-          client: _clientOf(request),
-        ));
-        return res.change(body: body.takeBytes());
+        // Sent in pieces as they are read (an account's export): counted on the way, never held whole.
+        return res.change(body: _counted(res.read(), log));
       };
+
+  static Stream<List<int>> _counted(Stream<List<int>> body, void Function(int bytes) done) async* {
+    var n = 0;
+    try {
+      await for (final chunk in body) {
+        n += chunk.length;
+        yield chunk;
+      }
+    } finally {
+      done(n);
+    }
+  }
+
+  /// Answered without reading the body (refused, no such endpoint, a GET with a body): dart:io holds
+  /// the answer back until somebody has read it to the end, which a half-sent one never reaches.
+  /// While somebody listens the answer goes out at once, and the connection closes after it.
+  static void _drain(Request request) {
+    try {
+      request.read().listen((_) {}, onError: (_) {}, cancelOnError: true);
+    } on StateError {
+      // Already read.
+    }
+  }
 
   Middleware get _guard => (inner) => (request) async {
         if (config.maintenance) return _error(503, 'maintenance', '维护中，请稍后再试', retryAfter: const Duration(minutes: 5));
-        if (_inFlight >= config.maxConcurrent) return _error(503, 'busy', '请求太多，请稍后再试', retryAfter: const Duration(seconds: 5));
+        if (_inFlight >= config.maxConcurrent) return _busy;
         final template = templateOf(request.requestedUri.path);
         final kind = template == '/v1/search'
             ? MoLimitClass.search
             : _matchPaths.contains(template)
                 ? MoLimitClass.match
                 : MoLimitClass.other;
-        final wait = _limiter.take(_ip(request), kind, moduoClient: _clientOf(request) != 'other');
+        final ip = _ip(request);
+        final wait = _limiter.take(ip, kind, moduoClient: _clientOf(request) != 'other');
         if (wait != null) return _error(429, 'rate_limited', '请求过于频繁', retryAfter: wait);
-        _inFlight++;
+        if (template.startsWith('/p/')) return _run(inner, request);
+        final open = _open[ip] ?? 0;
+        if (open >= config.maxPerIp) return _error(429, 'rate_limited', '同时发来的请求太多', retryAfter: const Duration(seconds: 1));
+        _open[ip] = open + 1;
         try {
-          return await inner(request);
+          // The body is read first: a request that is still arriving takes no slot from anyone else.
+          final max = _bodyLimit(request.method, template);
+          if (max == null) return await _run(inner, request);
+          final body = await _receive(request, max);
+          return body is Response ? body : await _run(inner, request.change(body: body as Uint8List));
         } finally {
-          _inFlight--;
+          final left = _open[ip]! - 1;
+          left == 0 ? _open.remove(ip) : _open[ip] = left;
         }
       };
+
+  Future<Response> _run(Handler inner, Request request) async {
+    if (_inFlight >= config.maxConcurrent) return _busy;
+    _inFlight++;
+    try {
+      return await inner(request);
+    } finally {
+      _inFlight--;
+    }
+  }
+
+  /// How large the body of this request may be; null: the endpoint takes none, so it is not read.
+  int? _bodyLimit(String method, String template) {
+    if (method == 'GET' || method == 'HEAD') return null;
+    if (MoAccountService.paths.contains(template)) {
+      final limits = config.account?.limits;
+      return template == '/v1/account/changes' ? limits?.maxChangeBodyBytes : limits?.maxBodyBytes;
+    }
+    return switch (template) {
+      '/v1/match/batch' => config.maxMatchBodyBytes,
+      '/v1/changes' => maxChangesBodyBytes,
+      '/v1/match' || '/v1/search' || '/v1/subjects/batch' => config.maxBodyBytes,
+      _ => null,
+    };
+  }
+
+  /// The whole body, or an error response (too large, too slow).
+  Future<Object> _receive(Request req, int max) {
+    final declared = req.contentLength;
+    if (declared != null && declared > max) return Future.value(_tooLarge(max));
+    final bytes = BytesBuilder(copy: false), done = Completer<Object>();
+    late final Timer timer;
+    void finish(Object result) {
+      if (done.isCompleted) return;
+      timer.cancel();
+      done.complete(result);
+    }
+
+    timer = Timer(config.bodyTimeout, () => finish(_error(408, 'too_slow', '请求发得太慢')));
+    // Not cancelled when it ends early: dart:io would drop the connection before the answer is out.
+    // It closes the connection by itself after the answer, because the body is not complete.
+    req.read().listen((chunk) {
+      if (done.isCompleted) return;
+      bytes.add(chunk);
+      if (bytes.length > max) finish(_tooLarge(max));
+    }, onError: (_) => finish(_error(400, 'bad_request', '请求没有发完')), onDone: () => finish(bytes.takeBytes()), cancelOnError: true);
+    return done.future;
+  }
 
   /// 认番单独一档，按组数算（批量的进来扣一次，剩下的在 [_matchBatch] 里按组数补扣）。
   static const _matchPaths = {'/v1/match', '/v1/match/batch'};
 
-  String _ip(Request r) {
+  /// What the limits count by: the client's address (see [moIpKey]).
+  String _ip(Request r) => moIpKey(_address(r));
+
+  String _address(Request r) {
     final f = _ipOf;
     if (f != null) return f(r);
     if (config.trustProxy) {
@@ -279,6 +378,7 @@ class MoApiServer {
       r.get('/p/placeholder/<file>', (Request req, String file) => _poster(req, 'placeholder', '', file));
       r.get('/p/<id>/<hash>/<file>', _poster);
     }
+    config.account?.mount(r, _ip);
     return r;
   }
 
@@ -523,7 +623,8 @@ class MoApiServer {
     } on FormatException catch (e) {
       return _error(400, 'bad_request', e.message);
     }
-    final r = await m.match(catalog, search, q, nsfw: config.allowNsfw && nsfw);
+    if (_matching >= maxMatching) return _busy;
+    final r = await _matchOne(req, m, q, nsfw: config.allowNsfw && nsfw);
     return _ok({'matcher_version': m.version, ...r}, cache: 'no-store');
   }
 
@@ -531,7 +632,7 @@ class MoApiServer {
   Future<Response> _matchBatch(Request req) async {
     final m = match;
     if (m == null) return _error(404, 'unsupported', '这个服务不提供认番');
-    final body = await _body(req, maxBytes: config.maxMatchBodyBytes);
+    final body = await _body(req);
     if (body is Response) return body;
     final b = body as Map<String, Object?>;
     final nsfw = _flag(b['nsfw']);
@@ -547,24 +648,65 @@ class MoApiServer {
         return _error(400, 'bad_request', '第 ${i + 1} 组：${e.message}');
       }
     }
+    if (_matching >= maxMatching) return _busy;
     // 进来时已经扣了一次，剩下的按组数补扣。
     for (var i = 1; i < queries.length; i++) {
       final wait = _limiter.take(_ip(req), MoLimitClass.match, moduoClient: _clientOf(req) != 'other');
       if (wait != null) return _error(429, 'rate_limited', '请求过于频繁', retryAfter: wait);
     }
-    final results = [for (final q in queries) await m.match(catalog, search, q, nsfw: config.allowNsfw && nsfw)];
+    final results = [for (final q in queries) await _matchOne(req, m, q, nsfw: config.allowNsfw && nsfw)];
     return _ok({'matcher_version': m.version, 'results': results}, cache: 'no-store');
+  }
+
+  /// 同时在认、在等着认的最多几组（一个请求同时只占一组）；再多的回 503，免得占满别的接口的名额。
+  static const maxMatching = 16;
+
+  /// 认一组平常几毫秒到几十毫秒。超过 [matchFree] 的，每多 [matchStep] 多扣一次。
+  static const matchFree = Duration(milliseconds: 60), matchStep = Duration(milliseconds: 25);
+
+  int _matching = 0;
+  Future<void> _matchLane = Future.value();
+
+  /// 认番最费时间，又和别的请求在一个线程上：一次只认一组，每次搜索之前先让等着的别的请求过去。
+  Future<Map<String, Object?>> _matchOne(Request req, MoMatchService m, MoMatchQuery q, {required bool nsfw}) async {
+    final before = _matchLane, mine = Completer<void>();
+    _matchLane = mine.future;
+    _matching++;
+    try {
+      await before;
+      // 只算自己用掉的时间，让给别人的不算。
+      final sw = Stopwatch();
+      Future<void> pause() async {
+        sw.stop();
+        await Future<void>.delayed(Duration.zero);
+        sw.start();
+      }
+
+      await pause();
+      final r = await m.match(catalog, search, q, nsfw: nsfw, pause: pause);
+      sw.stop();
+      final over = sw.elapsed - matchFree;
+      if (over > Duration.zero) {
+        _limiter.charge(_ip(req), MoLimitClass.match, (over.inMicroseconds / matchStep.inMicroseconds).ceil(), moduoClient: _clientOf(req) != 'other');
+      }
+      return r;
+    } finally {
+      _matching--;
+      mine.complete();
+    }
   }
 
   /// Most ids one `changes` request may ask about.
   static const maxChangesIds = 500;
 
+  /// 500 个 id 写成 JSON 大约 5 KB，比别的接口的上限大。
+  static const maxChangesBodyBytes = 16384;
+
   /// `POST /v1/changes`: `{since, subjects: [id…]}` → `{version, changed: [id…] | "all"}`.
   Future<Response> _changes(Request req) async {
     final log = source.changes;
     if (log == null) return _error(404, 'unsupported', '这个服务不提供变更查询');
-    // 500 个 id 写成 JSON 大约 5 KB，比别的接口的上限大。
-    final body = await _body(req, maxBytes: 16384);
+    final body = await _body(req);
     if (body is Response) return body;
     final b = body as Map<String, Object?>;
     final since = b['since'];
@@ -605,18 +747,11 @@ class MoApiServer {
 
   // ------------------------------------------------------------------ helpers
 
-  /// The JSON body as a map, or an error response (too large, not JSON, not an object).
-  Future<Object> _body(Request req, {int? maxBytes}) async {
-    final max = maxBytes ?? config.maxBodyBytes;
-    final declared = req.contentLength;
-    if (declared != null && declared > max) return _error(413, 'too_large', '请求体不能超过 $max 字节');
-    final bytes = <int>[];
-    await for (final chunk in req.read()) {
-      bytes.addAll(chunk);
-      if (bytes.length > max) return _error(413, 'too_large', '请求体不能超过 $max 字节');
-    }
+  /// The JSON body as a map, or an error response (not JSON, not an object). [_receive] has already
+  /// checked its size.
+  Future<Object> _body(Request req) async {
     try {
-      final v = jsonDecode(utf8.decode(bytes));
+      final v = jsonDecode(await req.readAsString(utf8));
       if (v is! Map) return _error(400, 'bad_request', '请求体要是 JSON 对象');
       return v.cast<String, Object?>();
     } on FormatException {
@@ -636,6 +771,10 @@ class MoApiServer {
   static bool? _flag(Object? v) => switch (v) { null || 0 || '0' => false, 1 || '1' => true, _ => null };
 
   static Response get _noUpdates => _error(404, 'unsupported', '这个服务不提供新集清单');
+
+  static Response get _busy => _error(503, 'busy', '请求太多，请稍后再试', retryAfter: const Duration(seconds: 5));
+
+  static Response _tooLarge(int max) => _error(413, 'too_large', '请求体不能超过 $max 字节');
 
   static Response get _nsfwError => _error(400, 'bad_request', 'nsfw 是 0 或 1');
 

@@ -26,9 +26,10 @@ class MoMatchService {
   /// 共用包的版本加改正表的修订号（`1.0.0+o.3f9a1c2b`）。变了客户端就重认待确认和认不出的组。
   String get version => '$moMatchVersion+o.${_table.revision}';
 
-  /// 认一组，回 `/v1/match` 的一个结果（不含 `matcher_version`）。
-  Future<Map<String, Object?>> match(MoCatalog catalog, MoCatalogSearch search, MoMatchQuery query, {required bool nsfw}) async {
-    final data = MoServerMatchCatalog(catalog, search, nsfw: nsfw);
+  /// 认一组，回 `/v1/match` 的一个结果（不含 `matcher_version`）。[pause] 见 [MoServerMatchCatalog.pause]。
+  Future<Map<String, Object?>> match(MoCatalog catalog, MoCatalogSearch search, MoMatchQuery query,
+      {required bool nsfw, Future<void> Function()? pause}) async {
+    final data = MoServerMatchCatalog(catalog, search, nsfw: nsfw, pause: pause);
     final matcher = MoMatcher(data);
     final o = await matcher.match(query);
     final hit = _table.find(query, normalizer);

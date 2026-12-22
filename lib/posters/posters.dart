@@ -21,6 +21,10 @@ import 'package:path/path.dart' as p;
 /// Size letter → width in pixels.
 const moPosterSizes = {'s': 200, 'm': 400, 'l': 800};
 
+/// Largest cover we decode, in pixels. The rendition we fetch is 800 wide; a file of a few dozen
+/// kilobytes can still claim tens of thousands of pixels each way, which takes gigabytes to unpack.
+const moMaxCoverPixels = 20000000;
+
 class MoPosterError implements Exception {
   MoPosterError(this.message);
   final String message;
@@ -91,7 +95,15 @@ Map<String, Uint8List> moMakePosterSizes(Uint8List bytes) {
   if (jpeg && !_endsWithEoi(bytes)) throw MoPosterError('JPEG 不完整（没有结束标记）');
   img.Image? image;
   try {
-    image = img.decodeImage(bytes);
+    final decoder = img.findDecoderForData(bytes), info = decoder?.startDecode(bytes);
+    if (decoder != null && info != null) {
+      _checkSize(info.width, info.height);
+      // A GIF gives every frame its own size.
+      if (info is img.GifInfo && info.frames.isNotEmpty) _checkSize(info.frames.first.width, info.frames.first.height);
+      image = decoder.decode(bytes, frame: 0);
+    }
+  } on MoPosterError {
+    rethrow;
   } on Object catch (e) {
     throw MoPosterError('解不开：$e');
   }
@@ -107,6 +119,10 @@ Map<String, Uint8List> moMakePosterSizes(Uint8List bytes) {
     out[s] = img.encodeJpg(scaled, quality: MoPosterStore.quality);
   }
   return out;
+}
+
+void _checkSize(int width, int height) {
+  if (width * height > moMaxCoverPixels) throw MoPosterError('图片太大（$width×$height）');
 }
 
 bool _endsWithEoi(Uint8List b) {
